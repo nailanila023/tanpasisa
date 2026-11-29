@@ -503,23 +503,24 @@ let latestOrder=null, pickupPosition=null;
 async function placeOrder(e){
  e.preventDefault();if(!cart.length){toast('Keranjang kosong');return}
  const order={code:makeCode(),date:new Date().toLocaleString('id-ID'),name:document.getElementById('buyerName').value.trim(),phone:document.getElementById('buyerPhone').value.trim(),outlet:document.getElementById('pickupOutlet').value,time:document.getElementById('pickupTime').value,items:cart.map(r=>({...r})),total:cartTotal(),status:'Menunggu verifikasi seller',payment:'Bayar langsung di outlet'};
- // Keep a local fallback, but report the exact cloud error for diagnosis.
- orders.unshift(order);latestOrder=order;save();
  if(!cloudReady()){
-   toast('Supabase belum aktif; pesanan hanya tersimpan di browser ini.');
- }else{
-   try{
-     const {data:{user}}=await tsSupabaseClient.auth.getUser();
-     const payload={code:order.code,customer_name:order.name,phone:order.phone,customer_email:user?.email||null,user_id:user?.id||null,outlet:order.outlet,pickup_time:order.time,items:order.items,total:order.total,status:order.status,payment:order.payment,rejection_reason:null};
-     const {data,error}=await tsSupabaseClient.from('orders').insert(payload).select().single();
-     if(error){console.error('Order cloud insert failed:',error);toast('Gagal sync: '+(error.message||error.code||'error Supabase'));
-     }else{console.info('Order berhasil tersimpan ke Supabase:',data);toast('Pesanan berhasil disinkronkan ke server.');await loadCloudOrders();}
-   }catch(err){console.error('Order sync exception:',err);toast('Gagal sync: '+(err?.message||String(err)));}
+   toast('Supabase belum aktif. Pesanan belum dikirim ke server; keranjang tetap tersimpan.');return;
  }
- document.getElementById('orderTicket').innerHTML=orderDetailsHTML(order);
- document.getElementById('pickupOutletAddress').textContent=order.outlet;
- updateMapLink();go('order');
+ try{
+   const {data:{user}}=await tsSupabaseClient.auth.getUser();
+   const payload={code:order.code,customer_name:order.name,phone:order.phone,customer_email:user?.email||null,user_id:user?.id||null,outlet:order.outlet,pickup_time:order.time,items:order.items,total:order.total,status:order.status,payment:order.payment,rejection_reason:null};
+   const {data,error}=await tsSupabaseClient.from('orders').insert(payload).select().single();
+   if(error){console.error('Order cloud insert failed:',error);toast('Gagal sync: '+(error.message||error.code||'error Supabase'));return;}
+   // Only remove cart contents after Supabase confirms the order insert.
+   orders.unshift(order);latestOrder=order;cart=[];save();
+   await loadCloudOrders();
+   toast('Pesanan berhasil disinkronkan. Keranjang dikosongkan.');
+   document.getElementById('orderTicket').innerHTML=orderDetailsHTML(order);
+   document.getElementById('pickupOutletAddress').textContent=order.outlet;
+   updateMapLink();go('order');
+ }catch(err){console.error('Order sync exception:',err);toast('Gagal sync: '+(err?.message||String(err)));}
 }
+
 function orderDetailsHTML(order){
  return `<div class="order-code"><div class="eyebrow" style="color:var(--green)">Pesanan TANPASISA berhasil dibuat</div><strong>${order.code}</strong><p class="muted">Kode pesanan sudah tersimpan pada browser ini.</p></div><h3>Detail Pesanan</h3><p><b>Nama:</b> ${order.name}<br><b>Outlet:</b> ${order.outlet}<br><b>Waktu:</b> ${order.time}<br><b>Total:</b> ${rupiah(order.total)}<br><b>Pembayaran:</b> ${order.payment}</p>`;
 }
