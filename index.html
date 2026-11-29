@@ -620,7 +620,7 @@ async function addSellerProduct(e){e.preventDefault();if(!cloudReady()){toast('S
  if(price<1000||original_price<=price||stock<1){toast('Harga minimal Rp1.000, harga normal harus lebih tinggi, dan stok harus positif');return}
  const {data:userData}=await tsSupabaseClient.auth.getUser();const uid=userData?.user?.id;
  const {data:maxRows,error:maxErr}=await tsSupabaseClient.from('products').select('id').order('id',{ascending:false}).limit(1);if(maxErr){toast('Gagal menentukan ID produk: '+maxErr.message);return}const nextId=(Number(maxRows?.[0]?.id)||0)+1;
- const row={id:nextId,name,category,price,original_price,stock,outlet,description:'Produk surplus dari seller.',updated_at:new Date().toISOString()};if(uid)row.user_id=uid;
+ const row={id:nextId,name,category,price,original_price,stock,outlet,description:'Produk surplus dari seller.',updated_at:new Date().toISOString()};
  const {error}=await tsSupabaseClient.from('products').insert(row);if(error){toast('Produk gagal disimpan: '+error.message);return}
  await syncProductsFromCloud();e.target.reset();toast('Produk berhasil disimpan ke Supabase');
 }
