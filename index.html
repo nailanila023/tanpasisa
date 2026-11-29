@@ -509,7 +509,7 @@ async function placeOrder(e){
   const payload={code:order.code,customer_name:order.name,phone:order.phone,customer_email:null,user_id:null,outlet:order.outlet,pickup_time:order.time,items:order.items,total:order.total,status:order.status,payment:order.payment,rejection_reason:null};
   const {error}=await tsSupabaseClient.from('orders').insert(payload);
   if(error){console.error('Cloud order insert error',error);throw new Error(`${error.message}${error.code?' [kode '+error.code+']':''}${error.details?' — '+error.details:''}${error.hint?' — Petunjuk: '+error.hint:''}`)}
-  order.date=data?.created_at?new Date(data.created_at).toLocaleString('id-ID'):order.date;
+  // INSERT without SELECT: keep the local timestamp; no returned data is needed.
   orders.unshift(order);latestOrder=order;save();cart=[];save();updateCartCount();renderCart();await loadCloudOrders();
   document.getElementById('orderTicket').innerHTML=orderDetailsHTML(order);document.getElementById('pickupOutletAddress').textContent=order.outlet;updateMapLink();go('order');
  }catch(err){console.error('Checkout gagal:',err);toast('Gagal membuat pesanan: '+(err?.message||String(err)));}
