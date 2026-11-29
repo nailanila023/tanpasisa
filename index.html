@@ -596,11 +596,50 @@ async function rejectOrder(code){
  await changeOrderStatus(code,'Ditolak',reason.trim());
 }
 async function changeOrderStatus(code,status,reason){
- if(!cloudReady()){toast('Supabase belum aktif.');return}
- const {error}=await tsSupabaseClient.from('orders').update({status,rejection_reason:reason,updated_at:new Date().toISOString()}).eq('code',code);
- if(error){toast('Gagal memperbarui status: '+error.message);return}
- await refreshOrdersCloud();renderDashboard();toast('Status pesanan tersinkron ke seluruh dashboard.');
+ if(!cloudReady()){
+  toast('Supabase belum aktif.');
+  return;
+ }
+
+ const {data:userData,error:userError}=await tsSupabaseClient.auth.getUser();
+
+ console.log('USER LOGIN:',userData?.user?.id);
+ console.log('EMAIL LOGIN:',userData?.user?.email);
+ console.log('ORDER CODE:',code);
+ console.log('TARGET STATUS:',status);
+
+ if(userError){
+  console.error('USER ERROR:',userError);
+ }
+
+ const {data,error}=await tsSupabaseClient
+  .from('orders')
+  .update({
+   status,
+   rejection_reason:reason,
+   updated_at:new Date().toISOString()
+  })
+  .eq('code',code)
+  .select();
+
+ console.log('UPDATE DATA:',data);
+ console.log('UPDATE ERROR:',error);
+
+ if(error){
+  toast('Gagal memperbarui status: '+error.message);
+  return;
+ }
+
+ if(!data || data.length===0){
+  toast('Update tidak berhasil: tidak ada pesanan yang berhasil diubah.');
+  return;
+ }
+
+ await refreshOrdersCloud();
+ renderDashboard();
+ toast('Status pesanan berhasil diperbarui.');
 }
+  
 function openCustomerOrderCode(code){
  const o=orders.find(x=>x.code===code);
  if(!o||!isPendingVerification(o.status)){toast('Kode tidak dapat dibuka setelah diverifikasi.');return}
