@@ -606,17 +606,7 @@ function openCustomerOrderCode(code){
  if(!o||!isPendingVerification(o.status)){toast('Kode tidak dapat dibuka setelah diverifikasi.');return}
  latestOrder=o;go('barcode');
 }
-async function changeOrderStatus(code,status,reason){
- if(!cloudReady()){toast('Supabase belum aktif.');return}
- const {error}=await tsSupabaseClient.from('orders').update({status,rejection_reason:reason,updated_at:new Date().toISOString()}).eq('code',code);
- if(error){toast('Gagal memperbarui status: '+error.message);return}
- await refreshOrdersCloud();renderDashboard();toast('Status pesanan tersinkron ke seluruh dashboard.');
-}
-function openCustomerOrderCode(code){
- const o=orders.find(x=>x.code===code);
- if(!o||o.status!=='Menunggu verifikasi'){toast('Kode tidak dapat dibuka setelah diverifikasi.');return}
- latestOrder=o;go('barcode');
-}
+
 function addSellerProduct(e){e.preventDefault();let p={id:Math.max(...products.map(x=>x.id))+1,name:document.getElementById('newProductName').value,cat:document.getElementById('newProductCat').value,price:+document.getElementById('newProductPrice').value,old:+document.getElementById('newProductOld').value,stock:+document.getElementById('newProductStock').value,expiry:'Periksa label produk',outlet:document.getElementById('newProductOutlet').value,desc:'Produk surplus dari seller.',emoji:'🍱',img:''};products.push(p);renderDashboard();toast('Produk ditambahkan pada sesi demo')}
 function filterAdminProductRows(query){let q=(query||'').toLowerCase();document.querySelectorAll('#dashContent tr[data-product-search]').forEach(row=>{row.style.display=row.dataset.productSearch.includes(q)?'':'none'})}
 function productTable(){
