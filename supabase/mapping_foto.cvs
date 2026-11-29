@@ -1,4 +1,4 @@
-id,nama_produk,nama_foto_baru,nomor_foto,kategori,skor_mapping,status_mapping
+﻿id,nama_produk,nama_foto_baru,nomor_foto,kategori,skor_mapping,status_mapping
 1,Aoka Roti Panggang Rasa blueerry,001.jpg,001,1,1.0,matched
 2,Aoka Roti Panggang Rasa Cokelat,002.jpg,002,1,1.0,matched
 3,Aoka Roti Panggang Rasa Durian,003.jpg,003,1,1.0,matched
@@ -499,4 +499,3 @@ id,nama_produk,nama_foto_baru,nomor_foto,kategori,skor_mapping,status_mapping
 498,Ultra Milk Stroberi,498.jpg,498,8,1.0,matched
 499,Ultra Milk Taro,499.jpg,499,8,1.0,matched
 500,Ultra MilkUltra Milk Low Fat,500.jpg,500,8,1.0,matched
-

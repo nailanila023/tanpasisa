@@ -1,25 +1,22 @@
 import csv
-import os
+from pathlib import Path
 
-INPUT_FILE = "mapping_asli.csv"  # filename;product name;old category
-OUTPUT_FILE = "mapping_foto.csv"
-OLD_TO_NEW = {1: 1, 2: 2, 3: 4, 4: 5, 5: 3, 6: 7, 7: 8}
-COLUMNS = ["id", "nama_produk", "nama_foto_baru", "nomor_foto", "kategori", "skor_mapping", "status_mapping"]
-rows = []
-with open(INPUT_FILE, "r", encoding="utf-8-sig", newline="") as f:
-    for row in csv.reader(f, delimiter=";"):
-        if len(row) < 3 or not row[2].strip().isdigit():
-            continue
-        foto, nama, old_cat = row[0].strip(), row[1].strip(), int(row[2])
-        if old_cat not in OLD_TO_NEW:
-            continue
-        if nama.lower().endswith(".jpg"):
-            nama = nama[:-4]
-        rows.append({"id": len(rows)+1, "nama_produk": nama, "nama_foto_baru": foto,
-                     "nomor_foto": os.path.splitext(foto)[0], "kategori": OLD_TO_NEW[old_cat],
-                     "skor_mapping": 1.0, "status_mapping": "matched"})
-if len(rows) != 500:
-    raise ValueError(f"Expected 500 products, got {len(rows)}. Check mapping_asli.csv")
-with open(OUTPUT_FILE, "w", encoding="utf-8-sig", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=COLUMNS); writer.writeheader(); writer.writerows(rows)
-print(f"Created {OUTPUT_FILE}: {len(rows)} products")
+INPUT_FILE = Path("mapping_asli.csv")
+OUTPUT_FILE = Path("mapping_foto.csv")
+
+CATEGORY_LABELS = {1: "Bakery & Roti", 2: "Makanan Siap Saji", 3: "Snack & Jajan", 4: "Minuman", 5: "Frozen Food", 6: "Bahan Pangan", 7: "Buah & Sayur", 8: "Susu & Olahan"}
+
+def main():
+    rows=[]
+    with INPUT_FILE.open(encoding="utf-8-sig", newline="") as f:
+        reader=csv.reader(f, delimiter=";")
+        next(reader, None)
+        for i,row in enumerate(reader,1):
+            if len(row)<3: continue
+            photo,name,category=row[0].strip(),row[1].strip(),int(row[2])
+            rows.append({"id":i,"nama_produk":name,"nama_foto_baru":photo,"nomor_foto":photo[:3],"kategori":category,"skor_mapping":1.0,"status_mapping":"matched"})
+    with OUTPUT_FILE.open("w",encoding="utf-8",newline="") as f:
+        writer=csv.DictWriter(f,fieldnames=["id","nama_produk","nama_foto_baru","nomor_foto","kategori","skor_mapping","status_mapping"])
+        writer.writeheader();writer.writerows(rows)
+    print(f"Mapping selesai: {len(rows)} produk")
+if __name__=="__main__": main()
