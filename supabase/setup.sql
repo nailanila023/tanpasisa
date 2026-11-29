@@ -1113,3 +1113,6 @@ insert into public.products (id, brand, name, category, description, price, orig
 (499, 'Ultra', 'Ultra Milk Taro', 'Susu & Olahan', 'Ultra Milk Taro. Kategori: Susu & Olahan. Produk katalog TANPASISA; periksa segel, label, dan kondisi sebelum membeli.', 8000, 13000, 9, '02 Des 2026', 'Supermarket Surabaya', '🥛', 'assets/produk/499.jpg', 'assets/produk/499.jpg', now()),
 (500, 'Ultra', 'Ultra MilkUltra Milk Low Fat', 'Susu & Olahan', 'Ultra MilkUltra Milk Low Fat. Kategori: Susu & Olahan. Produk katalog TANPASISA; periksa segel, label, dan kondisi sebelum membeli.', 8500, 13500, 10, '05 Des 2026', 'Alfamart Ketintang, Surabaya', '🥛', 'assets/produk/500.jpg', 'assets/produk/500.jpg', now())
 on conflict (id) do update set brand=excluded.brand, name=excluded.name, category=excluded.category, description=excluded.description, price=excluded.price, original_price=excluded.original_price, stock=excluded.stock, expiry=excluded.expiry, outlet=excluded.outlet, emoji=excluded.emoji, image_url=excluded.image_url, image_path=excluded.image_path, updated_at=now();
+
+
+-- Sinkronisasi mapping 500 produk: jalankan supabase/sync_mapping_500.sql setelah setup.

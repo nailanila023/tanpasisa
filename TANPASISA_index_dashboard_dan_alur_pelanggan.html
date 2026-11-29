@@ -229,7 +229,9 @@ async function syncProductsFromCloud(){
  data.forEach(row=>{
    let p=products.find(x=>Number(x.id)===Number(row.id));
    if(!p){p={id:Number(row.id)};products.push(p)}
-   Object.assign(p,{brand:row.brand,name:row.name,cat:row.category,desc:row.description,price:row.price,old:row.original_price,stock:row.stock,expiry:row.expiry,outlet:row.outlet,size:row.size,flavor:row.flavor,emoji:row.emoji,img:row.image_url||p.img||''});
+   // Foto mengikuti mapping nomor produk, bukan URL foto lama di database.
+   const mappedImg=`assets/produk/${String(row.id).padStart(3,'0')}.jpg`;
+   Object.assign(p,{brand:row.brand,name:row.name,cat:row.category,desc:row.description,price:row.price,old:row.original_price,stock:row.stock,expiry:row.expiry,outlet:row.outlet,size:row.size,flavor:row.flavor,emoji:row.emoji,img:mappedImg});
  });
  renderCategories();renderFeatured();renderShop();if(currentUser?.role==='admin'&&document.getElementById('page-dashboard')?.classList.contains('active'))renderDashboard();
 }
