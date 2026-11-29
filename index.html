@@ -30,6 +30,8 @@ body{min-width:320px;overflow-x:hidden}
 main{display:block;width:100%}
 main>.page{width:100%}
 footer.footer{width:100%;display:block;position:relative}
+body>header.topbar~header.topbar,body>main~main,body>footer.footer~footer.footer{display:none!important}
+body>footer.footer~*:not(script):not(.toast){display:none!important}
 @media(min-width:900px){.topbar{padding-inline:max(21px,calc((100vw - 1200px)/2));}}
 </style>
 </head>
@@ -217,12 +219,15 @@ footer.footer{width:100%;display:block;position:relative}
 <script src="./supabase-config.js"></script>
 <script>
 
-// Defensive cleanup: prevent duplicate shell/page blocks if a deployment accidentally concatenates markup.
-(function cleanupDuplicateShell(){
- const mains=document.querySelectorAll('main'); if(mains.length>1){for(let i=1;i<mains.length;i++)mains[i].remove();}
- const footers=document.querySelectorAll('footer.footer'); if(footers.length>1){for(let i=1;i<footers.length;i++)footers[i].remove();}
- const homes=document.querySelectorAll('#page-home'); if(homes.length>1){for(let i=1;i<homes.length;i++)homes[i].remove();}
- document.body.querySelectorAll('*').forEach(el=>{if(el.children.length===0 && el.textContent.trim()==='=======')el.remove();});
+// Strict singleton cleanup: keep one site shell only, even if a duplicated fragment was appended.
+(function enforceSingleSite(){
+  const keepFirst=(selector)=>{const nodes=document.querySelectorAll(selector);for(let i=1;i<nodes.length;i++)nodes[i].remove();};
+  keepFirst('header.topbar'); keepFirst('main'); keepFirst('footer.footer');
+  keepFirst('#page-home'); keepFirst('#hero'); keepFirst('#nav'); keepFirst('#accountMenu');
+  // Remove stray separator text and accidental standalone duplicated markup after the footer.
+  const footer=document.querySelector('footer.footer');
+  if(footer){let node=footer.nextSibling;while(node){const next=node.nextSibling;if(node.nodeType===1 && !node.matches('script, .toast'))node.remove();else if(node.nodeType===3 && node.textContent.trim())node.remove();node=next;}}
+  document.body.querySelectorAll('*').forEach(el=>{if(el.children.length===0 && /^={3,}$/.test(el.textContent.trim()))el.remove();});
 })();
 
 // TANPASISA cloud integration (Supabase). Fill supabase-config.js before deployment.

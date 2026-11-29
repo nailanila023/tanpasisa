@@ -483,12 +483,20 @@ function makeCode(){return 'TS'+Math.random().toString(36).slice(2,8).toUpperCas
 let latestOrder=null, pickupPosition=null;
 async function placeOrder(e){
  e.preventDefault();if(!cart.length){toast('Keranjang kosong');return}
- let order={code:makeCode(),date:new Date().toLocaleString('id-ID'),name:document.getElementById('buyerName').value,phone:document.getElementById('buyerPhone').value,outlet:document.getElementById('pickupOutlet').value,time:document.getElementById('pickupTime').value,items:cart.map(r=>({...r})),total:cartTotal(),status:'Menunggu verifikasi seller',payment:'Bayar langsung di outlet'};
- orders.unshift(order);latestOrder=order;cart=[];save();
- document.getElementById('orderTicket').innerHTML=orderDetailsHTML(order);
- document.getElementById('pickupOutletAddress').textContent=order.outlet;
- updateMapLink();
- go('order');
+ if(!cloudReady()){toast('Checkout tidak dapat dilakukan: Supabase belum terhubung. Keranjang tetap disimpan.');return}
+ const btn=e?.submitter; if(btn){btn.disabled=true;btn.dataset.originalText=btn.textContent;btn.textContent='Menyimpan pesanan...'}
+ const order={code:makeCode(),date:new Date().toLocaleString('id-ID'),name:document.getElementById('buyerName').value.trim(),phone:document.getElementById('buyerPhone').value.trim(),outlet:document.getElementById('pickupOutlet').value,time:document.getElementById('pickupTime').value,items:cart.map(r=>({...r})),total:cartTotal(),status:'Menunggu verifikasi seller',payment:'Bayar langsung di outlet'};
+ const payload={code:order.code,user_id:null,customer_email:null,customer_name:order.name,phone:order.phone,outlet:order.outlet,pickup_time:order.time,items:order.items,total:order.total,status:order.status,payment:order.payment};
+ try{
+  const {error}=await tsSupabaseClient.from('orders').insert(payload);
+  if(error)throw error;
+  orders.unshift(order);latestOrder=order;cart=[];save();
+  document.getElementById('orderTicket').innerHTML=orderDetailsHTML(order);
+  document.getElementById('pickupOutletAddress').textContent=order.outlet;
+  updateMapLink();go('order');
+  toast('Pesanan berhasil disimpan ke server.');
+ }catch(err){console.error('Checkout cloud gagal:',err);toast('Gagal menyimpan pesanan: '+(err.message||err.details||'Error Supabase'));}
+ finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.originalText||'Buat Pesanan'}}
 }
 function orderDetailsHTML(order){
  return `<div class="order-code"><div class="eyebrow" style="color:var(--green)">Pesanan TANPASISA berhasil dibuat</div><strong>${order.code}</strong><p class="muted">Kode pesanan sudah tersimpan pada browser ini.</p></div><h3>Detail Pesanan</h3><p><b>Nama:</b> ${order.name}<br><b>Outlet:</b> ${order.outlet}<br><b>Waktu:</b> ${order.time}<br><b>Total:</b> ${rupiah(order.total)}<br><b>Pembayaran:</b> ${order.payment}</p>`;
