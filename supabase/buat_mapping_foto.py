@@ -1,81 +1,25 @@
-
 import csv
+import os
 
-# File input berisi mapping asli:
-# nama file produk;nama produk;kategori lama
-INPUT_FILE = "mapping_asli.csv"
+INPUT_FILE = "mapping_asli.csv"  # filename;product name;old category
 OUTPUT_FILE = "mapping_foto.csv"
-
-# Konversi kategori lama ke kategori baru
-KATEGORI_MAPPING = {
-    1: 1,  # Bakery & Roti
-    2: 2,  # Makanan Siap Saji
-    3: 4,  # Minuman
-    4: 5,  # Frozen Food
-    5: 3,  # Snack & Jajan
-    6: 7,  # Buah & Sayur
-    7: 8,  # Susu & Olahan
-}
-
-hasil = []
-
-with open(INPUT_FILE, "r", encoding="utf-8-sig") as file:
-    reader = csv.reader(file, delimiter=";")
-
-    for row in reader:
-        if len(row) < 3:
+OLD_TO_NEW = {1: 1, 2: 2, 3: 4, 4: 5, 5: 3, 6: 7, 7: 8}
+COLUMNS = ["id", "nama_produk", "nama_foto_baru", "nomor_foto", "kategori", "skor_mapping", "status_mapping"]
+rows = []
+with open(INPUT_FILE, "r", encoding="utf-8-sig", newline="") as f:
+    for row in csv.reader(f, delimiter=";"):
+        if len(row) < 3 or not row[2].strip().isdigit():
             continue
-
-        nama_foto = row[0].strip()
-        nama_produk = row[1].strip()
-        kategori_lama = row[2].strip()
-
-        # Lewati baris kosong atau header
-        if not kategori_lama.isdigit():
+        foto, nama, old_cat = row[0].strip(), row[1].strip(), int(row[2])
+        if old_cat not in OLD_TO_NEW:
             continue
-
-        kategori_lama = int(kategori_lama)
-
-        # Konversi kategori
-        kategori_baru = KATEGORI_MAPPING.get(kategori_lama)
-
-        if kategori_baru is None:
-            continue
-
-        # Nomor foto tanpa ekstensi
-        nomor_foto = nama_foto.rsplit(".", 1)[0]
-
-        # Nama produk tanpa ekstensi foto
-        produk_bersih = nama_produk
-        if produk_bersih.lower().endswith(".jpg"):
-            produk_bersih = produk_bersih[:-4]
-
-        hasil.append({
-            "id": len(hasil) + 1,
-            "nama_produk": produk_bersih,
-            "nama_foto_baru": nama_foto,
-            "nomor_foto": nomor_foto,
-            "kategori": kategori_baru,
-            "skor_mapping": 1.00,
-            "status_mapping": "matched"
-        })
-
-# Simpan CSV
-kolom = [
-    "id",
-    "nama_produk",
-    "nama_foto_baru",
-    "nomor_foto",
-    "kategori",
-    "skor_mapping",
-    "status_mapping"
-]
-
-with open(OUTPUT_FILE, "w", newline="", encoding="utf-8-sig") as file:
-    writer = csv.DictWriter(file, fieldnames=kolom)
-    writer.writeheader()
-    writer.writerows(hasil)
-
-print(f"Berhasil membuat {OUTPUT_FILE}")
-print(f"Total produk: {len(hasil)}")
-
+        if nama.lower().endswith(".jpg"):
+            nama = nama[:-4]
+        rows.append({"id": len(rows)+1, "nama_produk": nama, "nama_foto_baru": foto,
+                     "nomor_foto": os.path.splitext(foto)[0], "kategori": OLD_TO_NEW[old_cat],
+                     "skor_mapping": 1.0, "status_mapping": "matched"})
+if len(rows) != 500:
+    raise ValueError(f"Expected 500 products, got {len(rows)}. Check mapping_asli.csv")
+with open(OUTPUT_FILE, "w", encoding="utf-8-sig", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=COLUMNS); writer.writeheader(); writer.writerows(rows)
+print(f"Created {OUTPUT_FILE}: {len(rows)} products")
