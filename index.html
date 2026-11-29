@@ -23,6 +23,14 @@
 .auth-switches{display:flex;gap:8px;margin:16px 0}.auth-mode{flex:1;border:1px solid var(--line);background:#f6f7f1;color:var(--muted);border-radius:9px;padding:11px;font-weight:700}.auth-mode.active{background:var(--green);color:white;border-color:var(--green)}.remember-row{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin:5px 0 17px;cursor:pointer}.remember-row input{width:17px;height:17px;accent-color:var(--green)}.auth-shell{max-width:520px}.auth-shell .field{margin-bottom:12px}
 @media(max-width:700px){.account-trigger span{display:none}.account-dropdown{right:-50px}.navtools{gap:8px}.searchbox input{width:90px}}
 
+
+/* Layout safeguards for deployment/rendering */
+body{min-width:320px;overflow-x:hidden}
+.wrap{width:min(1200px,calc(100% - 42px));margin-inline:auto}
+main{display:block;width:100%}
+main>.page{width:100%}
+footer.footer{width:100%;display:block;position:relative}
+@media(min-width:900px){.topbar{padding-inline:max(21px,calc((100vw - 1200px)/2));}}
 </style>
 </head>
 <body>
@@ -208,6 +216,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script>
+
+// Defensive cleanup: prevent duplicate shell/page blocks if a deployment accidentally concatenates markup.
+(function cleanupDuplicateShell(){
+ const mains=document.querySelectorAll('main'); if(mains.length>1){for(let i=1;i<mains.length;i++)mains[i].remove();}
+ const footers=document.querySelectorAll('footer.footer'); if(footers.length>1){for(let i=1;i<footers.length;i++)footers[i].remove();}
+ const homes=document.querySelectorAll('#page-home'); if(homes.length>1){for(let i=1;i<homes.length;i++)homes[i].remove();}
+ document.body.querySelectorAll('*').forEach(el=>{if(el.children.length===0 && el.textContent.trim()==='=======')el.remove();});
+})();
 
 // TANPASISA cloud integration (Supabase). Fill supabase-config.js before deployment.
 let tsSupabaseClient=null;
