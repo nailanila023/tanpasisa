@@ -507,7 +507,7 @@ async function placeOrder(e){
   if(!cloudReady())throw new Error('Supabase belum terhubung.');
   let order={code:makeCode(),date:new Date().toLocaleString('id-ID'),name:document.getElementById('buyerName').value,phone:document.getElementById('buyerPhone').value,outlet:document.getElementById('pickupOutlet').value,time:document.getElementById('pickupTime').value,items:cart.map(r=>({...r})),total:cartTotal(),status:'Menunggu verifikasi seller',payment:'Bayar langsung di outlet'};
   const payload={code:order.code,customer_name:order.name,phone:order.phone,customer_email:null,user_id:null,outlet:order.outlet,pickup_time:order.time,items:order.items,total:order.total,status:order.status,payment:order.payment,rejection_reason:null};
-  const {data,error}=await tsSupabaseClient.from('orders').insert(payload).select().single();
+  const {error}=await tsSupabaseClient.from('orders').insert(payload);
   if(error){console.error('Cloud order insert error',error);throw new Error(`${error.message}${error.code?' [kode '+error.code+']':''}${error.details?' — '+error.details:''}${error.hint?' — Petunjuk: '+error.hint:''}`)}
   order.date=data?.created_at?new Date(data.created_at).toLocaleString('id-ID'):order.date;
   orders.unshift(order);latestOrder=order;save();cart=[];save();updateCartCount();renderCart();await loadCloudOrders();
