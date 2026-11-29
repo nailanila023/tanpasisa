@@ -1,12 +1,9 @@
--- TANPASISA: berikan role Admin kepada enam akun tim.
--- PENTING:
--- 1. Undang/buat keenam akun lebih dahulu melalui Supabase Dashboard > Authentication > Users.
--- 2. Jalankan query ini setelah keenam email muncul di auth.users.
--- 3. Query ini TIDAK membuat/mengirim undangan; hanya memberi role admin pada akun yang sudah ada.
--- 4. Jangan pernah membagikan password atau service_role key.
+-- =====================================================
+-- 1. MEMBERIKAN ROLE ADMIN KEPADA 6 AKUN TANPASISA
+-- =====================================================
 
-with admin_emails(email) as (
-  values
+WITH admin_emails(email) AS (
+  VALUES
     ('fradibusa.23@gmail.com'),
     ('nila.23023@mhs.unesa.ac.id'),
     ('alifasaa.work@gmail.com'),
@@ -14,18 +11,114 @@ with admin_emails(email) as (
     ('alif.23035@mhs.unesa.ac.id'),
     ('robiatul.23481@mhs.unesa.ac.id')
 )
-insert into public.user_roles (user_id, role)
-select u.id, 'admin'
-from auth.users u
-join admin_emails a on lower(u.email) = lower(a.email)
-on conflict (user_id) do update
-set role = 'admin';
+INSERT INTO public.user_roles (user_id, role)
+SELECT u.id, 'admin'
+FROM auth.users u
+JOIN admin_emails a
+  ON lower(u.email) = lower(a.email)
+ON CONFLICT (user_id)
+DO UPDATE SET role = 'admin';
 
--- Verifikasi enam akun:
-select u.email, r.role, r.created_at
-from public.user_roles r
-join auth.users u on u.id = r.user_id
-where lower(u.email) in (
+
+-- =====================================================
+-- 2. FUNGSI PENGECEKAN ADMIN
+-- =====================================================
+
+CREATE OR REPLACE FUNCTION public.is_tanpasisa_admin()
+RETURNS boolean
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.user_roles
+    WHERE user_id = auth.uid()
+      AND role = 'admin'
+  );
+$$;
+
+GRANT EXECUTE
+ON FUNCTION public.is_tanpasisa_admin()
+TO authenticated;
+
+
+-- =====================================================
+-- 3. IZIN TABEL ORDERS
+-- =====================================================
+
+GRANT SELECT, UPDATE
+ON public.orders
+TO authenticated;
+
+
+-- =====================================================
+-- 4. POLICY ADMIN UNTUK MELIHAT PESANAN
+-- =====================================================
+
+DROP POLICY IF EXISTS
+"Admin can view orders"
+ON public.orders;
+
+CREATE POLICY "Admin can view orders"
+ON public.orders
+FOR SELECT
+TO authenticated
+USING (
+  public.is_tanpasisa_admin()
+);
+
+
+-- =====================================================
+-- 5. POLICY ADMIN UNTUK MEMPERBARUI PESANAN
+-- =====================================================
+
+DROP POLICY IF EXISTS
+"Admin can update orders"
+ON public.orders;
+
+CREATE POLICY "Admin can update orders"
+ON public.orders
+FOR UPDATE
+TO authenticated
+USING (
+  public.is_tanpasisa_admin()
+)
+WITH CHECK (
+  public.is_tanpasisa_admin()
+);
+
+
+-- =====================================================
+-- 6. PEMERIKSAAN POLICY
+-- =====================================================
+
+SELECT
+    schemaname,
+    tablename,
+    policyname,
+    permissive,
+    roles,
+    cmd,
+    qual,
+    with_check
+FROM pg_policies
+WHERE tablename IN ('orders', 'user_roles')
+ORDER BY tablename, policyname;
+
+
+-- =====================================================
+-- 7. VERIFIKASI ENAM ADMIN
+-- =====================================================
+
+SELECT
+    u.email,
+    r.role,
+    r.created_at
+FROM public.user_roles r
+JOIN auth.users u
+  ON u.id = r.user_id
+WHERE lower(u.email) IN (
   'fradibusa.23@gmail.com',
   'nila.23023@mhs.unesa.ac.id',
   'alifasaa.work@gmail.com',
@@ -33,4 +126,4 @@ where lower(u.email) in (
   'alif.23035@mhs.unesa.ac.id',
   'robiatul.23481@mhs.unesa.ac.id'
 )
-order by u.email;
+ORDER BY u.email;
