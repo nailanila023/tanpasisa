@@ -1,501 +1,501 @@
 id,nama_produk,nama_foto_baru,nomor_foto,kategori,skor_mapping,status_mapping
-1,Sari Roti Roti Sobek Rasa Cokelat 180 g,Sari Roti Roti Sobek Rasa Cokelat.jpg,066.jpg,1,0.8458333333333333,MATCH
-2,Sari Roti Roti Tawar Rasa Original 200 g,Sari Roti Roti Tawar Rasa Original.jpg,071.jpg,1,0.8472972972972973,MATCH
-3,Aoka Roti Panggang Rasa Cokelat 60 g,Aoka Roti Panggang Rasa Cokelat.jpg,002.jpg,1,0.8514925373134329,MATCH
-4,Mr Bread Donat Rasa Cokelat 4 pcs / 160 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.7262626262626263,MATCH
-5,Holland Bakery Roti Manis Rasa Cokelat 70 g,Holland Bakery Roti Manis Rasa Cokelat.jpg,014.jpg,1,0.8723765432098765,MATCH
-6,BreadTalk Roti Isi Rasa Sosis 85 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.6782258064516129,MATCH
-7,Roti'O Coffee Bun Rasa Original Coffee 70 g,Roti'O Coffee Bun Rasa Original Coffee.jpg,055.jpg,1,0.8723765432098765,MATCH
-8,Tous Les Jours Croissant Rasa Butter 65 g,Tous Les Jours Croissant Rasa Butter.jpg,095.jpg,1,0.8702922077922077,MATCH
-9,MyRoti Sandwich Rasa Telur 100 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,0.6483333333333334,MATCH
-10,Sharon Bolu Kukus Rasa Pandan 180 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.6077294685990338,MATCH
-11,Rotiboy Coffee Bun Rasa Original 70 g,Rotiboy Coffee Bun Rasa Original.jpg,057.jpg,1,0.8528985507246377,MATCH
-12,Holland Bakery Brownies Rasa Cokelat 250 g,Holland Bakery Brownies Rasa Cokelat Topping Almond.jpg,012.jpg,1,0.7256272401433692,MATCH
-13,Sari Roti Roti Sobek Rasa Keju 180 g,Sari Roti Roti Sobek Rasa Keju.jpg,068.jpg,1,0.8409090909090909,MATCH
-14,Sari Roti Roti Tawar Rasa Gandum 200 g,Sari Roti Roti Tawar Rasa Gandum.jpg,070.jpg,1,0.8442857142857143,MATCH
-15,Aoka Roti Panggang Rasa Vanila 60 g,Aoka Roti Panggang Rasa Vanila.jpg,006.jpg,1,0.8500000000000001,MATCH
-16,Mr Bread Donat Rasa Gula 4 pcs / 160 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.5939682539682539,MATCH
-17,Holland Bakery Roti Manis Rasa Keju 70 g,Holland Bakery Roti Manis Rasa Keju.jpg,015.jpg,1,0.8691666666666666,MATCH
-18,BreadTalk Roti Isi Rasa Keju 85 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.8467213114754099,MATCH
-19,Roti'O Coffee Bun Rasa Butter 70 g,Roti'O Coffee Bun Rasa Butter.jpg,054.jpg,1,0.8609126984126984,MATCH
-20,Tous Les Jours Croissant Rasa Cokelat 65 g,Tous Les Jours Croissant Rasa Cokelat.jpg,096.jpg,1,0.8713607594936709,MATCH
-21,MyRoti Sandwich Rasa Cokelat 100 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,0.8204301075268817,MATCH
-22,Sharon Bolu Kukus Rasa Cokelat 180 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.6384126984126984,MATCH
-23,Rotiboy Coffee Bun Rasa Cheese 70 g,Rotiboy Coffee Bun Rasa Cheese.jpg,056.jpg,1,0.8500000000000001,MATCH
-24,Holland Bakery Brownies Rasa Keju 250 g,Holland Bakery Brownies Rasa Coklat Topping Keju.jpg,013.jpg,1,0.6875478927203065,MATCH
-25,Sari Roti Roti Sobek Rasa Cokelat & Pisang 180 g,Sari Roti Roti Sobek Rasa Cokelat.jpg,066.jpg,1,0.7617879746835443,MATCH
-26,Sari Roti Roti Tawar Rasa Double Soft 200 g,Sari Roti Roti Tawar Rasa Double Soft.jpg,069.jpg,1,0.86375,MATCH
-27,Aoka Roti Panggang Rasa Pandan 60 g,Aoka Roti Panggang Rasa pandan.jpg,005.jpg,1,0.8500000000000001,MATCH
-28,Mr Bread Donat Rasa Keju 4 pcs / 160 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.5939682539682539,MATCH
-29,Holland Bakery Roti Manis Rasa Srikaya 70 g,Holland Bakery Roti Manis Rasa Keju.jpg,015.jpg,1,0.7277777777777777,MATCH
-30,BreadTalk Roti Isi Rasa Cokelat 85 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.703125,MATCH
-31,Roti'O Coffee Bun Rasa Original Coffee 85 g,Roti'O Coffee Bun Rasa Original Coffee.jpg,055.jpg,1,0.8723765432098765,MATCH
-32,Tous Les Jours Croissant Rasa Almond 65 g,Tous Les Jours Croissant Rasa Cokelat.jpg,096.jpg,1,0.711111111111111,MATCH
-33,MyRoti Sandwich Rasa Keju 100 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,0.6567796610169492,MATCH
-34,Sharon Bolu Kukus Rasa Vanila 180 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.6077294685990338,MATCH
-35,Rotiboy Coffee Bun Rasa Original 90 g,Rotiboy Coffee Bun Rasa Original.jpg,057.jpg,1,0.8528985507246377,MATCH
-36,Holland Bakery Brownies Rasa Cokelat 300 g,Holland Bakery Brownies Rasa Cokelat Topping Almond.jpg,012.jpg,1,0.7256272401433692,MATCH
-37,Sari Roti Roti Sobek Rasa Susu 180 g,Sari Roti Roti Sobek Rasa Keju.jpg,068.jpg,1,0.7068181818181818,MATCH
-38,Sari Roti Roti Tawar Rasa Original 350 g,Sari Roti Roti Tawar Rasa Original.jpg,071.jpg,1,0.8472972972972973,MATCH
-39,Aoka Roti Panggang Rasa Stroberi 60 g,Aoka Roti Panggang Rasa blueerry.jpg,001.jpg,1,0.683695652173913,MATCH
-40,Mr Bread Donat Rasa Stroberi 4 pcs / 160 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.5474626865671642,PERLU_CEK
-41,Holland Bakery Roti Manis Rasa Abon 70 g,Holland Bakery Roti Manis Rasa Keju.jpg,015.jpg,1,0.7317777777777777,MATCH
-42,BreadTalk Roti Isi Rasa Ayam 85 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.6864754098360655,MATCH
-43,Roti'O Coffee Bun Rasa Butter 85 g,Roti'O Coffee Bun Rasa Butter.jpg,054.jpg,1,0.8609126984126984,MATCH
-44,Tous Les Jours Croissant Rasa Butter 80 g,Tous Les Jours Croissant Rasa Butter.jpg,095.jpg,1,0.8702922077922077,MATCH
-45,MyRoti Sandwich Rasa Telur 130 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,0.6483333333333334,MATCH
-46,Sharon Bolu Kukus Rasa Pandan 250 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.6077294685990338,MATCH
-47,Rotiboy Coffee Bun Rasa Cheese 90 g,Rotiboy Coffee Bun Rasa Cheese.jpg,056.jpg,1,0.8500000000000001,MATCH
-48,Holland Bakery Brownies Rasa Keju 300 g,Holland Bakery Brownies Rasa Coklat Topping Keju.jpg,013.jpg,1,0.6875478927203065,MATCH
-49,Sari Roti Roti Sobek Rasa Cokelat 200 g,Sari Roti Roti Sobek Rasa Cokelat.jpg,066.jpg,1,0.8458333333333333,MATCH
-50,Sari Roti Roti Tawar Rasa Gandum 350 g,Sari Roti Roti Tawar Rasa Gandum.jpg,070.jpg,1,0.8442857142857143,MATCH
-51,Aoka Roti Panggang Rasa Cokelat 70 g,Aoka Roti Panggang Rasa Cokelat.jpg,002.jpg,1,0.8514925373134329,MATCH
-52,Mr Bread Donat Rasa Cokelat 6 pcs / 240 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.7262626262626263,MATCH
-53,Holland Bakery Roti Manis Rasa Cokelat 90 g,Holland Bakery Roti Manis Rasa Cokelat.jpg,014.jpg,1,0.8723765432098765,MATCH
-54,BreadTalk Roti Isi Rasa Sosis 100 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.6702380952380953,MATCH
-55,Roti'O Coffee Bun Original Coffee 70 g Paket 55,Roti'O Coffee Bun Rasa Original Coffee.jpg,055.jpg,1,0.6797058823529412,MATCH
-56,Tous Les Jours Croissant Rasa Cokelat 80 g,Tous Les Jours Croissant Rasa Cokelat.jpg,096.jpg,1,0.8713607594936709,MATCH
-57,MyRoti Sandwich Rasa Cokelat 130 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,0.8204301075268817,MATCH
-58,Sharon Bolu Kukus Rasa Cokelat 250 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.6384126984126984,MATCH
-59,Rotiboy Coffee Bun Original 70 g Paket 59,Rotiboy Coffee Bun Rasa Original.jpg,057.jpg,1,0.6363774733637747,MATCH
-60,Holland Bakery Brownies Cokelat 250 g Paket 60,Holland Bakery Brownies Rasa Cokelat Topping Almond.jpg,012.jpg,1,0.5963448922211809,MATCH
-61,Sari Roti Roti Sobek Rasa Keju 200 g,Sari Roti Roti Sobek Rasa Keju.jpg,068.jpg,1,0.8409090909090909,MATCH
-62,Sari Roti Roti Tawar Rasa Double Soft 350 g,Sari Roti Roti Tawar Rasa Double Soft.jpg,069.jpg,1,0.86375,MATCH
-63,Aoka Roti Panggang Rasa Vanila 70 g,Aoka Roti Panggang Rasa Vanila.jpg,006.jpg,1,0.8500000000000001,MATCH
-64,HokBen Paket Bento Rasa Chicken Teriyaki 250 g,Yummy Choice Onigiri Chicken Teriyaki.jpg,213.jpg,2,0.40821467688937574,PERLU_CEK
-65,Yoshinoya Beef Bowl Rasa Original 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.29929653679653684,PERLU_CEK
-66,Solaria Nasi Goreng Rasa Seafood 300 g,Nasi Goreng Seafood.jpg,147.jpg,2,0.5833333333333334,MATCH
-67,Alfamart Rice Box Rasa Ayam Teriyaki 250 g,Yummy Choice Onigiri Chicken Teriyaki.jpg,213.jpg,2,0.3089135021097047,PERLU_CEK
-68,Indomaret Paket Nasi Rasa Ayam Sambal Matah 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.5904911180773249,MATCH
-69,Fiesta Chicken Karage Meal Rasa Original 200 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.29001831501831504,PERLU_CEK
-70,Dapur Umum Nasi Ayam Rasa Ayam Bakar 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.3508333333333334,PERLU_CEK
-71,Mitra Kuliner Mie Goreng Rasa Jawa 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5175324675324675,PERLU_CEK
-72,Mitra Kuliner Gado-Gado Rasa Bumbu Kacang 250 g,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.7826054216867471,MATCH
-73,Mitra Kuliner Pempek Rasa Kapal Selam 3 pcs / 220 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.7693023255813953,MATCH
-74,Mitra Kuliner Soto Ayam Rasa Original 300 ml,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.6212686567164178,MATCH
-75,Mitra Kuliner Spaghetti Rasa Bolognese 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5062345679012346,PERLU_CEK
-76,HokBen Paket Bento Rasa Beef Yakiniku 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.3472222222222222,PERLU_CEK
-77,Yoshinoya Beef Bowl Rasa Spicy 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.2751126126126126,PERLU_CEK
-78,Solaria Nasi Goreng Rasa Ayam 300 g,Nasi Goreng Ayam Geprek.jpg,144.jpg,2,0.534698275862069,PERLU_CEK
-79,Alfamart Rice Box Rasa Chicken Katsu 250 g,Indomaret Mie Hot Chicken.jpg,130.jpg,2,0.36166892808683854,PERLU_CEK
-80,Indomaret Paket Nasi Rasa Ayam Teriyaki 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.6098795180722891,MATCH
-81,Fiesta Chicken Karage Meal Rasa Spicy 200 g,Yummy Choice Onigiri Chicken Spicy Mayo.jpg,212.jpg,2,0.3278455284552846,PERLU_CEK
-82,Dapur Umum Nasi Ayam Rasa Ayam Geprek 300 g,Nasi Goreng Ayam Geprek.jpg,144.jpg,2,0.4712121212121212,PERLU_CEK
-83,Mitra Kuliner Mie Goreng Rasa Pedas 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5121212121212122,PERLU_CEK
-84,Mitra Kuliner Gado-Gado Rasa Bumbu Kacang 300 g,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.7826054216867471,MATCH
-85,Mitra Kuliner Pempek Rasa Lenjer 3 pcs / 220 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5766554433221099,MATCH
-86,Mitra Kuliner Soto Ayam Rasa Original 400 ml,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.6212686567164178,MATCH
-87,Mitra Kuliner Spaghetti Rasa Carbonara 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5062345679012346,PERLU_CEK
-88,HokBen Paket Bento Rasa Chicken Katsu 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.3632716049382716,PERLU_CEK
-89,Yoshinoya Beef Bowl Rasa Original 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.29929653679653684,PERLU_CEK
-90,Solaria Nasi Goreng Rasa Special 300 g,Nasi Goreng Ayam Suwir.jpg,145.jpg,2,0.4461111111111111,PERLU_CEK
-91,Alfamart Rice Box Rasa Beef Blackpepper 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.2931881371640408,PERLU_CEK
-92,Indomaret Paket Nasi Rasa Telur Balado 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.864939024390244,MATCH
-93,Fiesta Chicken Karage Meal Rasa Original 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.29001831501831504,PERLU_CEK
-94,Dapur Umum Nasi Ayam Rasa Ayam Suwir 300 g,Nasi Kepal Ayam Suwir.jpg,151.jpg,2,0.4674603174603174,PERLU_CEK
-95,Mitra Kuliner Mie Goreng Rasa Ayam 250 g,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.5293650793650794,PERLU_CEK
-96,Mitra Kuliner Gado-Gado Bumbu Kacang 250 g Paket 33,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.732375478927203,MATCH
-97,Mitra Kuliner Pempek Rasa Kapal Selam 4 pcs / 280 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.7693023255813953,MATCH
-98,Mitra Kuliner Soto Ayam Original 300 ml Paket 35,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.5766823161189358,MATCH
-99,Mitra Kuliner Spaghetti Rasa Bolognese 300 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5062345679012346,PERLU_CEK
-100,HokBen Paket Bento Rasa Chicken Teriyaki 300 g,Yummy Choice Onigiri Chicken Teriyaki.jpg,213.jpg,2,0.40821467688937574,PERLU_CEK
-101,Yoshinoya Beef Bowl Rasa Spicy 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.2751126126126126,PERLU_CEK
-102,Solaria Nasi Goreng Rasa Seafood 350 g,Nasi Goreng Seafood.jpg,147.jpg,2,0.5833333333333334,MATCH
-103,Alfamart Rice Box Rasa Ayam Teriyaki 300 g,Yummy Choice Onigiri Chicken Teriyaki.jpg,213.jpg,2,0.3089135021097047,PERLU_CEK
-104,Indomaret Paket Nasi Rasa Ayam Sambal Matah 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.5904911180773249,MATCH
-105,Fiesta Chicken Karage Meal Rasa Spicy 250 g,Yummy Choice Onigiri Chicken Spicy Mayo.jpg,212.jpg,2,0.3278455284552846,PERLU_CEK
-106,Dapur Umum Nasi Ayam Rasa Ayam Bakar 350 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.3508333333333334,PERLU_CEK
-107,Mitra Kuliner Mie Goreng Rasa Jawa 300 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5175324675324675,PERLU_CEK
-108,Mitra Kuliner Gado-Gado Bumbu Kacang 300 g Paket 45,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.732375478927203,MATCH
-109,Mitra Kuliner Pempek Rasa Lenjer 4 pcs / 280 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5766554433221099,MATCH
-110,Mitra Kuliner Soto Ayam Original 400 ml Paket 47,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.5766823161189358,MATCH
-111,Mitra Kuliner Spaghetti Rasa Carbonara 300 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5062345679012346,PERLU_CEK
-112,HokBen Paket Bento Rasa Beef Yakiniku 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.3472222222222222,PERLU_CEK
-113,Yoshinoya Beef Bowl Original 250 g Paket 50,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.26376811594202904,PERLU_CEK
-114,Solaria Nasi Goreng Rasa Ayam 350 g,Nasi Goreng Ayam Geprek.jpg,144.jpg,2,0.534698275862069,PERLU_CEK
-115,Alfamart Rice Box Rasa Chicken Katsu 300 g,Indomaret Mie Hot Chicken.jpg,130.jpg,2,0.36166892808683854,PERLU_CEK
-116,Indomaret Paket Nasi Rasa Ayam Teriyaki 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.6098795180722891,MATCH
-117,Fiesta Chicken Karage Meal Original 200 g Paket 54,Yummy Choice Onigiri Chicken Teriyaki.jpg,213.jpg,2,0.2660035366931919,PERLU_CEK
-118,Dapur Umum Nasi Ayam Rasa Ayam Geprek 350 g,Nasi Goreng Ayam Geprek.jpg,144.jpg,2,0.4712121212121212,PERLU_CEK
-119,Mitra Kuliner Mie Goreng Rasa Pedas 300 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5121212121212122,PERLU_CEK
-120,Mitra Kuliner Gado-Gado Bumbu Kacang 250 g Paket 57,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.732375478927203,MATCH
-121,Mitra Kuliner Pempek Kapal Selam 3 pcs / 220 g Paket 58,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6080555555555556,MATCH
-122,Mitra Kuliner Soto Ayam Original 300 ml Paket 59,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.5766823161189358,MATCH
-123,Mitra Kuliner Spaghetti Bolognese 250 g Paket 60,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.3812676056338028,PERLU_CEK
-124,HokBen Paket Bento Rasa Chicken Katsu 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.3632716049382716,PERLU_CEK
-125,Yoshinoya Beef Bowl Spicy 250 g Paket 62,Yummy Choice Onigiri Chicken Spicy Mayo.jpg,212.jpg,2,0.2408471275559883,PERLU_CEK
-126,Solaria Nasi Goreng Rasa Special 350 g,Nasi Goreng Ayam Suwir.jpg,145.jpg,2,0.4461111111111111,PERLU_CEK
-127,Chitato Potato Chips Rasa Sapi Panggang 68 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.4228571428571429,PERLU_CEK
-128,Qtela Keripik Singkong Rasa Original 60 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.31024774774774777,PERLU_CEK
-129,Taro Net Snack Rasa BBQ 65 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.301747311827957,PERLU_CEK
-130,Tango Wafer Rasa Cokelat 130 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.30007215007215005,PERLU_CEK
-131,Nabati Richeese Wafer Rasa Keju 110 g,Alfamart Pilus Keju.jpg,336.jpg,5,0.271031746031746,PERLU_CEK
-132,Oreo Chocolate Sandwich Cookies Rasa Vanila 119 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.2618628359592215,PERLU_CEK
-133,Roma Malkist Rasa Abon 120 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.28888888888888886,PERLU_CEK
-134,SilverQueen Chocolate Bar Rasa Almond 33 g,Indomaret Kacang Almond.jpg,370.jpg,5,0.3388888888888889,PERLU_CEK
-135,Pocky Biscuit Sticks Rasa Chocolate 40 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.25754504504504505,PERLU_CEK
-136,Garuda Kacang Atom Rasa Original 100 g,garuda kacang Atom.jpg,363.jpg,5,0.567857142857143,MATCH
-137,Kusuka Keripik Singkong Rasa Original 60 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.32383333333333336,PERLU_CEK
-138,Beng-Beng Wafer Cokelat Rasa Original 22 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.21983333333333335,PERLU_CEK
-139,Piattos Potato Crisps Rasa Sapi Panggang 68 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.3812676056338028,PERLU_CEK
-140,Momogi Jagung Bakar Snack Rasa Jagung Bakar 15 g,Dua Kelinci Sukro Oven Rasa Jagung Bakar.jpg,357.jpg,5,0.42045454545454547,PERLU_CEK
-141,Chitato Potato Chips Rasa BBQ 68 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.27769607843137256,PERLU_CEK
-142,Qtela Keripik Singkong Rasa Balado 60 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.3675228310502283,PERLU_CEK
-143,Taro Net Snack Rasa Seaweed 65 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.30492424242424243,PERLU_CEK
-144,Tango Wafer Rasa Vanila 130 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.32070707070707066,PERLU_CEK
-145,Nabati Richeese Wafer Rasa Cokelat 110 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.26067351598173516,PERLU_CEK
-146,Oreo Chocolate Sandwich Cookies Rasa Cokelat 119 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.24620018535681187,PERLU_CEK
-147,Roma Malkist Rasa Keju 120 g,Alfamart Pilus Keju.jpg,336.jpg,5,0.3203457446808511,PERLU_CEK
-148,SilverQueen Chocolate Bar Rasa Cashew 33 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.2515350877192983,PERLU_CEK
-149,Pocky Biscuit Sticks Rasa Strawberry 40 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.27183333333333337,PERLU_CEK
-150,Garuda Kacang Atom Rasa Pedas 100 g,garuda kacang Atom.jpg,363.jpg,5,0.5915094339622642,MATCH
-151,Kusuka Keripik Singkong Rasa Balado 60 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.38051801801801804,PERLU_CEK
-152,Beng-Beng Wafer Cokelat Rasa Original Berisi 10 pcs,Dua Kelinci Sukro Oven Rasa Jagung Bakar.jpg,357.jpg,5,0.2392857142857143,PERLU_CEK
-153,Piattos Potato Crisps Rasa Sambal BBQ 68 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.24929149797570854,PERLU_CEK
-154,Momogi Jagung Bakar Snack Rasa Cokelat 15 g,Alfamidi Pang Pang Jagung Bakar.jpg,344.jpg,5,0.33351351351351355,PERLU_CEK
-155,Chitato Potato Chips Rasa Sambal Matah 68 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.2801698301698302,PERLU_CEK
-156,Qtela Keripik Singkong Rasa Tempe 60 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.34043427230046946,PERLU_CEK
-157,Taro Net Snack Rasa Sapi Panggang 65 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.43562500000000004,PERLU_CEK
-158,Tango Wafer Rasa Pandan 130 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.325366568914956,PERLU_CEK
-159,Nabati Richeese Wafer Rasa Keju 145 g,Alfamart Pilus Keju.jpg,336.jpg,5,0.271031746031746,PERLU_CEK
-160,Oreo Chocolate Sandwich Cookies Rasa Strawberry 119 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.2510610079575597,PERLU_CEK
-161,Roma Malkist Rasa Cokelat 120 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.2552556818181818,PERLU_CEK
-162,SilverQueen Chocolate Bar Rasa Fruit & Nut 33 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.22439143135345668,PERLU_CEK
-163,Pocky Biscuit Sticks Rasa Matcha 40 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.28550469483568075,PERLU_CEK
-164,Garuda Kacang Atom Rasa Original 120 g,garuda kacang Atom.jpg,363.jpg,5,0.567857142857143,MATCH
-165,Kusuka Keripik Singkong Rasa Keju 60 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.34043427230046946,PERLU_CEK
-166,Beng-Beng Wafer Cokelat Original 22 g Paket 40,Dua Kelinci Koro Pedas.jpg,351.jpg,5,0.1911764705882353,PERLU_CEK
-167,Piattos Potato Crisps Rasa Sapi Panggang 75 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.3812676056338028,PERLU_CEK
-168,Momogi Jagung Bakar Snack Rasa Jagung Bakar 24 g,Dua Kelinci Sukro Oven Rasa Jagung Bakar.jpg,357.jpg,5,0.42045454545454547,PERLU_CEK
-169,Chitato Potato Chips Rasa Sapi Panggang 75 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.4228571428571429,PERLU_CEK
-170,Qtela Keripik Singkong Rasa Original 75 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.31024774774774777,PERLU_CEK
-171,Taro Net Snack Rasa BBQ 75 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.301747311827957,PERLU_CEK
-172,Tango Wafer Rasa Cokelat 160 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.30007215007215005,PERLU_CEK
-173,Nabati Richeese Wafer Rasa Cokelat 145 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.26067351598173516,PERLU_CEK
-174,Oreo Chocolate Sandwich Cookies Rasa Vanila 133 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.2618628359592215,PERLU_CEK
-175,Roma Malkist Rasa Abon 135 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.28888888888888886,PERLU_CEK
-176,SilverQueen Chocolate Bar Rasa Almond 55 g,Indomaret Kacang Almond.jpg,370.jpg,5,0.3388888888888889,PERLU_CEK
-177,Pocky Biscuit Sticks Rasa Chocolate 45 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.25754504504504505,PERLU_CEK
-178,Garuda Kacang Atom Rasa Pedas 120 g,garuda kacang Atom.jpg,363.jpg,5,0.5915094339622642,MATCH
-179,Kusuka Keripik Singkong Rasa Original 75 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.32383333333333336,PERLU_CEK
-180,Beng-Beng Wafer Cokelat Original Berisi 10 pcs Paket 54,Dua Kelinci Pilus Sapi Panggang.jpg,355.jpg,5,0.19651162790697674,PERLU_CEK
-181,Piattos Potato Crisps Rasa Sambal BBQ 75 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.24929149797570854,PERLU_CEK
-182,Momogi Jagung Bakar Snack Rasa Cokelat 24 g,Alfamidi Pang Pang Jagung Bakar.jpg,344.jpg,5,0.33351351351351355,PERLU_CEK
-183,Chitato Potato Chips Rasa BBQ 75 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.27769607843137256,PERLU_CEK
-184,Qtela Keripik Singkong Rasa Balado 75 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.3675228310502283,PERLU_CEK
-185,Taro Net Snack Rasa Seaweed 75 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.30492424242424243,PERLU_CEK
-186,Tango Wafer Rasa Vanila 160 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.32070707070707066,PERLU_CEK
-187,Nabati Richeese Wafer Keju 110 g Paket 61,Alfamart Pilus Keju.jpg,336.jpg,5,0.25166666666666665,PERLU_CEK
-188,Oreo Chocolate Sandwich Cookies Rasa Cokelat 133 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.24620018535681187,PERLU_CEK
-189,Roma Malkist Rasa Keju 135 g,Alfamart Pilus Keju.jpg,336.jpg,5,0.3203457446808511,PERLU_CEK
-190,Cimory Yogurt Drink Rasa Hazelnut 250 ml,Teh Pucuk Harum 250ml.jpg,309.jpg,3,0.27704918032786885,PERLU_CEK
-191,Ultra Milk UHT Milk Rasa Full Cream 200 ml,Le Mineral 600ml.jpg,272.jpg,3,0.2689655172413793,PERLU_CEK
-192,Indomilk Susu UHT Rasa Cokelat 190 ml,Le Mineral 1500ml.jpg,270.jpg,3,0.24074074074074073,PERLU_CEK
-193,Teh Pucuk Harum Teh Melati Rasa Original 350 ml,Teh Pucuk Harum Less Sugar 350ml.jpg,314.jpg,3,0.5233026467203682,PERLU_CEK
-194,Aqua Air Mineral Rasa Original 330 ml,Le Mineral 330ml.jpg,271.jpg,3,0.38228511530398324,PERLU_CEK
-195,Le Minerale Air Mineral Rasa Original 600 ml,Le Mineral 600ml.jpg,272.jpg,3,0.42444444444444446,PERLU_CEK
-196,Fruit Tea Teh Rasa Rasa Apel 350 ml,Fruit Tea Kaleng Apel.jpg,251.jpg,3,0.5026785714285714,PERLU_CEK
-197,Frestea Teh Melati Rasa Original 350 ml,Teh Kotak Teh Melati.jpg,308.jpg,3,0.3959745762711865,PERLU_CEK
-198,Pocari Sweat Ion Supply Drink Rasa Original 350 ml,Good Day Original Cappucino.jpg,261.jpg,3,0.28241341991341995,PERLU_CEK
-199,Nu Green Tea Teh Hijau Rasa Original 330 ml,NU Green Tea Ori.jpg,285.jpg,3,0.4575423728813559,PERLU_CEK
-200,Floridina Minuman Jeruk Rasa Original 350 ml,Le Mineral 330ml.jpg,271.jpg,3,0.30333333333333334,PERLU_CEK
-201,Buavita Jus Buah Rasa Jambu 250 ml,Buavita Jambu.jpg,227.jpg,3,0.4595744680851064,PERLU_CEK
-202,Good Day Kopi Susu Rasa Mocacinno 250 ml,Good Day Funtastic Mocacinno.jpg,259.jpg,3,0.5372549019607844,PERLU_CEK
-203,Cimory Yogurt Drink Rasa Blueberry 250 ml,Teh Pucuk Harum 250ml.jpg,309.jpg,3,0.25161290322580643,PERLU_CEK
-204,Ultra Milk UHT Milk Rasa Cokelat 200 ml,Le Mineral 600ml.jpg,272.jpg,3,0.26,PERLU_CEK
-205,Indomilk Susu UHT Rasa Vanila 190 ml,Le Mineral 1500ml.jpg,270.jpg,3,0.24528301886792456,PERLU_CEK
-206,Teh Pucuk Harum Teh Melati Rasa Original 500 ml,Teh Pucuk Harum 500ml.jpg,312.jpg,3,0.5181372549019608,PERLU_CEK
-207,Aqua Air Mineral Rasa Original 600 ml,Le Mineral 600ml.jpg,272.jpg,3,0.38228511530398324,PERLU_CEK
-208,Le Minerale Air Mineral Rasa Original 1.5 L,Le Mineral 1500ml.jpg,270.jpg,3,0.37333333333333335,PERLU_CEK
-209,Fruit Tea Teh Rasa Rasa Blackcurrant 350 ml,Fruit Tea Blackcurrant.jpg,246.jpg,3,0.5900000000000001,MATCH
-210,Frestea Teh Melati Rasa Madu 350 ml,Teh Kotak Teh Melati.jpg,308.jpg,3,0.41840909090909084,PERLU_CEK
-211,Pocari Sweat Ion Supply Drink Rasa Original 500 ml,Good Day Original Cappucino.jpg,261.jpg,3,0.28241341991341995,PERLU_CEK
-212,Nu Green Tea Teh Hijau Rasa Madu 330 ml,NU Green Tea Ori.jpg,285.jpg,3,0.43590909090909086,PERLU_CEK
-213,Floridina Minuman Jeruk Rasa Original 500 ml,Le Mineral 1500ml.jpg,270.jpg,3,0.319672131147541,PERLU_CEK
-214,Buavita Jus Buah Rasa Mangga 250 ml,Buavita Mangga.jpg,230.jpg,3,0.4714285714285714,PERLU_CEK
-215,Good Day Kopi Susu Rasa Carrebian Nut 250 ml,Good Day Funtastic Mocacinno.jpg,259.jpg,3,0.38863636363636367,PERLU_CEK
-216,Cimory Yogurt Drink Rasa Strawberry 250 ml,Fruit Tea Strawberry.jpg,256.jpg,3,0.3534050179211469,PERLU_CEK
-217,Ultra Milk UHT Milk Rasa Strawberry 200 ml,Fruit Tea Strawberry.jpg,256.jpg,3,0.3743727598566308,PERLU_CEK
-218,Indomilk Susu UHT Rasa Strawberry 190 ml,Fruit Tea Strawberry.jpg,256.jpg,3,0.3638888888888889,PERLU_CEK
-219,Teh Pucuk Harum Teh Melati Original 350 ml Paket 30,Teh Pucuk Harum Less Sugar 350ml.jpg,314.jpg,3,0.49472891566265065,PERLU_CEK
-220,Aqua Air Mineral Rasa Original 1.5 L,Nescafe Kaleng Original.jpg,282.jpg,3,0.32144067796610165,PERLU_CEK
-221,Le Minerale Air Mineral Original 600 ml Paket 32,Le Mineral 600ml.jpg,272.jpg,3,0.395,PERLU_CEK
-222,Fruit Tea Teh Rasa Rasa Guava 350 ml,Fruit Tea Strawberry.jpg,256.jpg,3,0.4125,PERLU_CEK
-223,Frestea Teh Melati Rasa Original 500 ml,Teh Kotak Teh Melati.jpg,308.jpg,3,0.3959745762711865,PERLU_CEK
-224,Pocari Sweat Ion Supply Drink Original 350 ml Paket 35,Good Day Original Cappucino.jpg,261.jpg,3,0.26766381766381764,PERLU_CEK
-225,Nu Green Tea Teh Hijau Rasa Original 450 ml,NU Green Tea Ori.jpg,285.jpg,3,0.4575423728813559,PERLU_CEK
-226,Floridina Minuman Jeruk Original 350 ml Paket 37,Le Mineral 330ml.jpg,271.jpg,3,0.284375,PERLU_CEK
-227,Buavita Jus Buah Rasa Jeruk 250 ml,Buavita Jeruk.jpg,228.jpg,3,0.4595744680851064,PERLU_CEK
-228,Good Day Kopi Susu Rasa Vanilla Latte 250 ml,Good Day Tiramisu Bliss.jpg,262.jpg,3,0.33527815468113975,PERLU_CEK
-229,Cimory Yogurt Drink Rasa Original 250 ml,Good Day Original Cappucino.jpg,261.jpg,3,0.32604477611940297,PERLU_CEK
-230,Ultra Milk UHT Milk Rasa Taro 200 ml,Le Mineral 600ml.jpg,272.jpg,3,0.275,PERLU_CEK
-231,Indomilk Susu UHT Rasa Cokelat 250 ml,Teh Botol Sosro Kotak 250ml.jpg,299.jpg,3,0.3046875,PERLU_CEK
-232,Teh Pucuk Harum Teh Melati Original 500 ml Paket 43,Teh Pucuk Harum 500ml.jpg,312.jpg,3,0.4841666666666667,PERLU_CEK
-233,Aqua Air Mineral Original 330 ml Paket 44,Le Mineral 330ml.jpg,271.jpg,3,0.35429824561403506,PERLU_CEK
-234,Le Minerale Air Mineral Original 1.5 L Paket 45,Le Mineral 1500ml.jpg,270.jpg,3,0.34801136363636365,PERLU_CEK
-235,Fruit Tea Teh Rasa Rasa Apel 500 ml,Fruit Tea Kaleng Apel.jpg,251.jpg,3,0.5026785714285714,PERLU_CEK
-236,Frestea Teh Melati Rasa Madu 500 ml,Teh Kotak Teh Melati.jpg,308.jpg,3,0.41840909090909084,PERLU_CEK
-237,Pocari Sweat Ion Supply Drink Original 500 ml Paket 48,Good Day Original Cappucino.jpg,261.jpg,3,0.26766381766381764,PERLU_CEK
-238,Nu Green Tea Teh Hijau Rasa Madu 450 ml,NU Green Tea Ori.jpg,285.jpg,3,0.43590909090909086,PERLU_CEK
-239,Floridina Minuman Jeruk Original 500 ml Paket 50,Le Mineral 1500ml.jpg,270.jpg,3,0.30000000000000004,PERLU_CEK
-240,Buavita Jus Buah Rasa Jambu 1 L,Buavita Jambu.jpg,227.jpg,3,0.4840909090909091,PERLU_CEK
-241,Good Day Kopi Susu Rasa Mocacinno 250 ml · Paket 241,Good Day Funtastic Mocacinno.jpg,259.jpg,3,0.46212121212121215,PERLU_CEK
-242,Cimory Yogurt Drink Rasa Hazelnut ,Caffino Oat Marie Latte.jpg,232.jpg,3,0.2785714285714286,PERLU_CEK
-243,Ultra Milk UHT Milk Rasa Full Cream 250 ml,Le Mineral 1500ml.jpg,270.jpg,3,0.264406779661017,PERLU_CEK
-244,Indomilk Susu UHT Rasa Vanila 250 ml,Teh Botol Sosro Kotak 250ml.jpg,299.jpg,3,0.28888888888888886,PERLU_CEK
-245,Teh Pucuk Harum Teh Melati Original 350 ml Paket 56,Teh Pucuk Harum Less Sugar 350ml.jpg,314.jpg,3,0.49472891566265065,PERLU_CEK
-246,Aqua Air Mineral Original 600 ml Paket 57,Le Mineral 600ml.jpg,272.jpg,3,0.35429824561403506,PERLU_CEK
-247,Le Minerale Air Mineral Original 600 ml Paket 58,Le Mineral 600ml.jpg,272.jpg,3,0.395,PERLU_CEK
-248,Fruit Tea Teh Rasa Rasa Blackcurrant 500 ml,Fruit Tea Blackcurrant.jpg,246.jpg,3,0.5900000000000001,MATCH
-249,Frestea Teh Melati Original 350 ml Paket 60,Teh Kotak Teh Melati.jpg,308.jpg,3,0.36666666666666664,PERLU_CEK
-250,Pocari Sweat Ion Supply Drink Original 350 ml Paket 61,Good Day Original Cappucino.jpg,261.jpg,3,0.26766381766381764,PERLU_CEK
-251,Nu Green Tea Teh Hijau Original 330 ml Paket 62,NU Green Tea Ori.jpg,285.jpg,3,0.4256132756132756,PERLU_CEK
-252,Floridina Minuman Jeruk Original 350 ml Paket 63,Le Mineral 330ml.jpg,271.jpg,3,0.284375,PERLU_CEK
-253,Fiesta Nugget Ayam Rasa Original 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3034599728629579,PERLU_CEK
-254,So Good Chicken Stick Rasa Original 250 g,So Nice Ori.jpg,327.jpg,4,0.285,PERLU_CEK
-255,Kanzler Sosis Frankfurter Rasa Original 250 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.4439516129032258,PERLU_CEK
-256,Champ Sosis Ayam Rasa Original 375 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.30870020964360584,PERLU_CEK
-257,Belfoods Nugget Rasa Ayam 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.2733333333333333,PERLU_CEK
-258,Bernardi Bakso Sapi Rasa Original 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3185828877005347,PERLU_CEK
-259,Sunny Gold Chicken Karaage Rasa Original 250 g,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.2736842105263158,PERLU_CEK
-260,Fiesta Kentang Goreng Rasa Shoestring 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.32070707070707066,PERLU_CEK
-261,Kanzler Chicken Nugget Rasa Crispy 250 g,Kanzler Bakso Ori.jpg,319.jpg,4,0.31257309941520467,PERLU_CEK
-262,Mitra Frozen Dimsum Ayam Rasa Original 10 pcs / 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.30125,PERLU_CEK
-263,Mitra Frozen Cireng Isi Rasa Ayam Pedas 10 pcs / 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.33888888888888885,PERLU_CEK
-264,Fiesta Nugget Ayam Rasa karage 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.27181818181818185,PERLU_CEK
-265,So Good Chicken Stick Rasa Spicy 250 g,So Nice Hot.jpg,325.jpg,4,0.24724489795918367,PERLU_CEK
-266,Kanzler Sosis Frankfurter Rasa Cheese 250 g,Kanzler Sosis Keju.jpg,322.jpg,4,0.42848360655737705,PERLU_CEK
-267,Champ Sosis Ayam Rasa Sapi 375 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.34704918032786886,PERLU_CEK
-268,Belfoods Nugget Rasa Stik 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.31666666666666665,PERLU_CEK
-269,Bernardi Bakso Sapi Rasa Original 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3185828877005347,PERLU_CEK
-270,Sunny Gold Chicken Karaage Rasa Spicy 250 g,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.2493150684931507,PERLU_CEK
-271,Fiesta Kentang Goreng Rasa Crinkle Cut 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.26067351598173516,PERLU_CEK
-272,Kanzler Chicken Nugget Rasa Original 250 g,Kanzler Bakso Ori.jpg,319.jpg,4,0.3473634651600753,PERLU_CEK
-273,Mitra Frozen Dimsum Ayam Rasa Udang 10 pcs / 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.2782467532467533,PERLU_CEK
-274,Mitra Frozen Cireng Isi Rasa Keju 10 pcs / 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3485128205128205,PERLU_CEK
-275,Fiesta Nugget Ayam Rasa Cheese 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.2918181818181818,PERLU_CEK
-276,So Good Chicken Stick Rasa Original 400 g,So Nice Ori.jpg,327.jpg,4,0.285,PERLU_CEK
-277,Kanzler Sosis Frankfurter Rasa Cocktail 250 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.4229838709677419,PERLU_CEK
-278,Champ Sosis Ayam Rasa Original 500 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.30870020964360584,PERLU_CEK
-279,Belfoods Nugget Rasa Coin 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.31666666666666665,PERLU_CEK
-280,Bernardi Bakso Sapi Original 250 g Paket 28,Kanzler Bakso Ori.jpg,319.jpg,4,0.295,PERLU_CEK
-281,Sunny Gold Chicken Karaage Rasa Original 500 g,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.2736842105263158,PERLU_CEK
-282,Fiesta Kentang Goreng Rasa Shoestring 1 kg,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.32477592829705504,PERLU_CEK
-283,Kanzler Chicken Nugget Rasa Crispy 500 g,Kanzler Bakso Ori.jpg,319.jpg,4,0.31257309941520467,PERLU_CEK
-284,Mitra Frozen Dimsum Ayam Rasa Original 20 pcs / 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.30125,PERLU_CEK
-285,Mitra Frozen Cireng Isi Rasa Ayam Pedas 20 pcs / 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.33888888888888885,PERLU_CEK
-286,Fiesta Nugget Ayam Rasa Original 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3034599728629579,PERLU_CEK
-287,So Good Chicken Stick Rasa Spicy 400 g,So Nice Hot.jpg,325.jpg,4,0.24724489795918367,PERLU_CEK
-288,Kanzler Sosis Frankfurter Rasa Original 360 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.4439516129032258,PERLU_CEK
-289,Champ Sosis Ayam Rasa Sapi 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.34704918032786886,PERLU_CEK
-290,Belfoods Nugget Rasa Ayam 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.2733333333333333,PERLU_CEK
-291,Bernardi Bakso Sapi Original 500 g Paket 39,Kanzler Bakso Ori.jpg,319.jpg,4,0.295,PERLU_CEK
-292,Sunny Gold Chicken Karaage Rasa Spicy 500 g,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.2493150684931507,PERLU_CEK
-293,Fiesta Kentang Goreng Rasa Crinkle Cut 1 kg,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.2638888888888889,PERLU_CEK
-294,Kanzler Chicken Nugget Rasa Original 500 g,Kanzler Bakso Ori.jpg,319.jpg,4,0.3473634651600753,PERLU_CEK
-295,Mitra Frozen Dimsum Ayam Rasa Udang 20 pcs / 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.2782467532467533,PERLU_CEK
-296,Mitra Frozen Cireng Isi Rasa Keju 20 pcs / 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3485128205128205,PERLU_CEK
-297,Fiesta Nugget Ayam Rasa karage 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.27181818181818185,PERLU_CEK
-298,So Good Chicken Stick Original 250 g Paket 46,So Nice Ori.jpg,327.jpg,4,0.26396103896103895,PERLU_CEK
-299,Kanzler Sosis Frankfurter Rasa Cheese 360 g,Kanzler Sosis Keju.jpg,322.jpg,4,0.42848360655737705,PERLU_CEK
-300,Champ Sosis Ayam Original 375 g Paket 48,Kanzler Sosis Ori.jpg,324.jpg,4,0.2858771929824561,PERLU_CEK
-301,Belfoods Nugget Rasa Stik 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.31666666666666665,PERLU_CEK
-302,Bernardi Bakso Sapi Original 250 g Paket 50,Kanzler Bakso Ori.jpg,319.jpg,4,0.295,PERLU_CEK
-303,Sunny Gold Chicken Karaage Original 250 g Paket 51,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.24375000000000002,PERLU_CEK
-304,Fiesta Kentang Goreng Shoestring 500 g Paket 52,Sosis Goreng.jpg,329.jpg,4,0.2371939736346516,PERLU_CEK
-305,Kanzler Chicken Nugget Crispy 250 g Paket 53,Kanzler Bakso Ori.jpg,319.jpg,4,0.29073770491803275,PERLU_CEK
-306,Mitra Frozen Dimsum Ayam Original 10 pcs / 250 g Paket 54,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.2527450980392157,PERLU_CEK
-307,Mitra Frozen Cireng Isi Ayam Pedas 10 pcs / 250 g Paket 55,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.25128676470588235,PERLU_CEK
-308,Fiesta Nugget Ayam Rasa Cheese 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.2918181818181818,PERLU_CEK
-309,So Good Chicken Stick Spicy 250 g Paket 57,Yummy Choice Sosis Bakar.jpg,332.jpg,4,0.2363636363636364,PERLU_CEK
-310,Kanzler Sosis Frankfurter Rasa Cocktail 360 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.4229838709677419,PERLU_CEK
-311,Champ Sosis Ayam Sapi 375 g Paket 59,Kanzler Sosis Keju.jpg,322.jpg,4,0.27574074074074073,PERLU_CEK
-312,Belfoods Nugget Rasa Coin 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.31666666666666665,PERLU_CEK
-313,Bernardi Bakso Sapi Original 500 g Paket 61,Kanzler Bakso Ori.jpg,319.jpg,4,0.295,PERLU_CEK
-314,Sunny Gold Chicken Karaage Spicy 250 g Paket 62,Yummy Choice Sosis Bakar.jpg,332.jpg,4,0.21971830985915494,PERLU_CEK
-315,Indomie Mi Instan Rasa Mi Goreng 85 g,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.38579365079365074,PERLU_CEK
-316,Mie Sedaap Mi Instan Rasa Goreng 90 g,Mie Goreng.jpg,138.jpg,2,0.36409574468085104,PERLU_CEK
-317,Bimoli Minyak Goreng Rasa Klasik 1 L,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.3914516129032258,PERLU_CEK
-318,Rose Brand Tepung Terigu Rasa Serbaguna 500 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.2931881371640408,PERLU_CEK
-319,Gulaku Gula Tebu Rasa Premium 1 kg,Padang Gulai Usus Ayam.jpg,156.jpg,2,0.2785714285714286,PERLU_CEK
-320,Sania Beras Premium Rasa Pulen 1 kg,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.3541666666666667,PERLU_CEK
-321,ABC Sarden Rasa Saus Tomat 155 g,Udang Saus Padang.jpg,202.jpg,2,0.30419501133786847,PERLU_CEK
-322,Sasa Tepung Bumbu Rasa Serbaguna 200 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.299406779661017,PERLU_CEK
-323,Masako Bumbu Kaldu Rasa Ayam 100 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.3377777777777778,PERLU_CEK
-324,Sajiku Bumbu Praktis Rasa Nasi Goreng 20 g,Bamboe Nasi Goreng.jpg,113.jpg,2,0.4027777777777778,PERLU_CEK
-325,Kecap ABC Kecap Manis Rasa Original 135 ml,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.292457805907173,PERLU_CEK
-326,Filma Minyak Goreng Rasa Premium 1 L,Indomaret Mie Goreng ala Indonesia.jpg,128.jpg,2,0.38467532467532467,PERLU_CEK
-327,Indomie Mi Instan Rasa Soto 85 g,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.27136363636363636,PERLU_CEK
-328,Mie Sedaap Mi Instan Rasa Kari Ayam 90 g,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.2974206349206349,PERLU_CEK
-329,Bimoli Minyak Goreng Rasa Klasik 2 L,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.3914516129032258,PERLU_CEK
-330,Rose Brand Tepung Terigu Rasa Serbaguna 1 kg,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.2964352720450282,PERLU_CEK
-331,Gulaku Gula Tebu Rasa Premium 2 kg,Padang Gulai Usus Ayam.jpg,156.jpg,2,0.2785714285714286,PERLU_CEK
-332,Sania Beras Premium Rasa Pulen 5 kg,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.3541666666666667,PERLU_CEK
-333,ABC Sarden Rasa Saus Cabai 155 g,Udang Saus Padang.jpg,202.jpg,2,0.3307256235827664,PERLU_CEK
-334,Sasa Tepung Bumbu Rasa Original 200 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.30396551724137927,PERLU_CEK
-335,Masako Bumbu Kaldu Rasa Sapi 100 g,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.3103896103896104,PERLU_CEK
-336,Sajiku Bumbu Praktis Rasa Ayam Goreng 20 g,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.3758823529411765,PERLU_CEK
-337,Kecap ABC Kecap Manis Rasa Original 275 ml,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.292457805907173,PERLU_CEK
-338,Filma Minyak Goreng Rasa Premium 2 L,Indomaret Mie Goreng ala Indonesia.jpg,128.jpg,2,0.38467532467532467,PERLU_CEK
-339,Indomie Mi Instan Rasa Ayam Bawang 85 g,Yummy Choice Cwie Mie Ayam Malang.jpg,208.jpg,2,0.3158119658119658,PERLU_CEK
-340,Mie Sedaap Mi Instan Rasa Korean Spicy 90 g,Yummy Choice Onigiri Chicken Spicy Mayo.jpg,212.jpg,2,0.29451219512195126,PERLU_CEK
-341,Bimoli Minyak Goreng Klasik 1 L Paket 27,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.40606060606060607,PERLU_CEK
-342,Rose Brand Tepung Terigu Serbaguna 500 g Paket 28,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.21666666666666667,PERLU_CEK
-343,Gulaku Gula Tebu Premium 1 kg Paket 29,garuda kacang Telur.jpg,124.jpg,2,0.22807017543859648,PERLU_CEK
-344,Sania Beras Premium Pulen 1 kg Paket 30,Bamboe Nasi Goreng Pedas.jpg,112.jpg,2,0.24761904761904763,PERLU_CEK
-345,ABC Sarden Rasa Saus Tomat 425 g,Udang Saus Padang.jpg,202.jpg,2,0.30419501133786847,PERLU_CEK
-346,Sasa Tepung Bumbu Rasa Serbaguna 225 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.299406779661017,PERLU_CEK
-347,Masako Bumbu Kaldu Rasa Ayam 250 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.3377777777777778,PERLU_CEK
-348,Sajiku Bumbu Praktis Rasa Nasi Goreng 40 g,Bamboe Nasi Goreng.jpg,113.jpg,2,0.4027777777777778,PERLU_CEK
-349,Kecap ABC Kecap Manis Original 135 ml Paket 35,Ayam Asam Manis.jpg,100.jpg,2,0.24811475409836065,PERLU_CEK
-350,Filma Minyak Goreng Premium 1 L Paket 36,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.36666666666666664,PERLU_CEK
-351,Indomie Mi Instan Rasa Rendang 85 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.27848173515981733,PERLU_CEK
-352,Mie Sedaap Mi Instan Rasa Goreng 5 x 90 g,Mie Goreng.jpg,138.jpg,2,0.3249019607843137,PERLU_CEK
-353,Bimoli Minyak Goreng Klasik 2 L Paket 39,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.40606060606060607,PERLU_CEK
-354,Rose Brand Tepung Terigu Serbaguna 1 kg Paket 40,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.2194805194805195,PERLU_CEK
-355,Gulaku Gula Tebu Premium 2 kg Paket 41,garuda kacang Telur.jpg,124.jpg,2,0.22807017543859648,PERLU_CEK
-356,Sania Beras Premium Pulen 5 kg Paket 42,Bamboe Nasi Goreng Pedas.jpg,112.jpg,2,0.24761904761904763,PERLU_CEK
-357,ABC Sarden Rasa Saus Cabai 425 g,Udang Saus Padang.jpg,202.jpg,2,0.3307256235827664,PERLU_CEK
-358,Sasa Tepung Bumbu Rasa Original 225 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.30396551724137927,PERLU_CEK
-359,Masako Bumbu Kaldu Rasa Sapi 250 g,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.3103896103896104,PERLU_CEK
-360,Sajiku Bumbu Praktis Rasa Ayam Goreng 40 g,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.3758823529411765,PERLU_CEK
-361,Kecap ABC Kecap Manis Original 275 ml Paket 47,Ayam Asam Manis.jpg,100.jpg,2,0.24811475409836065,PERLU_CEK
-362,Filma Minyak Goreng Premium 2 L Paket 48,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.36666666666666664,PERLU_CEK
-363,Indomie Mi Instan Rasa Mi Goreng 5 x 85 g,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.3590174129353234,PERLU_CEK
-364,Mie Sedaap Mi Instan Rasa Kari Ayam 5 x 90 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.2786651234567901,PERLU_CEK
-365,Bimoli Minyak Goreng Klasik 1 L Paket 51,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.40606060606060607,PERLU_CEK
-366,Rose Brand Tepung Terigu Serbaguna 500 g Paket 52,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.21666666666666667,PERLU_CEK
-367,Gulaku Gula Tebu Premium 1 kg Paket 53,garuda kacang Telur.jpg,124.jpg,2,0.22807017543859648,PERLU_CEK
-368,Sania Beras Premium Pulen 1 kg Paket 54,Bamboe Nasi Goreng Pedas.jpg,112.jpg,2,0.24761904761904763,PERLU_CEK
-369,ABC Sarden Saus Tomat 155 g Paket 55,Udang Saus Padang.jpg,202.jpg,2,0.28028301886792456,PERLU_CEK
-370,Sasa Tepung Bumbu Serbaguna 200 g Paket 56,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.28550469483568075,PERLU_CEK
-371,Masako Bumbu Kaldu Ayam 100 g Paket 57,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.33527815468113975,PERLU_CEK
-372,Sajiku Bumbu Praktis Nasi Goreng 20 g Paket 58,Bamboe Nasi Goreng Pedas.jpg,112.jpg,2,0.3979220779220779,PERLU_CEK
-373,Kecap ABC Kecap Manis Original 135 ml Paket 59,Ayam Asam Manis.jpg,100.jpg,2,0.24811475409836065,PERLU_CEK
-374,Filma Minyak Goreng Premium 1 L Paket 60,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.36666666666666664,PERLU_CEK
-375,Indomie Mi Instan Rasa Soto 5 x 85 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.2533783783783784,PERLU_CEK
-376,Mie Sedaap Mi Instan Rasa Korean Spicy 5 x 90 g,Yummy Choice Onigiri Chicken Spicy Mayo.jpg,212.jpg,2,0.27885174418604647,PERLU_CEK
-377,TaniHub Fresh Pisang Cavendish Rasa Matang 500 g,Buah Semangka Potong.jpg,385.jpg,6,0.22941176470588237,PERLU_CEK
-378,TaniHub Fresh Apel Fuji Rasa Grade A 500 g,Buah Apel Potong.jpg,379.jpg,6,0.2335423197492163,PERLU_CEK
-379,TaniHub Fresh Jeruk Medan Rasa Segar 500 g,Cabe Merah Kriting.jpg,386.jpg,6,0.21666666666666667,PERLU_CEK
-380,TaniHub Fresh Pepaya Potong Rasa Siap Santap 250 g,Buah Pepaya Potong.jpg,384.jpg,6,0.3758823529411765,PERLU_CEK
-381,TaniHub Fresh Semangka Potong Rasa Siap Santap 250 g,Buah Semangka Potong.jpg,385.jpg,6,0.395,PERLU_CEK
-382,TaniHub Fresh Wortel Rasa Segar 500 g,Oseng Buncis Wortel.jpg,387.jpg,6,0.271031746031746,PERLU_CEK
-383,TaniHub Fresh Brokoli Rasa Segar 250 g,Brokoli.jpg,378.jpg,6,0.25222222222222224,PERLU_CEK
-384,TaniHub Fresh Bayam Rasa Petik Segar 1 ikat,Buah Pepaya Potong.jpg,384.jpg,6,0.21311475409836064,PERLU_CEK
-385,TaniHub Fresh Tomat Rasa Segar 500 g,Buah Semangka Potong.jpg,385.jpg,6,0.20892857142857146,PERLU_CEK
-386,TaniHub Fresh Kentang Rasa Granola 500 g,Cabe Merah Kriting.jpg,386.jpg,6,0.2241379310344828,PERLU_CEK
-387,TaniHub Fresh Paket Sayur Sop Rasa Komplit 400 g,Buah Pepaya Potong.jpg,384.jpg,6,0.2363636363636364,PERLU_CEK
-388,TaniHub Fresh Buah Naga Rasa Merah 500 g,Buah Naga Potong.jpg,382.jpg,6,0.3331349206349206,PERLU_CEK
-389,TaniHub Fresh Pisang Cavendish Rasa Matang 1 kg,Buah Semangka Potong.jpg,385.jpg,6,0.23283582089552238,PERLU_CEK
-390,TaniHub Fresh Apel Fuji Rasa Grade A 1 kg,Buah Apel Potong.jpg,379.jpg,6,0.23708133971291867,PERLU_CEK
-391,TaniHub Fresh Jeruk Medan Rasa Segar 1 kg,Cabe Merah Kriting.jpg,386.jpg,6,0.2423728813559322,PERLU_CEK
-392,TaniHub Fresh Pepaya Potong Rasa Siap Santap 400 g,Buah Pepaya Potong.jpg,384.jpg,6,0.3758823529411765,PERLU_CEK
-393,TaniHub Fresh Semangka Potong Rasa Siap Santap 400 g,Buah Semangka Potong.jpg,385.jpg,6,0.395,PERLU_CEK
-394,TaniHub Fresh Wortel Rasa Segar 1 kg,Oseng Buncis Wortel.jpg,387.jpg,6,0.27525252525252525,PERLU_CEK
-395,TaniHub Fresh Brokoli Rasa Segar 500 g,Brokoli.jpg,378.jpg,6,0.25222222222222224,PERLU_CEK
-396,TaniHub Fresh Bayam Rasa Petik Segar 2 ikat,Buah Pepaya Potong.jpg,384.jpg,6,0.21311475409836064,PERLU_CEK
-397,TaniHub Fresh Tomat Rasa Segar 1 kg,Buah Semangka Potong.jpg,385.jpg,6,0.21272727272727274,PERLU_CEK
-398,TaniHub Fresh Kentang Rasa Granola 1 kg,Cabe Merah Kriting.jpg,386.jpg,6,0.22807017543859648,PERLU_CEK
-399,TaniHub Fresh Paket Sayur Sop Rasa Komplit 600 g,Buah Pepaya Potong.jpg,384.jpg,6,0.2363636363636364,PERLU_CEK
-400,TaniHub Fresh Buah Naga Rasa Merah 1 kg,Buah Naga Potong.jpg,382.jpg,6,0.3377777777777778,PERLU_CEK
-401,TaniHub Fresh Pisang Cavendish Matang 500 g Paket 25,Buah Mangga Potong.jpg,380.jpg,6,0.2042857142857143,PERLU_CEK
-402,TaniHub Fresh Apel Fuji Grade A 500 g Paket 26,Buah Apel Potong.jpg,379.jpg,6,0.21787634408602152,PERLU_CEK
-403,TaniHub Fresh Jeruk Medan Segar 500 g Paket 27,Buah Semangka Potong.jpg,385.jpg,6,0.196969696969697,PERLU_CEK
-404,TaniHub Fresh Pepaya Potong Siap Santap 250 g Paket 28,Buah Pepaya Potong.jpg,384.jpg,6,0.35252525252525246,PERLU_CEK
-405,TaniHub Fresh Semangka Potong Siap Santap 250 g Paket 29,Buah Semangka Potong.jpg,385.jpg,6,0.37153110047846893,PERLU_CEK
-406,TaniHub Fresh Wortel Segar 500 g Paket 30,Oseng Buncis Wortel.jpg,387.jpg,6,0.25166666666666665,PERLU_CEK
-407,TaniHub Fresh Brokoli Segar 250 g Paket 31,Brokoli.jpg,378.jpg,6,0.22946428571428573,PERLU_CEK
-408,TaniHub Fresh Bayam Petik Segar 1 ikat Paket 32,Buah Semangka Potong.jpg,385.jpg,6,0.21343283582089553,PERLU_CEK
-409,TaniHub Fresh Tomat Segar 500 g Paket 33,Buah Semangka Potong.jpg,385.jpg,6,0.21666666666666667,PERLU_CEK
-410,TaniHub Fresh Kentang Granola 500 g Paket 34,Buah Mangga Potong.jpg,380.jpg,6,0.20967741935483872,PERLU_CEK
-411,TaniHub Fresh Paket Sayur Sop Komplit 400 g Paket 35,Tumis Sayur.jpg,391.jpg,6,0.22071428571428572,PERLU_CEK
-412,TaniHub Fresh Buah Naga Merah 500 g Paket 36,Buah Naga Potong.jpg,382.jpg,6,0.3083333333333333,PERLU_CEK
-413,TaniHub Fresh Pisang Cavendish Matang 1 kg Paket 37,Buah Mangga Potong.jpg,380.jpg,6,0.2072463768115942,PERLU_CEK
-414,TaniHub Fresh Apel Fuji Grade A 1 kg Paket 38,Buah Apel Potong.jpg,379.jpg,6,0.22096994535519127,PERLU_CEK
-415,TaniHub Fresh Jeruk Medan Segar 1 kg Paket 39,Cabe Merah Kriting.jpg,386.jpg,6,0.20634920634920634,PERLU_CEK
-416,TaniHub Fresh Pepaya Potong Siap Santap 400 g Paket 40,Buah Pepaya Potong.jpg,384.jpg,6,0.35252525252525246,PERLU_CEK
-417,TaniHub Fresh Semangka Potong Siap Santap 400 g Paket 41,Buah Semangka Potong.jpg,385.jpg,6,0.37153110047846893,PERLU_CEK
-418,TaniHub Fresh Wortel Segar 1 kg Paket 42,Oseng Buncis Wortel.jpg,387.jpg,6,0.25533898305084746,PERLU_CEK
-419,TaniHub Fresh Brokoli Segar 500 g Paket 43,Brokoli.jpg,378.jpg,6,0.22946428571428573,PERLU_CEK
-420,TaniHub Fresh Bayam Petik Segar 2 ikat Paket 44,Buah Semangka Potong.jpg,385.jpg,6,0.21343283582089553,PERLU_CEK
-421,TaniHub Fresh Tomat Segar 1 kg Paket 45,Buah Semangka Potong.jpg,385.jpg,6,0.22033898305084745,PERLU_CEK
-422,TaniHub Fresh Kentang Granola 1 kg Paket 46,Buah Mangga Potong.jpg,380.jpg,6,0.21311475409836064,PERLU_CEK
-423,TaniHub Fresh Paket Sayur Sop Komplit 600 g Paket 47,Tumis Sayur.jpg,391.jpg,6,0.22071428571428572,PERLU_CEK
-424,TaniHub Fresh Buah Naga Merah 1 kg Paket 48,Buah Naga Potong.jpg,382.jpg,6,0.3123728813559322,PERLU_CEK
-425,TaniHub Fresh Pisang Cavendish Matang 500 g Paket 49,Buah Mangga Potong.jpg,380.jpg,6,0.2042857142857143,PERLU_CEK
-426,TaniHub Fresh Apel Fuji Grade A 500 g Paket 50,Buah Apel Potong.jpg,379.jpg,6,0.21787634408602152,PERLU_CEK
-427,TaniHub Fresh Jeruk Medan Segar 500 g Paket 51,Buah Semangka Potong.jpg,385.jpg,6,0.196969696969697,PERLU_CEK
-428,TaniHub Fresh Pepaya Potong Siap Santap 250 g Paket 52,Buah Pepaya Potong.jpg,384.jpg,6,0.35252525252525246,PERLU_CEK
-429,TaniHub Fresh Semangka Potong Siap Santap 250 g Paket 53,Buah Semangka Potong.jpg,385.jpg,6,0.37153110047846893,PERLU_CEK
-430,TaniHub Fresh Wortel Segar 500 g Paket 54,Oseng Buncis Wortel.jpg,387.jpg,6,0.25166666666666665,PERLU_CEK
-431,TaniHub Fresh Brokoli Segar 250 g Paket 55,Brokoli.jpg,378.jpg,6,0.22946428571428573,PERLU_CEK
-432,TaniHub Fresh Bayam Petik Segar 1 ikat Paket 56,Buah Semangka Potong.jpg,385.jpg,6,0.21343283582089553,PERLU_CEK
-433,TaniHub Fresh Tomat Segar 500 g Paket 57,Buah Semangka Potong.jpg,385.jpg,6,0.21666666666666667,PERLU_CEK
-434,TaniHub Fresh Kentang Granola 500 g Paket 58,Buah Mangga Potong.jpg,380.jpg,6,0.20967741935483872,PERLU_CEK
-435,TaniHub Fresh Paket Sayur Sop Komplit 400 g Paket 59,Tumis Sayur.jpg,391.jpg,6,0.22071428571428572,PERLU_CEK
-436,TaniHub Fresh Buah Naga Merah 500 g Paket 60,Buah Naga Potong.jpg,382.jpg,6,0.3083333333333333,PERLU_CEK
-437,TaniHub Fresh Pisang Cavendish Matang 1 kg Paket 61,Buah Mangga Potong.jpg,380.jpg,6,0.2072463768115942,PERLU_CEK
-438,TaniHub Fresh Apel Fuji Grade A 1 kg Paket 62,Buah Apel Potong.jpg,379.jpg,6,0.22096994535519127,PERLU_CEK
-439,Cimory Yogurt Rasa Plain โย 200 ml,Cimory Yogurt Drink Lychee.jpg,418.jpg,7,0.5208333333333334,PERLU_CEK
-440,Greenfields Fresh Milk Rasa Full Cream 250 ml,Ultra Milk Full Cream.jpg,495.jpg,7,0.4515151515151515,PERLU_CEK
-441,Ultra Milk UHT Milk Full Cream 250 ml Paket 03,Ultra Milk Full Cream.jpg,495.jpg,7,0.5630182421227198,MATCH
-442,Indomilk Susu Kental Manis Rasa Full Cream 370 g,Frisian Flag Full Cream.jpg,439.jpg,7,0.37490396927016645,PERLU_CEK
-443,Kraft Keju Cheddar Rasa Original 165 g,Milku Original.jpg,459.jpg,7,0.31875000000000003,PERLU_CEK
-444,Prochiz Keju Slice Rasa Original 10 slices / 170 g,Milku Original.jpg,459.jpg,7,0.2866129032258064,PERLU_CEK
-445,Diamond Ice Cream Rasa Vanilla 90 ml,Frisian Flag French Vanilla Low Fat.jpg,438.jpg,7,0.34043427230046946,PERLU_CEK
-446,Elle & Vire Butter Rasa Unsalted 100 g,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.2306451612903226,PERLU_CEK
-447,Greenfields Yogurt Drink Rasa Mango 250 ml,Cimory Yogurt Drink banana.jpg,416.jpg,7,0.4027777777777778,PERLU_CEK
-448,Cimory Susu UHT Rasa Hazelnut 250 ml,Cimory Fresh Milk Hazelnut.jpg,402.jpg,7,0.4551971326164875,PERLU_CEK
-449,Cimory Yogurt Rasa Strawberry โย 200 ml,Cimory Yogurt Bites Strawberry.jpg,414.jpg,7,0.6621212121212121,MATCH
-450,Greenfields Fresh Milk Rasa Low Fat 250 ml,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.40775401069518713,PERLU_CEK
-451,Ultra Milk UHT Milk Rasa Cokelat 250 ml,Ultra Milk Coklat.jpg,494.jpg,7,0.4821428571428571,PERLU_CEK
-452,Indomilk Susu Kental Manis Rasa Cokelat 370 g,Frisian Flag Susu Sereal Coklat.jpg,443.jpg,7,0.3541666666666667,PERLU_CEK
-453,Kraft Keju Cheddar Rasa Original 180 g,Milku Original.jpg,459.jpg,7,0.31875000000000003,PERLU_CEK
-454,Prochiz Keju Slice Rasa Smoked 10 slices / 170 g,Ichitan Roasted Cheese Milk Tea.jpg,454.jpg,7,0.2532467532467533,PERLU_CEK
-455,Diamond Ice Cream Rasa Chocolate 90 ml,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.375,PERLU_CEK
-456,Elle & Vire Butter Rasa Salted 100 g,Cimory Fresh Milk Salted Caramel.jpg,409.jpg,7,0.2681818181818182,PERLU_CEK
-457,Greenfields Yogurt Drink Rasa Strawberry 250 ml,Cimory Yogurt Drink Strawberry.jpg,420.jpg,7,0.5533279220779221,MATCH
-458,Cimory Susu UHT Rasa Chocolate 250 ml,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.46371527777777777,PERLU_CEK
-459,Cimory Yogurt Rasa Blueberry โย 200 ml,Cimory Yogurt Bites Blueberry.jpg,412.jpg,7,0.6578125,MATCH
-460,Greenfields Fresh Milk Rasa Chocolate 250 ml,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.5340669014084507,PERLU_CEK
-461,Ultra Milk UHT Milk Rasa Taro 250 ml,Ultra Milk Taro.jpg,499.jpg,7,0.5323529411764706,PERLU_CEK
-462,Indomilk Susu Kental Manis Rasa Full Cream 545 g,Frisian Flag Full Cream.jpg,439.jpg,7,0.37490396927016645,PERLU_CEK
-463,Kraft Keju Cheddar Original 165 g Paket 25,Milku Original.jpg,459.jpg,7,0.2942460317460317,PERLU_CEK
-464,Prochiz Keju Slice Rasa Original 5 slices / 85 g,Milku Original.jpg,459.jpg,7,0.295,PERLU_CEK
-465,Diamond Ice Cream Rasa Strawberry 90 ml,Ichitan Korean Strawberry Milk.jpg,449.jpg,7,0.41181159420289853,PERLU_CEK
-466,Elle & Vire Butter Rasa Unsalted 200 g,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.2306451612903226,PERLU_CEK
-467,Greenfields Yogurt Drink Rasa Mango 500 ml,Cimory Yogurt Drink banana.jpg,416.jpg,7,0.4027777777777778,PERLU_CEK
-468,Cimory Susu UHT Rasa Hazelnut 1 L,Cimory Fresh Milk Hazelnut.jpg,402.jpg,7,0.4743879472693032,PERLU_CEK
-469,Cimory Yogurt Rasa Plain 400 ml,Cimory Yogurt Drink Lychee.jpg,418.jpg,7,0.5208333333333334,PERLU_CEK
-470,Greenfields Fresh Milk Rasa Full Cream 1 L,Ultra Milk Full Cream.jpg,495.jpg,7,0.4674603174603174,PERLU_CEK
-471,Ultra Milk UHT Milk Rasa Full Cream 1 L,Ultra Milk Full Cream.jpg,495.jpg,7,0.6299999999999999,MATCH
-472,Indomilk Susu Kental Manis Rasa Cokelat 545 g,Frisian Flag Susu Sereal Coklat.jpg,443.jpg,7,0.3541666666666667,PERLU_CEK
-473,Kraft Keju Cheddar Original 180 g Paket 35,Milku Original.jpg,459.jpg,7,0.2942460317460317,PERLU_CEK
-474,Prochiz Keju Slice Rasa Smoked 5 slices / 85 g,Ichitan Roasted Cheese Milk Tea.jpg,454.jpg,7,0.26,PERLU_CEK
-475,Diamond Ice Cream Rasa Vanilla 500 ml,Frisian Flag French Vanilla Low Fat.jpg,438.jpg,7,0.33611111111111114,PERLU_CEK
-476,Elle & Vire Butter Rasa Salted 200 g,Cimory Fresh Milk Salted Caramel.jpg,409.jpg,7,0.2681818181818182,PERLU_CEK
-477,Greenfields Yogurt Drink Rasa Strawberry 500 ml,Cimory Yogurt Drink Strawberry.jpg,420.jpg,7,0.5533279220779221,MATCH
-478,Cimory Susu UHT Rasa Chocolate 1 L,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.48269581056466304,PERLU_CEK
-479,Cimory Yogurt Rasa Strawberry 400 ml,Cimory Yogurt Bites Strawberry.jpg,414.jpg,7,0.6621212121212121,MATCH
-480,Greenfields Fresh Milk Rasa Low Fat 1 L,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.4236363636363637,PERLU_CEK
-481,Ultra Milk UHT Milk Rasa Cokelat 1 L,Ultra Milk Coklat.jpg,494.jpg,7,0.5044811320754717,PERLU_CEK
-482,Indomilk Susu Kental Manis Full Cream 370 g Paket 44,Ultra Milk Full Cream.jpg,495.jpg,7,0.32545662100456624,PERLU_CEK
-483,Kraft Keju Cheddar Original 165 g Paket 45,Milku Original.jpg,459.jpg,7,0.2942460317460317,PERLU_CEK
-484,Prochiz Keju Slice Original 10 slices / 170 g Paket 46,Milku Original.jpg,459.jpg,7,0.2681818181818182,PERLU_CEK
-485,Diamond Ice Cream Rasa Chocolate 500 ml,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.3698484848484848,PERLU_CEK
-486,Elle & Vire Butter Unsalted 100 g Paket 48,Cimory Fresh Milk Salted Caramel.jpg,409.jpg,7,0.25277777777777777,PERLU_CEK
-487,Greenfields Yogurt Drink Mango 250 ml Paket 49,Cimory Yogurt Drink banana.jpg,416.jpg,7,0.395,PERLU_CEK
-488,Cimory Susu UHT Hazelnut 250 ml Paket 50,Cimory Fresh Milk Hazelnut.jpg,402.jpg,7,0.42454545454545456,PERLU_CEK
-489,Cimory Yogurt Rasa Blueberry 400 ml,Cimory Yogurt Bites Blueberry.jpg,412.jpg,7,0.6578125,MATCH
-490,Greenfields Fresh Milk Rasa Chocolate 1 L,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.5518382352941177,MATCH
-491,Ultra Milk UHT Milk Rasa Taro 1 L,Ultra Milk Taro.jpg,499.jpg,7,0.55625,MATCH
-492,Indomilk Susu Kental Manis Cokelat 370 g Paket 54,Frisian Flag Susu Sereal Coklat.jpg,443.jpg,7,0.3356730769230769,PERLU_CEK
-493,Kraft Keju Cheddar Original 180 g Paket 55,Milku Original.jpg,459.jpg,7,0.2942460317460317,PERLU_CEK
-494,Prochiz Keju Slice Smoked 10 slices / 170 g Paket 56,Royal Jeju Cheese.jpg,493.jpg,7,0.23283582089552238,PERLU_CEK
-495,Diamond Ice Cream Rasa Strawberry 500 ml,Ichitan Korean Strawberry Milk.jpg,449.jpg,7,0.4064285714285714,PERLU_CEK
-496,Elle & Vire Butter Salted 100 g Paket 58,Cimory Fresh Milk Salted Caramel.jpg,409.jpg,7,0.2891666666666667,PERLU_CEK
-497,Greenfields Yogurt Drink Strawberry 250 ml Paket 59,Cimory Yogurt Drink Strawberry.jpg,420.jpg,7,0.5179012345679013,PERLU_CEK
-498,Cimory Susu UHT Chocolate 250 ml Paket 60,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.4332352941176471,PERLU_CEK
-499,Cimory Yogurt Rasa Plain โย 200 ml · Paket 499,Cimory Yogurt Drink Lychee.jpg,418.jpg,7,0.4580597014925373,PERLU_CEK
-500,Greenfields Fresh Milk Full Cream 250 ml Paket 62,Ultra Milk Full Cream.jpg,495.jpg,7,0.4207142857142857,PERLU_CEK
+1,Sari Roti Roti Sobek Rasa Cokelat 180 g,Sari Roti Roti Sobek Rasa Cokelat.jpg,066.jpg,1,1.0,MATCH
+2,Sari Roti Roti Tawar Rasa Original 200 g,Sari Roti Roti Tawar Rasa Original.jpg,071.jpg,1,1.0,MATCH
+3,Aoka Roti Panggang Rasa Cokelat 60 g,Aoka Roti Panggang Rasa Cokelat.jpg,002.jpg,1,1.0,MATCH
+4,Mr Bread Donat Rasa Cokelat 4 pcs / 160 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.9,MATCH
+5,Holland Bakery Roti Manis Rasa Cokelat 70 g,Holland Bakery Roti Manis Rasa Cokelat.jpg,014.jpg,1,1.0,MATCH
+6,BreadTalk Roti Isi Rasa Sosis 85 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.8421,MATCH
+7,Roti'O Coffee Bun Rasa Original Coffee 70 g,Roti'O Coffee Bun Rasa Original Coffee.jpg,055.jpg,1,1.0,MATCH
+8,Tous Les Jours Croissant Rasa Butter 65 g,Tous Les Jours Croissant Rasa Butter.jpg,095.jpg,1,1.0,MATCH
+9,MyRoti Sandwich Rasa Telur 100 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,0.8519,MATCH
+10,Sharon Bolu Kukus Rasa Pandan 180 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.7619,MATCH
+11,Rotiboy Coffee Bun Rasa Original 70 g,Rotiboy Coffee Bun Rasa Original.jpg,057.jpg,1,1.0,MATCH
+12,Holland Bakery Brownies Rasa Cokelat 250 g,Holland Bakery Roti Manis Rasa Cokelat.jpg,014.jpg,1,0.8919,MATCH
+13,Sari Roti Roti Sobek Rasa Keju 180 g,Sari Roti Roti Sobek Rasa Keju.jpg,068.jpg,1,1.0,MATCH
+14,Sari Roti Roti Tawar Rasa Gandum 200 g,Sari Roti Roti Tawar Rasa Gandum.jpg,070.jpg,1,1.0,MATCH
+15,Aoka Roti Panggang Rasa Vanila 60 g,Aoka Roti Panggang Rasa Vanila.jpg,006.jpg,1,1.0,MATCH
+16,Mr Bread Donat Rasa Gula 4 pcs / 160 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.7719,MATCH
+17,Holland Bakery Roti Manis Rasa Keju 70 g,Holland Bakery Roti Manis Rasa Keju.jpg,015.jpg,1,1.0,MATCH
+18,BreadTalk Roti Isi Rasa Keju 85 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,1.0,MATCH
+19,Roti'O Coffee Bun Rasa Butter 70 g,Roti'O Coffee Bun Rasa Butter.jpg,054.jpg,1,1.0,MATCH
+20,Tous Les Jours Croissant Rasa Cokelat 65 g,Tous Les Jours Croissant Rasa Cokelat.jpg,096.jpg,1,1.0,MATCH
+21,MyRoti Sandwich Rasa Cokelat 100 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,1.0,MATCH
+22,Sharon Bolu Kukus Rasa Cokelat 180 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.8125,MATCH
+23,Rotiboy Coffee Bun Rasa Cheese 70 g,Rotiboy Coffee Bun Rasa Cheese.jpg,056.jpg,1,1.0,MATCH
+24,Holland Bakery Brownies Rasa Keju 250 g,Holland Bakery Roti Manis Rasa Keju.jpg,015.jpg,1,0.8824,MATCH
+25,Sari Roti Roti Sobek Rasa Cokelat & Pisang 180 g,Sari Roti Roti Sobek Rasa Cokelat.jpg,066.jpg,1,0.9041,MATCH
+26,Sari Roti Roti Tawar Rasa Double Soft 200 g,Sari Roti Roti Tawar Rasa Double Soft.jpg,069.jpg,1,1.0,MATCH
+27,Aoka Roti Panggang Rasa Pandan 60 g,Aoka Roti Panggang Rasa pandan.jpg,005.jpg,1,1.0,MATCH
+28,Mr Bread Donat Rasa Keju 4 pcs / 160 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.7719,MATCH
+29,Holland Bakery Roti Manis Rasa Srikaya 70 g,Holland Bakery Roti Manis Rasa Keju.jpg,015.jpg,1,0.8767,MATCH
+30,BreadTalk Roti Isi Rasa Cokelat 85 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.8814,MATCH
+31,Roti'O Coffee Bun Rasa Original Coffee 85 g,Roti'O Coffee Bun Rasa Original Coffee.jpg,055.jpg,1,1.0,MATCH
+32,Tous Les Jours Croissant Rasa Almond 65 g,Tous Les Jours Croissant Rasa Cokelat.jpg,096.jpg,1,0.8493,MATCH
+33,MyRoti Sandwich Rasa Keju 100 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,0.8679,MATCH
+34,Sharon Bolu Kukus Rasa Vanila 180 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.7619,MATCH
+35,Rotiboy Coffee Bun Rasa Original 90 g,Rotiboy Coffee Bun Rasa Original.jpg,057.jpg,1,1.0,MATCH
+36,Holland Bakery Brownies Rasa Cokelat 300 g,Holland Bakery Roti Manis Rasa Cokelat.jpg,014.jpg,1,0.8919,MATCH
+37,Sari Roti Roti Sobek Rasa Susu 180 g,Sari Roti Roti Sobek Rasa Keju.jpg,068.jpg,1,0.9,MATCH
+38,Sari Roti Roti Tawar Rasa Original 350 g,Sari Roti Roti Tawar Rasa Original.jpg,071.jpg,1,1.0,MATCH
+39,Aoka Roti Panggang Rasa Stroberi 60 g,Aoka Roti Panggang Rasa blueerry.jpg,001.jpg,1,0.8438,MATCH
+40,Mr Bread Donat Rasa Stroberi 4 pcs / 160 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.6885,MATCH
+41,Holland Bakery Roti Manis Rasa Abon 70 g,Holland Bakery Roti Manis Rasa Keju.jpg,015.jpg,1,0.8857,MATCH
+42,BreadTalk Roti Isi Rasa Ayam 85 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.8571,MATCH
+43,Roti'O Coffee Bun Rasa Butter 85 g,Roti'O Coffee Bun Rasa Butter.jpg,054.jpg,1,1.0,MATCH
+44,Tous Les Jours Croissant Rasa Butter 80 g,Tous Les Jours Croissant Rasa Butter.jpg,095.jpg,1,1.0,MATCH
+45,MyRoti Sandwich Rasa Telur 130 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,0.8519,MATCH
+46,Sharon Bolu Kukus Rasa Pandan 250 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.7619,MATCH
+47,Rotiboy Coffee Bun Rasa Cheese 90 g,Rotiboy Coffee Bun Rasa Cheese.jpg,056.jpg,1,1.0,MATCH
+48,Holland Bakery Brownies Rasa Keju 300 g,Holland Bakery Roti Manis Rasa Keju.jpg,015.jpg,1,0.8824,MATCH
+49,Sari Roti Roti Sobek Rasa Cokelat 200 g,Sari Roti Roti Sobek Rasa Cokelat.jpg,066.jpg,1,1.0,MATCH
+50,Sari Roti Roti Tawar Rasa Gandum 350 g,Sari Roti Roti Tawar Rasa Gandum.jpg,070.jpg,1,1.0,MATCH
+51,Aoka Roti Panggang Rasa Cokelat 70 g,Aoka Roti Panggang Rasa Cokelat.jpg,002.jpg,1,1.0,MATCH
+52,Mr Bread Donat Rasa Cokelat 6 pcs / 240 g,Mr Bread Donat Rasa Cokelat.jpg,019.jpg,1,0.9,MATCH
+53,Holland Bakery Roti Manis Rasa Cokelat 90 g,Holland Bakery Roti Manis Rasa Cokelat.jpg,014.jpg,1,1.0,MATCH
+54,BreadTalk Roti Isi Rasa Sosis 100 g,BreadTalk Roti Isi Rasa Keju.jpg,007.jpg,1,0.8421,MATCH
+55,Roti'O Coffee Bun Original Coffee 70 g Paket 55,Roti'O Coffee Bun Rasa Original Coffee.jpg,055.jpg,1,0.825,MATCH
+56,Tous Les Jours Croissant Rasa Cokelat 80 g,Tous Les Jours Croissant Rasa Cokelat.jpg,096.jpg,1,1.0,MATCH
+57,MyRoti Sandwich Rasa Cokelat 130 g,MyRoti Sandwich Rasa Cokelat.jpg,021.jpg,1,1.0,MATCH
+58,Sharon Bolu Kukus Rasa Cokelat 250 g,Sharon Bolu Kukus Rasa Cheese Cake.jpg,080.jpg,1,0.8125,MATCH
+59,Rotiboy Coffee Bun Original 70 g Paket 59,Rotiboy Coffee Bun Rasa Original.jpg,057.jpg,1,0.7941,MATCH
+60,Holland Bakery Brownies Cokelat 250 g Paket 60,Holland Bakery Brownies Rasa Coklat Topping Keju.jpg,013.jpg,1,0.7727,MATCH
+61,Sari Roti Roti Sobek Rasa Keju 200 g,Sari Roti Roti Sobek Rasa Keju.jpg,068.jpg,1,1.0,MATCH
+62,Sari Roti Roti Tawar Rasa Double Soft 350 g,Sari Roti Roti Tawar Rasa Double Soft.jpg,069.jpg,1,1.0,MATCH
+63,Aoka Roti Panggang Rasa Vanila 70 g,Aoka Roti Panggang Rasa Vanila.jpg,006.jpg,1,1.0,MATCH
+64,HokBen Paket Bento Rasa Chicken Teriyaki 250 g,Yummy Choice Onigiri Chicken Teriyaki.jpg,213.jpg,2,0.5714,MATCH
+65,Yoshinoya Beef Bowl Rasa Original 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4507,PERLU_CEK
+66,Solaria Nasi Goreng Rasa Seafood 300 g,Nasi Goreng Seafood.jpg,147.jpg,2,0.7451,MATCH
+67,Alfamart Rice Box Rasa Ayam Teriyaki 250 g,Yummy Choice Ayam Geprek.jpg,205.jpg,2,0.4667,PERLU_CEK
+68,Indomaret Paket Nasi Rasa Ayam Sambal Matah 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.7654,MATCH
+69,Fiesta Chicken Karage Meal Rasa Original 200 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4359,PERLU_CEK
+70,Dapur Umum Nasi Ayam Rasa Ayam Bakar 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4865,PERLU_CEK
+71,Mitra Kuliner Mie Goreng Rasa Jawa 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6761,MATCH
+72,Mitra Kuliner Gado-Gado Rasa Bumbu Kacang 250 g,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.9351,MATCH
+73,Mitra Kuliner Pempek Rasa Kapal Selam 3 pcs / 220 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.925,MATCH
+74,Mitra Kuliner Soto Ayam Rasa Original 300 ml,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.7667,MATCH
+75,Mitra Kuliner Spaghetti Rasa Bolognese 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6667,MATCH
+76,HokBen Paket Bento Rasa Beef Yakiniku 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.48,PERLU_CEK
+77,Yoshinoya Beef Bowl Rasa Spicy 250 g,Yummy Choice Ayam Betutu Sambal Matah.jpg,204.jpg,2,0.4179,PERLU_CEK
+78,Solaria Nasi Goreng Rasa Ayam 300 g,Nasi Goreng Sayur.jpg,146.jpg,2,0.6522,MATCH
+79,Alfamart Rice Box Rasa Chicken Katsu 250 g,Indomaret Mie Hot Chicken.jpg,130.jpg,2,0.5574,MATCH
+80,Indomaret Paket Nasi Rasa Ayam Teriyaki 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.7792,MATCH
+81,Fiesta Chicken Karage Meal Rasa Spicy 200 g,Yummy Choice Onigiri Tuna Spicy.jpg,215.jpg,2,0.4412,PERLU_CEK
+82,Dapur Umum Nasi Ayam Rasa Ayam Geprek 300 g,Nasi Goreng Ayam Geprek.jpg,144.jpg,2,0.6,MATCH
+83,Mitra Kuliner Mie Goreng Rasa Pedas 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6944,MATCH
+84,Mitra Kuliner Gado-Gado Rasa Bumbu Kacang 300 g,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.9351,MATCH
+85,Mitra Kuliner Pempek Rasa Lenjer 3 pcs / 220 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.7467,MATCH
+86,Mitra Kuliner Soto Ayam Rasa Original 400 ml,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.7667,MATCH
+87,Mitra Kuliner Spaghetti Rasa Carbonara 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6667,MATCH
+88,HokBen Paket Bento Rasa Chicken Katsu 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.5067,PERLU_CEK
+89,Yoshinoya Beef Bowl Rasa Original 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4507,PERLU_CEK
+90,Solaria Nasi Goreng Rasa Special 300 g,Nasi Goreng Ayam Suwir.jpg,145.jpg,2,0.6296,MATCH
+91,Alfamart Rice Box Rasa Beef Blackpepper 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4416,PERLU_CEK
+92,Indomaret Paket Nasi Rasa Telur Balado 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,1.0,MATCH
+93,Fiesta Chicken Karage Meal Rasa Original 250 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4359,PERLU_CEK
+94,Dapur Umum Nasi Ayam Rasa Ayam Suwir 300 g,Nasi Kepal Ayam Suwir.jpg,151.jpg,2,0.5965,MATCH
+95,Mitra Kuliner Mie Goreng Rasa Ayam 250 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.7042,MATCH
+96,Mitra Kuliner Gado-Gado Bumbu Kacang 250 g Paket 33,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.8889,MATCH
+97,Mitra Kuliner Pempek Rasa Kapal Selam 4 pcs / 280 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.925,MATCH
+98,Mitra Kuliner Soto Ayam Original 300 ml Paket 35,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.7188,MATCH
+99,Mitra Kuliner Spaghetti Rasa Bolognese 300 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6667,MATCH
+100,HokBen Paket Bento Rasa Chicken Teriyaki 300 g,Yummy Choice Onigiri Chicken Teriyaki.jpg,213.jpg,2,0.5714,MATCH
+101,Yoshinoya Beef Bowl Rasa Spicy 300 g,Yummy Choice Ayam Betutu Sambal Matah.jpg,204.jpg,2,0.4179,PERLU_CEK
+102,Solaria Nasi Goreng Rasa Seafood 350 g,Nasi Goreng Seafood.jpg,147.jpg,2,0.7451,MATCH
+103,Alfamart Rice Box Rasa Ayam Teriyaki 300 g,Yummy Choice Ayam Geprek.jpg,205.jpg,2,0.4667,PERLU_CEK
+104,Indomaret Paket Nasi Rasa Ayam Sambal Matah 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.7654,MATCH
+105,Fiesta Chicken Karage Meal Rasa Spicy 250 g,Yummy Choice Onigiri Tuna Spicy.jpg,215.jpg,2,0.4412,PERLU_CEK
+106,Dapur Umum Nasi Ayam Rasa Ayam Bakar 350 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4865,PERLU_CEK
+107,Mitra Kuliner Mie Goreng Rasa Jawa 300 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6761,MATCH
+108,Mitra Kuliner Gado-Gado Bumbu Kacang 300 g Paket 45,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.8889,MATCH
+109,Mitra Kuliner Pempek Rasa Lenjer 4 pcs / 280 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.7467,MATCH
+110,Mitra Kuliner Soto Ayam Original 400 ml Paket 47,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.7188,MATCH
+111,Mitra Kuliner Spaghetti Rasa Carbonara 300 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6667,MATCH
+112,HokBen Paket Bento Rasa Beef Yakiniku 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.48,PERLU_CEK
+113,Yoshinoya Beef Bowl Original 250 g Paket 50,Yummy Choice Ayam Betutu Sambal Matah.jpg,204.jpg,2,0.4054,PERLU_CEK
+114,Solaria Nasi Goreng Rasa Ayam 350 g,Nasi Goreng Sayur.jpg,146.jpg,2,0.6522,MATCH
+115,Alfamart Rice Box Rasa Chicken Katsu 300 g,Indomaret Mie Hot Chicken.jpg,130.jpg,2,0.5574,MATCH
+116,Indomaret Paket Nasi Rasa Ayam Teriyaki 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.7792,MATCH
+117,Fiesta Chicken Karage Meal Original 200 g Paket 54,Yummy Choice Onigiri Tuna Mayo.jpg,214.jpg,2,0.4054,PERLU_CEK
+118,Dapur Umum Nasi Ayam Rasa Ayam Geprek 350 g,Nasi Goreng Ayam Geprek.jpg,144.jpg,2,0.6,MATCH
+119,Mitra Kuliner Mie Goreng Rasa Pedas 300 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.6944,MATCH
+120,Mitra Kuliner Gado-Gado Bumbu Kacang 250 g Paket 57,Mitra Kuliner Gado-Gado Bumbu Kacang.jpg,139.jpg,2,0.8889,MATCH
+121,Mitra Kuliner Pempek Kapal Selam 3 pcs / 220 g Paket 58,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.7619,MATCH
+122,Mitra Kuliner Soto Ayam Original 300 ml Paket 59,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.7188,MATCH
+123,Mitra Kuliner Spaghetti Bolognese 250 g Paket 60,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5316,PERLU_CEK
+124,HokBen Paket Bento Rasa Chicken Katsu 300 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.5067,PERLU_CEK
+125,Yoshinoya Beef Bowl Spicy 250 g Paket 62,Yummy Choice Ayam Betutu Sambal Matah.jpg,204.jpg,2,0.3944,PERLU_CEK
+126,Solaria Nasi Goreng Rasa Special 350 g,Nasi Goreng Ayam Suwir.jpg,145.jpg,2,0.6296,MATCH
+127,Chitato Potato Chips Rasa Sapi Panggang 68 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.5846,MATCH
+128,Qtela Keripik Singkong Rasa Original 60 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.4638,PERLU_CEK
+129,Taro Net Snack Rasa BBQ 65 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.4211,PERLU_CEK
+130,Tango Wafer Rasa Cokelat 130 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.4561,PERLU_CEK
+131,Nabati Richeese Wafer Rasa Keju 110 g,Alfamart Pilus Keju.jpg,336.jpg,5,0.4,PERLU_CEK
+132,Oreo Chocolate Sandwich Cookies Rasa Vanila 119 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.3636,PERLU_CEK
+133,Roma Malkist Rasa Abon 120 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.4583,PERLU_CEK
+134,SilverQueen Chocolate Bar Rasa Almond 33 g,Indomaret Kacang Almond.jpg,370.jpg,5,0.5,PERLU_CEK
+135,Pocky Biscuit Sticks Rasa Chocolate 40 g,Alfamidi Basreng Stik Pedas.jpg,337.jpg,5,0.3548,PERLU_CEK
+136,Garuda Kacang Atom Rasa Original 100 g,garuda kacang Atom.jpg,363.jpg,5,0.72,MATCH
+137,Kusuka Keripik Singkong Rasa Original 60 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.4857,PERLU_CEK
+138,Beng-Beng Wafer Cokelat Rasa Original 22 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.3143,PERLU_CEK
+139,Piattos Potato Crisps Rasa Sapi Panggang 68 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.5152,PERLU_CEK
+140,Momogi Jagung Bakar Snack Rasa Jagung Bakar 15 g,Dua Kelinci Sukro Oven Rasa Jagung Bakar.jpg,357.jpg,5,0.5301,PERLU_CEK
+141,Chitato Potato Chips Rasa BBQ 68 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.381,PERLU_CEK
+142,Qtela Keripik Singkong Rasa Balado 60 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.5294,PERLU_CEK
+143,Taro Net Snack Rasa Seaweed 65 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.4333,PERLU_CEK
+144,Tango Wafer Rasa Vanila 130 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.4561,PERLU_CEK
+145,Nabati Richeese Wafer Rasa Cokelat 110 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.3881,PERLU_CEK
+146,Oreo Chocolate Sandwich Cookies Rasa Cokelat 119 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.3636,PERLU_CEK
+147,Roma Malkist Rasa Keju 120 g,Alfamart Pilus Keju.jpg,336.jpg,5,0.4878,PERLU_CEK
+148,SilverQueen Chocolate Bar Rasa Cashew 33 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.3429,PERLU_CEK
+149,Pocky Biscuit Sticks Rasa Strawberry 40 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.3714,PERLU_CEK
+150,Garuda Kacang Atom Rasa Pedas 100 g,garuda kacang Atom.jpg,363.jpg,5,0.766,MATCH
+151,Kusuka Keripik Singkong Rasa Balado 60 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.5507,MATCH
+152,Beng-Beng Wafer Cokelat Rasa Original Berisi 10 pcs,Dua Kelinci Sukro Oven Rasa Jagung Bakar.jpg,357.jpg,5,0.3297,PERLU_CEK
+153,Piattos Potato Crisps Rasa Sambal BBQ 68 g,Inomaret Toripaitan Ramen Extream.jpg,375.jpg,5,0.4,PERLU_CEK
+154,Momogi Jagung Bakar Snack Rasa Cokelat 15 g,Alfamidi Pang Pang Jagung Bakar.jpg,344.jpg,5,0.4348,PERLU_CEK
+155,Chitato Potato Chips Rasa Sambal Matah 68 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.3889,PERLU_CEK
+156,Qtela Keripik Singkong Rasa Tempe 60 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.5152,PERLU_CEK
+157,Taro Net Snack Rasa Sapi Panggang 65 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.6102,MATCH
+158,Tango Wafer Rasa Pandan 130 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.5,PERLU_CEK
+159,Nabati Richeese Wafer Rasa Keju 145 g,Alfamart Pilus Keju.jpg,336.jpg,5,0.4,PERLU_CEK
+160,Oreo Chocolate Sandwich Cookies Rasa Strawberry 119 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.3457,PERLU_CEK
+161,Roma Malkist Rasa Cokelat 120 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.3922,PERLU_CEK
+162,SilverQueen Chocolate Bar Rasa Fruit & Nut 33 g,Indomert Kacang Polong Tepung.jpg,374.jpg,5,0.3188,PERLU_CEK
+163,Pocky Biscuit Sticks Rasa Matcha 40 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.3939,PERLU_CEK
+164,Garuda Kacang Atom Rasa Original 120 g,garuda kacang Atom.jpg,363.jpg,5,0.72,MATCH
+165,Kusuka Keripik Singkong Rasa Keju 60 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.5152,PERLU_CEK
+166,Beng-Beng Wafer Cokelat Original 22 g Paket 40,Dua Kelinci Koro Pedas.jpg,351.jpg,5,0.3175,PERLU_CEK
+167,Piattos Potato Crisps Rasa Sapi Panggang 75 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.5152,PERLU_CEK
+168,Momogi Jagung Bakar Snack Rasa Jagung Bakar 24 g,Dua Kelinci Sukro Oven Rasa Jagung Bakar.jpg,357.jpg,5,0.5301,PERLU_CEK
+169,Chitato Potato Chips Rasa Sapi Panggang 75 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.5846,MATCH
+170,Qtela Keripik Singkong Rasa Original 75 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.4638,PERLU_CEK
+171,Taro Net Snack Rasa BBQ 75 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.4211,PERLU_CEK
+172,Tango Wafer Rasa Cokelat 160 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.4561,PERLU_CEK
+173,Nabati Richeese Wafer Rasa Cokelat 145 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.3881,PERLU_CEK
+174,Oreo Chocolate Sandwich Cookies Rasa Vanila 133 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.3636,PERLU_CEK
+175,Roma Malkist Rasa Abon 135 g,garuda Pilus Sapi Panggang.jpg,369.jpg,5,0.4583,PERLU_CEK
+176,SilverQueen Chocolate Bar Rasa Almond 55 g,Indomaret Kacang Almond.jpg,370.jpg,5,0.5,PERLU_CEK
+177,Pocky Biscuit Sticks Rasa Chocolate 45 g,Alfamidi Basreng Stik Pedas.jpg,337.jpg,5,0.3548,PERLU_CEK
+178,Garuda Kacang Atom Rasa Pedas 120 g,garuda kacang Atom.jpg,363.jpg,5,0.766,MATCH
+179,Kusuka Keripik Singkong Rasa Original 75 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.4857,PERLU_CEK
+180,Beng-Beng Wafer Cokelat Original Berisi 10 pcs Paket 54,Dua Kelinci Pilus Sapi Panggang.jpg,355.jpg,5,0.3023,PERLU_CEK
+181,Piattos Potato Crisps Rasa Sambal BBQ 75 g,Inomaret Toripaitan Ramen Extream.jpg,375.jpg,5,0.4,PERLU_CEK
+182,Momogi Jagung Bakar Snack Rasa Cokelat 24 g,Alfamidi Pang Pang Jagung Bakar.jpg,344.jpg,5,0.4348,PERLU_CEK
+183,Chitato Potato Chips Rasa BBQ 75 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.381,PERLU_CEK
+184,Qtela Keripik Singkong Rasa Balado 75 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.5294,PERLU_CEK
+185,Taro Net Snack Rasa Seaweed 75 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.4333,PERLU_CEK
+186,Tango Wafer Rasa Vanila 160 g,Dua Kelinci Sukro Oven Rasa Bawang.jpg,356.jpg,5,0.4561,PERLU_CEK
+187,Nabati Richeese Wafer Keju 110 g Paket 61,Alfamart Pilus Keju.jpg,336.jpg,5,0.3704,PERLU_CEK
+188,Oreo Chocolate Sandwich Cookies Rasa Cokelat 133 g,Dua Kelinci Sukro Oven Rasa Pedas.jpg,358.jpg,5,0.3636,PERLU_CEK
+189,Roma Malkist Rasa Keju 135 g,Alfamart Pilus Keju.jpg,336.jpg,5,0.4878,PERLU_CEK
+190,Cimory Yogurt Drink Rasa Hazelnut 250 ml,Caffino Oat Marie Latte.jpg,232.jpg,3,0.4286,PERLU_CEK
+191,Ultra Milk UHT Milk Rasa Full Cream 200 ml,Fruit Tea Freeze.jpg,249.jpg,3,0.3529,PERLU_CEK
+192,Indomilk Susu UHT Rasa Cokelat 190 ml,Caffino Oat Marie Latte.jpg,232.jpg,3,0.4151,PERLU_CEK
+193,Teh Pucuk Harum Teh Melati Rasa Original 350 ml,Teh Pucuk Harum Less Sugar 300ml.jpg,313.jpg,3,0.6061,MATCH
+194,Aqua Air Mineral Rasa Original 330 ml,Nescafe Kaleng Original.jpg,282.jpg,3,0.4906,PERLU_CEK
+195,Le Minerale Air Mineral Rasa Original 600 ml,Nescafe Kaleng Original.jpg,282.jpg,3,0.5,PERLU_CEK
+196,Fruit Tea Teh Rasa Rasa Apel 350 ml,Fruit Tea Kaleng Apel.jpg,251.jpg,3,0.6531,MATCH
+197,Frestea Teh Melati Rasa Original 350 ml,Teh Kotak Teh Melati.jpg,308.jpg,3,0.5385,PERLU_CEK
+198,Pocari Sweat Ion Supply Drink Rasa Original 350 ml,Nescafe Kaleng Original.jpg,282.jpg,3,0.4242,PERLU_CEK
+199,Nu Green Tea Teh Hijau Rasa Original 330 ml,NU Green Tea Ori.jpg,285.jpg,3,0.6154,MATCH
+200,Floridina Minuman Jeruk Rasa Original 350 ml,Nescafe Kaleng Original.jpg,282.jpg,3,0.4,PERLU_CEK
+201,Buavita Jus Buah Rasa Jambu 250 ml,Buavita Jambu.jpg,227.jpg,3,0.65,MATCH
+202,Good Day Kopi Susu Rasa Mocacinno 250 ml,Good Day Funtastic Mocacinno.jpg,259.jpg,3,0.7213,MATCH
+203,Cimory Yogurt Drink Rasa Blueberry 250 ml,Caffino Oat Marie Latte.jpg,232.jpg,3,0.4211,PERLU_CEK
+204,Ultra Milk UHT Milk Rasa Cokelat 200 ml,Pop Ice Coklat.jpg,290.jpg,3,0.3913,PERLU_CEK
+205,Indomilk Susu UHT Rasa Vanila 190 ml,Caffino Spanish Latte.jpg,233.jpg,3,0.4,PERLU_CEK
+206,Teh Pucuk Harum Teh Melati Rasa Original 500 ml,Teh Pucuk Harum Less Sugar 300ml.jpg,313.jpg,3,0.6061,MATCH
+207,Aqua Air Mineral Rasa Original 600 ml,Nescafe Kaleng Original.jpg,282.jpg,3,0.4906,PERLU_CEK
+208,Le Minerale Air Mineral Rasa Original 1.5 L,Nescafe Kaleng Original.jpg,282.jpg,3,0.4839,PERLU_CEK
+209,Fruit Tea Teh Rasa Rasa Blackcurrant 350 ml,Fruit Tea Blackcurrant.jpg,246.jpg,3,0.7586,MATCH
+210,Frestea Teh Melati Rasa Madu 350 ml,Teh Kotak Teh Melati.jpg,308.jpg,3,0.5833,MATCH
+211,Pocari Sweat Ion Supply Drink Rasa Original 500 ml,Nescafe Kaleng Original.jpg,282.jpg,3,0.4242,PERLU_CEK
+212,Nu Green Tea Teh Hijau Rasa Madu 330 ml,NU Green Tea Ori.jpg,285.jpg,3,0.5833,MATCH
+213,Floridina Minuman Jeruk Rasa Original 500 ml,Nescafe Kaleng Original.jpg,282.jpg,3,0.4,PERLU_CEK
+214,Buavita Jus Buah Rasa Mangga 250 ml,Buavita Mangga.jpg,230.jpg,3,0.6667,MATCH
+215,Good Day Kopi Susu Rasa Carrebian Nut 250 ml,Good Day Funtastic Mocacinno.jpg,259.jpg,3,0.5538,MATCH
+216,Cimory Yogurt Drink Rasa Strawberry 250 ml,Fruit Tea Strawberry.jpg,256.jpg,3,0.5455,PERLU_CEK
+217,Ultra Milk UHT Milk Rasa Strawberry 200 ml,Fruit Tea Strawberry.jpg,256.jpg,3,0.5818,MATCH
+218,Indomilk Susu UHT Rasa Strawberry 190 ml,Fruit Tea Strawberry.jpg,256.jpg,3,0.566,MATCH
+219,Teh Pucuk Harum Teh Melati Original 350 ml Paket 30,Teh Pucuk Harum Less Sugar 300ml.jpg,313.jpg,3,0.5714,MATCH
+220,Aqua Air Mineral Rasa Original 1.5 L,Nescafe Kaleng Original.jpg,282.jpg,3,0.4727,PERLU_CEK
+221,Le Minerale Air Mineral Original 600 ml Paket 32,Nescafe Kaleng Original.jpg,282.jpg,3,0.4688,PERLU_CEK
+222,Fruit Tea Teh Rasa Rasa Guava 350 ml,Fruit Tea Apel Pouch Kertas.jpg,242.jpg,3,0.5714,MATCH
+223,Frestea Teh Melati Rasa Original 500 ml,Teh Kotak Teh Melati.jpg,308.jpg,3,0.5385,PERLU_CEK
+224,Pocari Sweat Ion Supply Drink Original 350 ml Paket 35,Adem Sari Chingku Sparkling Herbal Tea.jpg,220.jpg,3,0.4235,PERLU_CEK
+225,Nu Green Tea Teh Hijau Rasa Original 450 ml,NU Green Tea Ori.jpg,285.jpg,3,0.6154,MATCH
+226,Floridina Minuman Jeruk Original 350 ml Paket 37,Good Day Original Cappucino.jpg,261.jpg,3,0.4118,PERLU_CEK
+227,Buavita Jus Buah Rasa Jeruk 250 ml,Buavita Jeruk.jpg,228.jpg,3,0.65,MATCH
+228,Good Day Kopi Susu Rasa Vanilla Latte 250 ml,Good Day Tiramisu Bliss.jpg,262.jpg,3,0.4667,PERLU_CEK
+229,Cimory Yogurt Drink Rasa Original 250 ml,Good Day Original Cappucino.jpg,261.jpg,3,0.4667,PERLU_CEK
+230,Ultra Milk UHT Milk Rasa Taro 200 ml,Fruit Tea Markisa.jpg,253.jpg,3,0.3478,PERLU_CEK
+231,Indomilk Susu UHT Rasa Cokelat 250 ml,Caffino Oat Marie Latte.jpg,232.jpg,3,0.4151,PERLU_CEK
+232,Teh Pucuk Harum Teh Melati Original 500 ml Paket 43,Teh Pucuk Harum Less Sugar 300ml.jpg,313.jpg,3,0.5714,MATCH
+233,Aqua Air Mineral Original 330 ml Paket 44,Nescafe Kaleng Original.jpg,282.jpg,3,0.4561,PERLU_CEK
+234,Le Minerale Air Mineral Original 1.5 L Paket 45,Nescafe Kaleng Original.jpg,282.jpg,3,0.4545,PERLU_CEK
+235,Fruit Tea Teh Rasa Rasa Apel 500 ml,Fruit Tea Kaleng Apel.jpg,251.jpg,3,0.6531,MATCH
+236,Frestea Teh Melati Rasa Madu 500 ml,Teh Kotak Teh Melati.jpg,308.jpg,3,0.5833,MATCH
+237,Pocari Sweat Ion Supply Drink Original 500 ml Paket 48,Adem Sari Chingku Sparkling Herbal Tea.jpg,220.jpg,3,0.4235,PERLU_CEK
+238,Nu Green Tea Teh Hijau Rasa Madu 450 ml,NU Green Tea Ori.jpg,285.jpg,3,0.5833,MATCH
+239,Floridina Minuman Jeruk Original 500 ml Paket 50,Good Day Original Cappucino.jpg,261.jpg,3,0.4118,PERLU_CEK
+240,Buavita Jus Buah Rasa Jambu 1 L,Buavita Jambu.jpg,227.jpg,3,0.65,MATCH
+241,Good Day Kopi Susu Rasa Mocacinno 250 ml · Paket 241,Good Day Funtastic Mocacinno.jpg,259.jpg,3,0.6197,MATCH
+242,Cimory Yogurt Drink Rasa Hazelnut ,Caffino Oat Marie Latte.jpg,232.jpg,3,0.4286,PERLU_CEK
+243,Ultra Milk UHT Milk Rasa Full Cream 250 ml,Fruit Tea Freeze.jpg,249.jpg,3,0.3529,PERLU_CEK
+244,Indomilk Susu UHT Rasa Vanila 250 ml,Caffino Spanish Latte.jpg,233.jpg,3,0.4,PERLU_CEK
+245,Teh Pucuk Harum Teh Melati Original 350 ml Paket 56,Teh Pucuk Harum Less Sugar 300ml.jpg,313.jpg,3,0.5714,MATCH
+246,Aqua Air Mineral Original 600 ml Paket 57,Nescafe Kaleng Original.jpg,282.jpg,3,0.4561,PERLU_CEK
+247,Le Minerale Air Mineral Original 600 ml Paket 58,Nescafe Kaleng Original.jpg,282.jpg,3,0.4688,PERLU_CEK
+248,Fruit Tea Teh Rasa Rasa Blackcurrant 500 ml,Fruit Tea Blackcurrant.jpg,246.jpg,3,0.7586,MATCH
+249,Frestea Teh Melati Original 350 ml Paket 60,Teh Kotak Teh Melati.jpg,308.jpg,3,0.5,PERLU_CEK
+250,Pocari Sweat Ion Supply Drink Original 350 ml Paket 61,Adem Sari Chingku Sparkling Herbal Tea.jpg,220.jpg,3,0.4235,PERLU_CEK
+251,Nu Green Tea Teh Hijau Original 330 ml Paket 62,NU Green Tea Ori.jpg,285.jpg,3,0.5714,MATCH
+252,Floridina Minuman Jeruk Original 350 ml Paket 63,Good Day Original Cappucino.jpg,261.jpg,3,0.4118,PERLU_CEK
+253,Fiesta Nugget Ayam Rasa Original 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.459,PERLU_CEK
+254,So Good Chicken Stick Rasa Original 250 g,So Nice Ori.jpg,327.jpg,4,0.4348,PERLU_CEK
+255,Kanzler Sosis Frankfurter Rasa Original 250 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.6071,MATCH
+256,Champ Sosis Ayam Rasa Original 375 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.4681,PERLU_CEK
+257,Belfoods Nugget Rasa Ayam 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4074,PERLU_CEK
+258,Bernardi Bakso Sapi Rasa Original 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4839,PERLU_CEK
+259,Sunny Gold Chicken Karaage Rasa Original 250 g,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.4571,PERLU_CEK
+260,Fiesta Kentang Goreng Rasa Shoestring 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4848,PERLU_CEK
+261,Kanzler Chicken Nugget Rasa Crispy 250 g,Kanzler Bakso Ori.jpg,319.jpg,4,0.4706,PERLU_CEK
+262,Mitra Frozen Dimsum Ayam Rasa Original 10 pcs / 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4595,PERLU_CEK
+263,Mitra Frozen Cireng Isi Rasa Ayam Pedas 10 pcs / 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.48,PERLU_CEK
+264,Fiesta Nugget Ayam Rasa karage 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4068,PERLU_CEK
+265,So Good Chicken Stick Rasa Spicy 250 g,Yummy Choice Sosis Bakar.jpg,332.jpg,4,0.3929,PERLU_CEK
+266,Kanzler Sosis Frankfurter Rasa Cheese 250 g,Kanzler Sosis Keju.jpg,322.jpg,4,0.5818,MATCH
+267,Champ Sosis Ayam Rasa Sapi 375 g,Yummy Choice Sosis Bakar.jpg,332.jpg,4,0.48,PERLU_CEK
+268,Belfoods Nugget Rasa Stik 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4815,PERLU_CEK
+269,Bernardi Bakso Sapi Rasa Original 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4839,PERLU_CEK
+270,Sunny Gold Chicken Karaage Rasa Spicy 250 g,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.4179,PERLU_CEK
+271,Fiesta Kentang Goreng Rasa Crinkle Cut 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3881,PERLU_CEK
+272,Kanzler Chicken Nugget Rasa Original 250 g,Kanzler Bakso Ori.jpg,319.jpg,4,0.5283,PERLU_CEK
+273,Mitra Frozen Dimsum Ayam Rasa Udang 10 pcs / 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4225,PERLU_CEK
+274,Mitra Frozen Cireng Isi Rasa Keju 10 pcs / 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4928,PERLU_CEK
+275,Fiesta Nugget Ayam Rasa Cheese 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4407,PERLU_CEK
+276,So Good Chicken Stick Rasa Original 400 g,So Nice Ori.jpg,327.jpg,4,0.4348,PERLU_CEK
+277,Kanzler Sosis Frankfurter Rasa Cocktail 250 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.5714,MATCH
+278,Champ Sosis Ayam Rasa Original 500 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.4681,PERLU_CEK
+279,Belfoods Nugget Rasa Coin 250 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4815,PERLU_CEK
+280,Bernardi Bakso Sapi Original 250 g Paket 28,Kanzler Bakso Ori.jpg,319.jpg,4,0.4444,PERLU_CEK
+281,Sunny Gold Chicken Karaage Rasa Original 500 g,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.4571,PERLU_CEK
+282,Fiesta Kentang Goreng Rasa Shoestring 1 kg,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4848,PERLU_CEK
+283,Kanzler Chicken Nugget Rasa Crispy 500 g,Kanzler Bakso Ori.jpg,319.jpg,4,0.4706,PERLU_CEK
+284,Mitra Frozen Dimsum Ayam Rasa Original 20 pcs / 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4595,PERLU_CEK
+285,Mitra Frozen Cireng Isi Rasa Ayam Pedas 20 pcs / 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.48,PERLU_CEK
+286,Fiesta Nugget Ayam Rasa Original 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.459,PERLU_CEK
+287,So Good Chicken Stick Rasa Spicy 400 g,Yummy Choice Sosis Bakar.jpg,332.jpg,4,0.3929,PERLU_CEK
+288,Kanzler Sosis Frankfurter Rasa Original 360 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.6071,MATCH
+289,Champ Sosis Ayam Rasa Sapi 500 g,Yummy Choice Sosis Bakar.jpg,332.jpg,4,0.48,PERLU_CEK
+290,Belfoods Nugget Rasa Ayam 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4074,PERLU_CEK
+291,Bernardi Bakso Sapi Original 500 g Paket 39,Kanzler Bakso Ori.jpg,319.jpg,4,0.4444,PERLU_CEK
+292,Sunny Gold Chicken Karaage Rasa Spicy 500 g,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.4179,PERLU_CEK
+293,Fiesta Kentang Goreng Rasa Crinkle Cut 1 kg,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3881,PERLU_CEK
+294,Kanzler Chicken Nugget Rasa Original 500 g,Kanzler Bakso Ori.jpg,319.jpg,4,0.5283,PERLU_CEK
+295,Mitra Frozen Dimsum Ayam Rasa Udang 20 pcs / 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4225,PERLU_CEK
+296,Mitra Frozen Cireng Isi Rasa Keju 20 pcs / 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4928,PERLU_CEK
+297,Fiesta Nugget Ayam Rasa karage 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4068,PERLU_CEK
+298,So Good Chicken Stick Original 250 g Paket 46,So Nice Ori.jpg,327.jpg,4,0.4,PERLU_CEK
+299,Kanzler Sosis Frankfurter Rasa Cheese 360 g,Kanzler Sosis Keju.jpg,322.jpg,4,0.5818,MATCH
+300,Champ Sosis Ayam Original 375 g Paket 48,Kanzler Sosis Ori.jpg,324.jpg,4,0.4314,PERLU_CEK
+301,Belfoods Nugget Rasa Stik 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4815,PERLU_CEK
+302,Bernardi Bakso Sapi Original 250 g Paket 50,Kanzler Bakso Ori.jpg,319.jpg,4,0.4444,PERLU_CEK
+303,Sunny Gold Chicken Karaage Original 250 g Paket 51,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.4054,PERLU_CEK
+304,Fiesta Kentang Goreng Shoestring 500 g Paket 52,Tahu Kocek Sosis.jpg,330.jpg,4,0.3509,PERLU_CEK
+305,Kanzler Chicken Nugget Crispy 250 g Paket 53,Kanzler Bakso Ori.jpg,319.jpg,4,0.4364,PERLU_CEK
+306,Mitra Frozen Dimsum Ayam Original 10 pcs / 250 g Paket 54,Yummy Choice Frozen Lauk Rawon.jpg,331.jpg,4,0.3797,PERLU_CEK
+307,Mitra Frozen Cireng Isi Ayam Pedas 10 pcs / 250 g Paket 55,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.3797,PERLU_CEK
+308,Fiesta Nugget Ayam Rasa Cheese 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4407,PERLU_CEK
+309,So Good Chicken Stick Spicy 250 g Paket 57,Yummy Choice Sosis Bakar.jpg,332.jpg,4,0.4,PERLU_CEK
+310,Kanzler Sosis Frankfurter Rasa Cocktail 360 g,Kanzler Sosis Ori.jpg,324.jpg,4,0.5714,MATCH
+311,Champ Sosis Ayam Sapi 375 g Paket 59,Kanzler Sosis Keju.jpg,322.jpg,4,0.4167,PERLU_CEK
+312,Belfoods Nugget Rasa Coin 500 g,BreadTalk Roti Isi Rasa Sosis.jpg,315.jpg,4,0.4815,PERLU_CEK
+313,Bernardi Bakso Sapi Original 500 g Paket 61,Kanzler Bakso Ori.jpg,319.jpg,4,0.4444,PERLU_CEK
+314,Sunny Gold Chicken Karaage Spicy 250 g Paket 62,Yummy Choice Sosis Bakar.jpg,332.jpg,4,0.3692,PERLU_CEK
+315,Indomie Mi Instan Rasa Mi Goreng 85 g,Bamboe Nasi Goreng.jpg,113.jpg,2,0.56,MATCH
+316,Mie Sedaap Mi Instan Rasa Goreng 90 g,Bamboe Nasi Goreng.jpg,113.jpg,2,0.52,PERLU_CEK
+317,Bimoli Minyak Goreng Rasa Klasik 1 L,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.5862,MATCH
+318,Rose Brand Tepung Terigu Rasa Serbaguna 500 g,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4416,PERLU_CEK
+319,Gulaku Gula Tebu Rasa Premium 1 kg,Padang Gulai Usus Ayam.jpg,156.jpg,2,0.4706,PERLU_CEK
+320,Sania Beras Premium Rasa Pulen 1 kg,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5373,PERLU_CEK
+321,ABC Sarden Rasa Saus Tomat 155 g,Ati Ampela Usus Balado.jpg,099.jpg,2,0.4583,PERLU_CEK
+322,Sasa Tepung Bumbu Rasa Serbaguna 200 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.4528,PERLU_CEK
+323,Masako Bumbu Kaldu Rasa Ayam 100 g,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.4706,PERLU_CEK
+324,Sajiku Bumbu Praktis Rasa Nasi Goreng 20 g,Bamboe Nasi Goreng.jpg,113.jpg,2,0.5455,PERLU_CEK
+325,Kecap ABC Kecap Manis Rasa Original 135 ml,Dua Kelinci Pilus Mie Goreng.jpg,123.jpg,2,0.4127,PERLU_CEK
+326,Filma Minyak Goreng Rasa Premium 1 L,Indomaret Mie Goreng ala Indonesia.jpg,128.jpg,2,0.5758,MATCH
+327,Indomie Mi Instan Rasa Soto 85 g,Indomaret Mie Goreng ala Indonesia.jpg,128.jpg,2,0.4262,PERLU_CEK
+328,Mie Sedaap Mi Instan Rasa Kari Ayam 90 g,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.4483,PERLU_CEK
+329,Bimoli Minyak Goreng Rasa Klasik 2 L,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.5862,MATCH
+330,Rose Brand Tepung Terigu Rasa Serbaguna 1 kg,Indomaret Paket Nasi Rasa Telur Balado.jpg,131.jpg,2,0.4416,PERLU_CEK
+331,Gulaku Gula Tebu Rasa Premium 2 kg,Padang Gulai Usus Ayam.jpg,156.jpg,2,0.4706,PERLU_CEK
+332,Sania Beras Premium Rasa Pulen 5 kg,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.5373,PERLU_CEK
+333,ABC Sarden Rasa Saus Cabai 155 g,Ati Ampela Usus Balado.jpg,099.jpg,2,0.5,PERLU_CEK
+334,Sasa Tepung Bumbu Rasa Original 200 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.4615,PERLU_CEK
+335,Masako Bumbu Kaldu Rasa Sapi 100 g,Nasi Kepal Ayam Suwir.jpg,151.jpg,2,0.4898,PERLU_CEK
+336,Sajiku Bumbu Praktis Rasa Ayam Goreng 20 g,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.4762,PERLU_CEK
+337,Kecap ABC Kecap Manis Rasa Original 275 ml,Dua Kelinci Pilus Mie Goreng.jpg,123.jpg,2,0.4127,PERLU_CEK
+338,Filma Minyak Goreng Rasa Premium 2 L,Indomaret Mie Goreng ala Indonesia.jpg,128.jpg,2,0.5758,MATCH
+339,Indomie Mi Instan Rasa Ayam Bawang 85 g,Yummy Choice Cwie Mie Ayam Malang.jpg,208.jpg,2,0.4776,PERLU_CEK
+340,Mie Sedaap Mi Instan Rasa Korean Spicy 90 g,Yummy Choice Onigiri Chicken Spicy Mayo.jpg,212.jpg,2,0.4156,PERLU_CEK
+341,Bimoli Minyak Goreng Klasik 1 L Paket 27,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.6129,MATCH
+342,Rose Brand Tepung Terigu Serbaguna 500 g Paket 28,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.3611,PERLU_CEK
+343,Gulaku Gula Tebu Premium 1 kg Paket 29,garuda kacang Telur.jpg,124.jpg,2,0.3846,PERLU_CEK
+344,Sania Beras Premium Pulen 1 kg Paket 30,Padang Talua Baredo Gulai Ayam.jpg,158.jpg,2,0.4062,PERLU_CEK
+345,ABC Sarden Rasa Saus Tomat 425 g,Ati Ampela Usus Balado.jpg,099.jpg,2,0.4583,PERLU_CEK
+346,Sasa Tepung Bumbu Rasa Serbaguna 225 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.4528,PERLU_CEK
+347,Masako Bumbu Kaldu Rasa Ayam 250 g,Mitra Kuliner Soto Ayam.jpg,141.jpg,2,0.4706,PERLU_CEK
+348,Sajiku Bumbu Praktis Rasa Nasi Goreng 40 g,Bamboe Nasi Goreng.jpg,113.jpg,2,0.5455,PERLU_CEK
+349,Kecap ABC Kecap Manis Original 135 ml Paket 35,Dua Kelinci Pilus Mie Goreng.jpg,123.jpg,2,0.3881,PERLU_CEK
+350,Filma Minyak Goreng Premium 1 L Paket 36,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.5484,PERLU_CEK
+351,Indomie Mi Instan Rasa Rendang 85 g,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.4643,PERLU_CEK
+352,Mie Sedaap Mi Instan Rasa Goreng 5 x 90 g,Bamboe Nasi Goreng.jpg,113.jpg,2,0.4815,PERLU_CEK
+353,Bimoli Minyak Goreng Klasik 2 L Paket 39,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.6129,MATCH
+354,Rose Brand Tepung Terigu Serbaguna 1 kg Paket 40,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.3611,PERLU_CEK
+355,Gulaku Gula Tebu Premium 2 kg Paket 41,garuda kacang Telur.jpg,124.jpg,2,0.3846,PERLU_CEK
+356,Sania Beras Premium Pulen 5 kg Paket 42,Padang Talua Baredo Gulai Ayam.jpg,158.jpg,2,0.4062,PERLU_CEK
+357,ABC Sarden Rasa Saus Cabai 425 g,Ati Ampela Usus Balado.jpg,099.jpg,2,0.5,PERLU_CEK
+358,Sasa Tepung Bumbu Rasa Original 225 g,Usus Ayam Bumbu Pedas.jpg,203.jpg,2,0.4615,PERLU_CEK
+359,Masako Bumbu Kaldu Rasa Sapi 250 g,Nasi Kepal Ayam Suwir.jpg,151.jpg,2,0.4898,PERLU_CEK
+360,Sajiku Bumbu Praktis Rasa Ayam Goreng 40 g,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.4762,PERLU_CEK
+361,Kecap ABC Kecap Manis Original 275 ml Paket 47,Dua Kelinci Pilus Mie Goreng.jpg,123.jpg,2,0.3881,PERLU_CEK
+362,Filma Minyak Goreng Premium 2 L Paket 48,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.5484,PERLU_CEK
+363,Indomie Mi Instan Rasa Mi Goreng 5 x 85 g,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.5484,PERLU_CEK
+364,Mie Sedaap Mi Instan Rasa Kari Ayam 5 x 90 g,Mitra Kuliner Pempek Rasa Kapal Selam.jpg,140.jpg,2,0.4211,PERLU_CEK
+365,Bimoli Minyak Goreng Klasik 1 L Paket 51,Bamboe Ayam Goreng Kalasan.jpg,111.jpg,2,0.6129,MATCH
+366,Rose Brand Tepung Terigu Serbaguna 500 g Paket 52,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.3611,PERLU_CEK
+367,Gulaku Gula Tebu Premium 1 kg Paket 53,garuda kacang Telur.jpg,124.jpg,2,0.3846,PERLU_CEK
+368,Sania Beras Premium Pulen 1 kg Paket 54,Padang Talua Baredo Gulai Ayam.jpg,158.jpg,2,0.4062,PERLU_CEK
+369,ABC Sarden Saus Tomat 155 g Paket 55,Udang Saus Padang.jpg,202.jpg,2,0.4255,PERLU_CEK
+370,Sasa Tepung Bumbu Serbaguna 200 g Paket 56,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.4308,PERLU_CEK
+371,Masako Bumbu Kaldu Ayam 100 g Paket 57,Bamboe Ayam Bakar Bumbu Rujak.jpg,110.jpg,2,0.459,PERLU_CEK
+372,Sajiku Bumbu Praktis Nasi Goreng 20 g Paket 58,Bamboe Nasi Goreng Pedas.jpg,112.jpg,2,0.5538,MATCH
+373,Kecap ABC Kecap Manis Original 135 ml Paket 59,Dua Kelinci Pilus Mie Goreng.jpg,123.jpg,2,0.3881,PERLU_CEK
+374,Filma Minyak Goreng Premium 1 L Paket 60,Indomaret Mie Goreng Pedas.jpg,129.jpg,2,0.5484,PERLU_CEK
+375,Indomie Mi Instan Rasa Soto 5 x 85 g,Indomaret Mie Goreng ala Indonesia.jpg,128.jpg,2,0.4,PERLU_CEK
+376,Mie Sedaap Mi Instan Rasa Korean Spicy 5 x 90 g,Yummy Choice Onigiri Chicken Spicy Mayo.jpg,212.jpg,2,0.4198,PERLU_CEK
+377,TaniHub Fresh Pisang Cavendish Rasa Matang 500 g,Buah Semangka Potong.jpg,385.jpg,6,0.3871,PERLU_CEK
+378,TaniHub Fresh Apel Fuji Rasa Grade A 500 g,Buah Apel Potong.jpg,379.jpg,6,0.3462,PERLU_CEK
+379,TaniHub Fresh Jeruk Medan Rasa Segar 500 g,Cabe Merah Kriting.jpg,386.jpg,6,0.3704,PERLU_CEK
+380,TaniHub Fresh Pepaya Potong Rasa Siap Santap 250 g,Buah Pepaya Potong.jpg,384.jpg,6,0.5161,PERLU_CEK
+381,TaniHub Fresh Semangka Potong Rasa Siap Santap 250 g,Buah Semangka Potong.jpg,385.jpg,6,0.5455,PERLU_CEK
+382,TaniHub Fresh Wortel Rasa Segar 500 g,Oseng Buncis Wortel.jpg,387.jpg,6,0.4,PERLU_CEK
+383,TaniHub Fresh Brokoli Rasa Segar 250 g,Cabe Merah Kriting.jpg,386.jpg,6,0.36,PERLU_CEK
+384,TaniHub Fresh Bayam Rasa Petik Segar 1 ikat,Buah Pepaya Potong.jpg,384.jpg,6,0.3279,PERLU_CEK
+385,TaniHub Fresh Tomat Rasa Segar 500 g,Cabe Merah Kriting.jpg,386.jpg,6,0.3333,PERLU_CEK
+386,TaniHub Fresh Kentang Rasa Granola 500 g,Cabe Merah Kriting.jpg,386.jpg,6,0.3846,PERLU_CEK
+387,TaniHub Fresh Paket Sayur Sop Rasa Komplit 400 g,Buah Pepaya Potong.jpg,384.jpg,6,0.3667,PERLU_CEK
+388,TaniHub Fresh Buah Naga Rasa Merah 500 g,Buah Naga Potong.jpg,382.jpg,6,0.4,PERLU_CEK
+389,TaniHub Fresh Pisang Cavendish Rasa Matang 1 kg,Buah Semangka Potong.jpg,385.jpg,6,0.3871,PERLU_CEK
+390,TaniHub Fresh Apel Fuji Rasa Grade A 1 kg,Buah Apel Potong.jpg,379.jpg,6,0.3462,PERLU_CEK
+391,TaniHub Fresh Jeruk Medan Rasa Segar 1 kg,Cabe Merah Kriting.jpg,386.jpg,6,0.3704,PERLU_CEK
+392,TaniHub Fresh Pepaya Potong Rasa Siap Santap 400 g,Buah Pepaya Potong.jpg,384.jpg,6,0.5161,PERLU_CEK
+393,TaniHub Fresh Semangka Potong Rasa Siap Santap 400 g,Buah Semangka Potong.jpg,385.jpg,6,0.5455,PERLU_CEK
+394,TaniHub Fresh Wortel Rasa Segar 1 kg,Oseng Buncis Wortel.jpg,387.jpg,6,0.4,PERLU_CEK
+395,TaniHub Fresh Brokoli Rasa Segar 500 g,Cabe Merah Kriting.jpg,386.jpg,6,0.36,PERLU_CEK
+396,TaniHub Fresh Bayam Rasa Petik Segar 2 ikat,Buah Pepaya Potong.jpg,384.jpg,6,0.3279,PERLU_CEK
+397,TaniHub Fresh Tomat Rasa Segar 1 kg,Cabe Merah Kriting.jpg,386.jpg,6,0.3333,PERLU_CEK
+398,TaniHub Fresh Kentang Rasa Granola 1 kg,Cabe Merah Kriting.jpg,386.jpg,6,0.3846,PERLU_CEK
+399,TaniHub Fresh Paket Sayur Sop Rasa Komplit 600 g,Buah Pepaya Potong.jpg,384.jpg,6,0.3667,PERLU_CEK
+400,TaniHub Fresh Buah Naga Rasa Merah 1 kg,Buah Naga Potong.jpg,382.jpg,6,0.4,PERLU_CEK
+401,TaniHub Fresh Pisang Cavendish Matang 500 g Paket 25,Buah Semangka Potong.jpg,385.jpg,6,0.3333,PERLU_CEK
+402,TaniHub Fresh Apel Fuji Grade A 500 g Paket 26,Buah Pepaya Potong.jpg,384.jpg,6,0.3448,PERLU_CEK
+403,TaniHub Fresh Jeruk Medan Segar 500 g Paket 27,Buah Semangka Potong.jpg,385.jpg,6,0.3333,PERLU_CEK
+404,TaniHub Fresh Pepaya Potong Siap Santap 250 g Paket 28,Buah Pepaya Potong.jpg,384.jpg,6,0.4848,PERLU_CEK
+405,TaniHub Fresh Semangka Potong Siap Santap 250 g Paket 29,Buah Semangka Potong.jpg,385.jpg,6,0.5143,PERLU_CEK
+406,TaniHub Fresh Wortel Segar 500 g Paket 30,Oseng Buncis Wortel.jpg,387.jpg,6,0.3704,PERLU_CEK
+407,TaniHub Fresh Brokoli Segar 250 g Paket 31,Buah Semangka Potong.jpg,385.jpg,6,0.3571,PERLU_CEK
+408,TaniHub Fresh Bayam Petik Segar 1 ikat Paket 32,Buah Semangka Potong.jpg,385.jpg,6,0.3284,PERLU_CEK
+409,TaniHub Fresh Tomat Segar 500 g Paket 33,Buah Semangka Potong.jpg,385.jpg,6,0.3704,PERLU_CEK
+410,TaniHub Fresh Kentang Granola 500 g Paket 34,Buah Mangga Potong.jpg,380.jpg,6,0.3929,PERLU_CEK
+411,TaniHub Fresh Paket Sayur Sop Komplit 400 g Paket 35,Tumis Sayur.jpg,391.jpg,6,0.3158,PERLU_CEK
+412,TaniHub Fresh Buah Naga Merah 500 g Paket 36,Buah Naga Potong.jpg,382.jpg,6,0.4444,PERLU_CEK
+413,TaniHub Fresh Pisang Cavendish Matang 1 kg Paket 37,Buah Semangka Potong.jpg,385.jpg,6,0.3333,PERLU_CEK
+414,TaniHub Fresh Apel Fuji Grade A 1 kg Paket 38,Buah Pepaya Potong.jpg,384.jpg,6,0.3448,PERLU_CEK
+415,TaniHub Fresh Jeruk Medan Segar 1 kg Paket 39,Buah Semangka Potong.jpg,385.jpg,6,0.3333,PERLU_CEK
+416,TaniHub Fresh Pepaya Potong Siap Santap 400 g Paket 40,Buah Pepaya Potong.jpg,384.jpg,6,0.4848,PERLU_CEK
+417,TaniHub Fresh Semangka Potong Siap Santap 400 g Paket 41,Buah Semangka Potong.jpg,385.jpg,6,0.5143,PERLU_CEK
+418,TaniHub Fresh Wortel Segar 1 kg Paket 42,Oseng Buncis Wortel.jpg,387.jpg,6,0.3704,PERLU_CEK
+419,TaniHub Fresh Brokoli Segar 500 g Paket 43,Buah Semangka Potong.jpg,385.jpg,6,0.3571,PERLU_CEK
+420,TaniHub Fresh Bayam Petik Segar 2 ikat Paket 44,Buah Semangka Potong.jpg,385.jpg,6,0.3284,PERLU_CEK
+421,TaniHub Fresh Tomat Segar 1 kg Paket 45,Buah Semangka Potong.jpg,385.jpg,6,0.3704,PERLU_CEK
+422,TaniHub Fresh Kentang Granola 1 kg Paket 46,Buah Mangga Potong.jpg,380.jpg,6,0.3929,PERLU_CEK
+423,TaniHub Fresh Paket Sayur Sop Komplit 600 g Paket 47,Tumis Sayur.jpg,391.jpg,6,0.3158,PERLU_CEK
+424,TaniHub Fresh Buah Naga Merah 1 kg Paket 48,Buah Naga Potong.jpg,382.jpg,6,0.4444,PERLU_CEK
+425,TaniHub Fresh Pisang Cavendish Matang 500 g Paket 49,Buah Semangka Potong.jpg,385.jpg,6,0.3333,PERLU_CEK
+426,TaniHub Fresh Apel Fuji Grade A 500 g Paket 50,Buah Pepaya Potong.jpg,384.jpg,6,0.3448,PERLU_CEK
+427,TaniHub Fresh Jeruk Medan Segar 500 g Paket 51,Buah Semangka Potong.jpg,385.jpg,6,0.3333,PERLU_CEK
+428,TaniHub Fresh Pepaya Potong Siap Santap 250 g Paket 52,Buah Pepaya Potong.jpg,384.jpg,6,0.4848,PERLU_CEK
+429,TaniHub Fresh Semangka Potong Siap Santap 250 g Paket 53,Buah Semangka Potong.jpg,385.jpg,6,0.5143,PERLU_CEK
+430,TaniHub Fresh Wortel Segar 500 g Paket 54,Oseng Buncis Wortel.jpg,387.jpg,6,0.3704,PERLU_CEK
+431,TaniHub Fresh Brokoli Segar 250 g Paket 55,Buah Semangka Potong.jpg,385.jpg,6,0.3571,PERLU_CEK
+432,TaniHub Fresh Bayam Petik Segar 1 ikat Paket 56,Buah Semangka Potong.jpg,385.jpg,6,0.3284,PERLU_CEK
+433,TaniHub Fresh Tomat Segar 500 g Paket 57,Buah Semangka Potong.jpg,385.jpg,6,0.3704,PERLU_CEK
+434,TaniHub Fresh Kentang Granola 500 g Paket 58,Buah Mangga Potong.jpg,380.jpg,6,0.3929,PERLU_CEK
+435,TaniHub Fresh Paket Sayur Sop Komplit 400 g Paket 59,Tumis Sayur.jpg,391.jpg,6,0.3158,PERLU_CEK
+436,TaniHub Fresh Buah Naga Merah 500 g Paket 60,Buah Naga Potong.jpg,382.jpg,6,0.4444,PERLU_CEK
+437,TaniHub Fresh Pisang Cavendish Matang 1 kg Paket 61,Buah Semangka Potong.jpg,385.jpg,6,0.3333,PERLU_CEK
+438,TaniHub Fresh Apel Fuji Grade A 1 kg Paket 62,Buah Pepaya Potong.jpg,384.jpg,6,0.3448,PERLU_CEK
+439,Cimory Yogurt Rasa Plain โย 200 ml,Cimory Yogurt Squeeze Peach.jpg,429.jpg,7,0.7059,MATCH
+440,Greenfields Fresh Milk Rasa Full Cream 250 ml,Ultra Milk Full Cream.jpg,495.jpg,7,0.5763,MATCH
+441,Ultra Milk UHT Milk Full Cream 250 ml Paket 03,Ultra Milk Full Cream.jpg,495.jpg,7,0.7,MATCH
+442,Indomilk Susu Kental Manis Rasa Full Cream 370 g,Frisian Flag Full Cream.jpg,439.jpg,7,0.5231,PERLU_CEK
+443,Kraft Keju Cheddar Rasa Original 165 g,Milku Original.jpg,459.jpg,7,0.4783,PERLU_CEK
+444,Prochiz Keju Slice Rasa Original 10 slices / 170 g,Milku Original.jpg,459.jpg,7,0.4286,PERLU_CEK
+445,Diamond Ice Cream Rasa Vanilla 90 ml,Frisian Flag French Vanilla Low Fat.jpg,438.jpg,7,0.4615,PERLU_CEK
+446,Elle & Vire Butter Rasa Unsalted 100 g,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.3929,PERLU_CEK
+447,Greenfields Yogurt Drink Rasa Mango 250 ml,Cimory Yogurt Drink banana.jpg,416.jpg,7,0.5574,MATCH
+448,Cimory Susu UHT Rasa Hazelnut 250 ml,Cimory Fresh Milk Hazelnut.jpg,402.jpg,7,0.6545,MATCH
+449,Cimory Yogurt Rasa Strawberry โย 200 ml,Cimory Yogurt Bites Strawberry.jpg,414.jpg,7,0.8814,MATCH
+450,Greenfields Fresh Milk Rasa Low Fat 250 ml,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.5902,MATCH
+451,Ultra Milk UHT Milk Rasa Cokelat 250 ml,Ultra Milk Coklat.jpg,494.jpg,7,0.6939,MATCH
+452,Indomilk Susu Kental Manis Rasa Cokelat 370 g,Frisian Flag Susu Sereal Coklat.jpg,443.jpg,7,0.5429,PERLU_CEK
+453,Kraft Keju Cheddar Rasa Original 180 g,Milku Original.jpg,459.jpg,7,0.4783,PERLU_CEK
+454,Prochiz Keju Slice Rasa Smoked 10 slices / 170 g,Royal Jeju Cheese.jpg,493.jpg,7,0.386,PERLU_CEK
+455,Diamond Ice Cream Rasa Chocolate 90 ml,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.5763,MATCH
+456,Elle & Vire Butter Rasa Salted 100 g,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.4074,PERLU_CEK
+457,Greenfields Yogurt Drink Rasa Strawberry 250 ml,Cimory Yogurt Drink Strawberry.jpg,420.jpg,7,0.7143,MATCH
+458,Cimory Susu UHT Rasa Chocolate 250 ml,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.6667,MATCH
+459,Cimory Yogurt Rasa Blueberry โย 200 ml,Cimory Yogurt Bites Blueberry.jpg,412.jpg,7,0.8772,MATCH
+460,Greenfields Fresh Milk Rasa Chocolate 250 ml,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.6875,MATCH
+461,Ultra Milk UHT Milk Rasa Taro 250 ml,Ultra Milk Taro.jpg,499.jpg,7,0.6818,MATCH
+462,Indomilk Susu Kental Manis Rasa Full Cream 545 g,Frisian Flag Full Cream.jpg,439.jpg,7,0.5231,PERLU_CEK
+463,Kraft Keju Cheddar Original 165 g Paket 25,Milku Original.jpg,459.jpg,7,0.44,PERLU_CEK
+464,Prochiz Keju Slice Rasa Original 5 slices / 85 g,Milku Original.jpg,459.jpg,7,0.4364,PERLU_CEK
+465,Diamond Ice Cream Rasa Strawberry 90 ml,Cimory Fresh Milk Strawberry.jpg,411.jpg,7,0.5902,MATCH
+466,Elle & Vire Butter Rasa Unsalted 200 g,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.3929,PERLU_CEK
+467,Greenfields Yogurt Drink Rasa Mango 500 ml,Cimory Yogurt Drink banana.jpg,416.jpg,7,0.5574,MATCH
+468,Cimory Susu UHT Rasa Hazelnut 1 L,Cimory Fresh Milk Hazelnut.jpg,402.jpg,7,0.6545,MATCH
+469,Cimory Yogurt Rasa Plain 400 ml,Cimory Yogurt Squeeze Peach.jpg,429.jpg,7,0.7059,MATCH
+470,Greenfields Fresh Milk Rasa Full Cream 1 L,Ultra Milk Full Cream.jpg,495.jpg,7,0.5763,MATCH
+471,Ultra Milk UHT Milk Rasa Full Cream 1 L,Ultra Milk Full Cream.jpg,495.jpg,7,0.75,MATCH
+472,Indomilk Susu Kental Manis Rasa Cokelat 545 g,Frisian Flag Susu Sereal Coklat.jpg,443.jpg,7,0.5429,PERLU_CEK
+473,Kraft Keju Cheddar Original 180 g Paket 35,Milku Original.jpg,459.jpg,7,0.44,PERLU_CEK
+474,Prochiz Keju Slice Rasa Smoked 5 slices / 85 g,Royal Jeju Cheese.jpg,493.jpg,7,0.3929,PERLU_CEK
+475,Diamond Ice Cream Rasa Vanilla 500 ml,Frisian Flag French Vanilla Low Fat.jpg,438.jpg,7,0.4615,PERLU_CEK
+476,Elle & Vire Butter Rasa Salted 200 g,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.4074,PERLU_CEK
+477,Greenfields Yogurt Drink Rasa Strawberry 500 ml,Cimory Yogurt Drink Strawberry.jpg,420.jpg,7,0.7143,MATCH
+478,Cimory Susu UHT Rasa Chocolate 1 L,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.6667,MATCH
+479,Cimory Yogurt Rasa Strawberry 400 ml,Cimory Yogurt Bites Strawberry.jpg,414.jpg,7,0.8814,MATCH
+480,Greenfields Fresh Milk Rasa Low Fat 1 L,Cimory Fresh Milk Sea Salt.jpg,410.jpg,7,0.5902,MATCH
+481,Ultra Milk UHT Milk Rasa Cokelat 1 L,Ultra Milk Coklat.jpg,494.jpg,7,0.6939,MATCH
+482,Indomilk Susu Kental Manis Full Cream 370 g Paket 44,Ultra Milk Full Cream.jpg,495.jpg,7,0.4478,PERLU_CEK
+483,Kraft Keju Cheddar Original 165 g Paket 45,Milku Original.jpg,459.jpg,7,0.44,PERLU_CEK
+484,Prochiz Keju Slice Original 10 slices / 170 g Paket 46,Milku Original.jpg,459.jpg,7,0.4,PERLU_CEK
+485,Diamond Ice Cream Rasa Chocolate 500 ml,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.5763,MATCH
+486,Elle & Vire Butter Unsalted 100 g Paket 48,Cimory Fresh Milk Salted Caramel.jpg,409.jpg,7,0.4242,PERLU_CEK
+487,Greenfields Yogurt Drink Mango 250 ml Paket 49,Cimory Yogurt Drink banana.jpg,416.jpg,7,0.5538,MATCH
+488,Cimory Susu UHT Hazelnut 250 ml Paket 50,Cimory Fresh Milk Hazelnut.jpg,402.jpg,7,0.6102,MATCH
+489,Cimory Yogurt Rasa Blueberry 400 ml,Cimory Yogurt Bites Blueberry.jpg,412.jpg,7,0.8772,MATCH
+490,Greenfields Fresh Milk Rasa Chocolate 1 L,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.6875,MATCH
+491,Ultra Milk UHT Milk Rasa Taro 1 L,Ultra Milk Taro.jpg,499.jpg,7,0.6818,MATCH
+492,Indomilk Susu Kental Manis Cokelat 370 g Paket 54,Frisian Flag Susu Sereal Coklat.jpg,443.jpg,7,0.5135,PERLU_CEK
+493,Kraft Keju Cheddar Original 180 g Paket 55,Milku Original.jpg,459.jpg,7,0.44,PERLU_CEK
+494,Prochiz Keju Slice Smoked 10 slices / 170 g Paket 56,Royal Jeju Cheese.jpg,493.jpg,7,0.3934,PERLU_CEK
+495,Diamond Ice Cream Rasa Strawberry 500 ml,Cimory Fresh Milk Strawberry.jpg,411.jpg,7,0.5902,MATCH
+496,Elle & Vire Butter Salted 100 g Paket 58,Cimory Fresh Milk Salted Caramel.jpg,409.jpg,7,0.4375,PERLU_CEK
+497,Greenfields Yogurt Drink Strawberry 250 ml Paket 59,Cimory Yogurt Drink Strawberry.jpg,420.jpg,7,0.6757,MATCH
+498,Cimory Susu UHT Chocolate 250 ml Paket 60,Cimory Fresh Milk Chocolate.jpg,401.jpg,7,0.623,MATCH
+499,Cimory Yogurt Rasa Plain โย 200 ml · Paket 499,Cimory Yogurt Drink banana.jpg,416.jpg,7,0.6333,MATCH
+500,Greenfields Fresh Milk Full Cream 250 ml Paket 62,Cimory Fresh Milk Salted Caramel.jpg,409.jpg,7,0.5405,PERLU_CEK
