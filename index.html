@@ -564,7 +564,7 @@ async function loadAccountsCloud(){
   const {data:roles,error:rErr}=await tsSupabaseClient.from('user_roles').select('user_id,role'); if(rErr)throw rErr;
   const roleMap=new Map((roles||[]).map(x=>[x.user_id,x.role]));
   const rows=(profiles||[]).map(x=>({...x,role:roleMap.get(x.user_id)||'Belum memiliki role'}));
-  holder.innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Sumber</th><th>Aksi</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.full_name||'-'}</td><td>${x.email||'-'}</td><td>${x.role}</td><td>Supabase</td><td><button class="btn small outline" onclick="deleteAdminAccount('${x.user_id}','${String(x.email||'').replace(/'/g, '&#39;')}')">Hapus Akun</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada profil pengguna.</div>';
+  holder.innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Sumber</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.full_name||'-'}</td><td>${x.email||'-'}</td><td>${x.role}</td><td>Supabase</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada profil pengguna.</div>';
  }catch(err){holder.innerHTML=`<div class="empty">Gagal memuat akun: ${err.message||err}</div>`;console.error('Load accounts error',err)}
 }
 
@@ -577,7 +577,7 @@ function accountTable(){
 function accountTable() {
   const all = window.tanpasisaAccounts || [];
   if (!all.length) return '<div class="empty">Belum ada akun terdaftar.</div>';
-  return `<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Sumber</th><th>Aksi</th></tr></thead><tbody>${all.map(u=>`<tr><td>${u.name||u.full_name||'-'}</td><td>${u.email||'-'}</td><td>${u.role||'-'}</td><td>Supabase</td><td><button class="btn small outline" onclick="deleteAdminAccount('${u.user_id}','${String(u.email||'').replace(/'/g, '&#39;')}')">Hapus Akun</button></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Sumber</th></tr></thead><tbody>${all.map(u=>`<tr><td>${u.name||u.full_name||'-'}</td><td>${u.email||'-'}</td><td>${u.role||'-'}</td><td>Supabase</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function orderTable(list,canVerify=false){
