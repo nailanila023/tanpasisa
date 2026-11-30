@@ -612,31 +612,6 @@ async function callAdminFunction(action, payload = {}) {
   return data;
 }
 
-async function adminCreateAccount(e) {
-  e.preventDefault();
-
-  const name = document.getElementById('adminNewName').value.trim();
-  const email = document.getElementById('adminNewEmail').value.trim().toLowerCase();
-  const password = document.getElementById('adminNewPassword').value;
-  const role = document.getElementById('adminNewRole').value;
-
-  try {
-    await callAdminFunction('create-account', {
-      name, email, password, role
-    });
-
-    toast('Akun berhasil dibuat dan disimpan ke Supabase');
-
-    document.getElementById('adminNewName').value = '';
-    document.getElementById('adminNewEmail').value = '';
-    document.getElementById('adminNewPassword').value = '';
-
-    await loadAdminAccounts();
-  } catch (err) {
-    toast('Gagal membuat akun: ' + err.message);
-  }
-}
-
 async function deleteAdminAccount(userId, email) {
   if (!confirm('Hapus akun ' + email + ' secara permanen?')) return;
 
