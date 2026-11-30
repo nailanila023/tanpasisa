@@ -612,7 +612,10 @@ async function callAdminFunction(action, payload = {}) {
     }
   );
 
-  if (error) throw error;
+  if (error) {
+    console.error('Edge Function invoke error:', error);
+    throw new Error(error.message || 'Gagal menghubungi Edge Function tanpasisa-admin');
+  }
   if (data?.error) throw new Error(data.error);
 
   return data;
@@ -626,7 +629,8 @@ async function deleteAdminAccount(userId, email) {
 
     toast('Akun berhasil dihapus');
 
-    await loadAdminAccounts(); await updateAdminAccountCount();
+    await loadAdminAccounts();
+    await updateAdminAccountCount();
   } catch (err) {
     toast('Gagal menghapus akun: ' + err.message);
   }
@@ -689,7 +693,7 @@ async function deleteAdminProduct(id) {
       .delete()
       .eq('id', id);
     if (error) throw error;
-    products = products.filter(p => Number(p.id) !== Number(id));
+    // Jangan mengubah array katalog lokal; katalog dimuat ulang dari Supabase.
     await syncProductsFromCloud();
     renderDashboard();
     toast('Produk berhasil dihapus dari Supabase');
