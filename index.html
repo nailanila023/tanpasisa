@@ -230,12 +230,12 @@ async function syncProductsFromCloud(){
    let p=products.find(x=>Number(x.id)===Number(row.id));
    if(!p){p={id:Number(row.id)};products.push(p)}
    // Foto mengikuti mapping nomor produk, bukan URL foto lama di database.
-   const mappedImg=row.image_url || `assets/produk/${String(row.id).padStart(3,'0')}.jpg`;
+   const mappedImg=`assets/produk/${String(row.id).padStart(3,'0')}.jpg`;
    const safePrice=Number(row.price)>=1000?Number(row.price):(Number(p.price)>=1000?Number(p.price):1000);
   let safeOld=Number(row.original_price);
   let safeDiscount=(1-safePrice/safeOld)*100;
   if(!Number.isFinite(safeOld)||safeOld<=safePrice||safeDiscount<55||safeDiscount>65){safeOld=Math.max(safePrice+500,Math.round((safePrice/0.40)/500)*500);}
-  Object.assign(p,{brand:row.brand,name:row.name,cat:row.category,desc:row.description,price:safePrice,old:safeOld,stock:Number(row.stock)||0,expiry:row.expiry,outlet:row.outlet,size:row.size,flavor:row.flavor,emoji:row.emoji,img:mappedImg});
+  Object.assign(p,{brand:row.brand,name:row.name,cat:row.category,desc:row.description,price:safePrice,old:safeOld,stock:Math.max(10,Number(row.stock)||10),expiry:row.expiry,outlet:row.outlet,size:row.size,flavor:row.flavor,emoji:row.emoji,img:mappedImg});
  });
  renderCategories();renderFeatured();renderShop();if(currentUser?.role==='admin'&&document.getElementById('page-dashboard')?.classList.contains('active'))renderDashboard();
 }
@@ -548,22 +548,7 @@ function renderBarcode(){
  img.onerror=()=>{holder.innerHTML='<div style="text-align:center;color:#526257">QR tidak dapat dimuat. Gunakan kode pesanan:<br><b>'+o.code+'</b></div>'};
  holder.innerHTML='';holder.appendChild(img);
 }
-function renderDashboard(){
- if(!currentUser){go('auth');return}
- if(currentUser?.role==='admin')setTimeout(loadAccountsCloud,0);
- if(currentUser?.role==='seller'&&cloudReady())setTimeout(syncProductsFromCloud,0);
- const role=currentUser.role;
- if(!['admin','seller'].includes(role)){toast('Dashboard hanya tersedia untuk Admin dan Seller.');go('home');return}
- document.getElementById('dashTitle').textContent=role==='admin'?'Admin Dashboard':'Seller Dashboard';
- document.getElementById('dashWelcome').textContent='Selamat datang, '+currentUser.name+'.';
- const content=document.getElementById('dashContent');
- if(role==='seller'){
-  content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${products.length}</strong><span>Produk katalog</span></div><div class="stat"><strong>${orders.length}</strong><span>Pesanan masuk</span></div><div class="stat"><strong>${orders.filter(o=>o.status==='Selesai').length}</strong><span>Pesanan selesai</span></div></div><div class="panel"><h2>Tambah Produk</h2><form onsubmit="addSellerProduct(event)" class="checkout-grid"><label class="field">Nama produk<input id="newProductName" required></label><label class="field">Kategori<select id="newProductCat">${categories.map(c=>`<option value="${c.id}">${c.id}</option>`).join('')}</select></label><label class="field">Harga surplus<input id="newProductPrice" type="number" min="1" required></label><label class="field">Harga normal<input id="newProductOld" type="number" min="1" required></label><label class="field">Stok<input id="newProductStock" type="number" min="0" required></label><label class="field">Outlet<input id="newProductOutlet" required placeholder="Nama outlet"></label><button class="btn">Tambah Produk ke Supabase</button></form></div><h2 style="margin-top:25px">Pesanan yang perlu diverifikasi</h2>${orderTable(orders,true)}`;
- }else{
-  content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${profilesCountForDash()}</strong><span>Total akun Supabase</span></div><div class="stat"><strong>${products.length}</strong><span>Produk katalog</span></div><div class="stat"><strong>${orders.length}</strong><span>Total pesanan</span></div></div><div class="panel"><h2>Daftar Akun Terdaftar</h2><div id="cloudAccountsTable">Memuat akun terdaftar dari Supabase...</div></div><div class="panel" style="margin-top:18px"><h2>Kelola Pesanan</h2>${orderTable(orders,true)}</div><div class="panel" style="margin-top:18px"><h2>Daftar Produk</h2>${productTable()}</div>`;
- }
-}
-function profilesCountForDash(){return document.querySelectorAll('#cloudAccountsTable tbody tr').length||'—'}
+function renderDashboard(){if(currentUser?.role==='admin'){setTimeout(loadAccountsCloud,0)}if(!currentUser){go('auth');return}let role=currentUser.role;if(!['admin','seller'].includes(role)){toast('Dashboard hanya tersedia untuk Admin dan Seller.');go('home');return}document.getElementById('dashTitle').textContent=role==='admin'?'Admin Dashboard':role==='seller'?'Seller Dashboard':'Dashboard Pelanggan';document.getElementById('dashWelcome').textContent='Selamat datang, '+currentUser.name+'.';let content=document.getElementById('dashContent');if(role==='customer'){content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${orders.filter(o=>o.email===currentUser.email||!o.email).length}</strong><span>Total pesanan tersimpan di demo ini</span></div><div class="stat"><strong>${cart.length}</strong><span>Jenis produk di keranjang</span></div></div><h2>Riwayat Pesanan</h2>${orderTable(orders)}`}else if(role==='seller'){content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${products.length}</strong><span>Produk katalog demo</span></div><div class="stat"><strong>${orders.length}</strong><span>Pesanan masuk</span></div><div class="stat"><strong>${orders.filter(o=>o.status==='Selesai').length}</strong><span>Pesanan selesai</span></div></div><div class="panel"><h2>Tambah Produk</h2><form onsubmit="addSellerProduct(event)" class="checkout-grid"><label class="field">Nama produk<input id="newProductName" required></label><label class="field">Kategori<select id="newProductCat">${categories.map(c=>`<option>${c.id}</option>`).join('')}</select></label><label class="field">Harga surplus<input id="newProductPrice" type="number" required></label><label class="field">Harga normal<input id="newProductOld" type="number" required></label><label class="field">Stok<input id="newProductStock" type="number" required></label><label class="field">Outlet<input id="newProductOutlet" required placeholder="Nama outlet"></label><button class="btn">Tambah ke katalog demo</button></form></div><h2 style="margin-top:25px">Pesanan yang perlu diverifikasi</h2>${orderTable(orders,true)}`}else{content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${demoUsers.length+JSON.parse(localStorage.getItem('ts_accounts')||'[]').length}</strong><span>Total akun (demo + terdaftar)</span></div><div class="stat"><strong>${products.length}</strong><span>Produk katalog</span></div><div class="stat"><strong>${orders.length}</strong><span>Total pesanan</span></div></div><div class="panel"><h2>Tambah Akun Baru</h2><p class="muted">Admin dapat membuat akun tambahan untuk pelanggan, seller, maupun admin lain. Setiap email harus unik.</p><form onsubmit="adminCreateAccount(event)" class="checkout-grid"><label class="field">Nama lengkap<input id="adminNewName" required></label><label class="field">Email<input id="adminNewEmail" type="email" required></label><label class="field">Password sementara<input id="adminNewPassword" required minlength="4"></label><label class="field">Jenis akun<select id="adminNewRole"><option value="customer">Pelanggan</option><option value="seller">Seller</option><option value="admin">Admin</option></select></label><button class="btn">Buat Akun</button></form></div><div class="panel" style="margin-top:18px"><h2>Daftar Akun Terdaftar</h2><div id="cloudAccountsTable">Memuat akun terdaftar dari Supabase...</div></div><div class="panel" style="margin-top:18px"><h2>Kelola Pesanan</h2>${orderTable(orders,true)}</div><div class="panel" style="margin-top:18px"><h2>Daftar Produk</h2>${productTable()}</div>`}}
 async function loadAccountsCloud(){
  const holder=document.getElementById('cloudAccountsTable'); if(!holder)return;
  if(!cloudReady()){holder.innerHTML='<div class="empty">Supabase belum terhubung.</div>';return}
@@ -573,14 +558,59 @@ async function loadAccountsCloud(){
   const {data:roles,error:rErr}=await tsSupabaseClient.from('user_roles').select('user_id,role'); if(rErr)throw rErr;
   const roleMap=new Map((roles||[]).map(x=>[x.user_id,x.role]));
   const rows=(profiles||[]).map(x=>({...x,role:roleMap.get(x.user_id)||'Belum memiliki role'}));
-  holder.innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Sumber</th><th>Aksi</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.full_name||'-'}</td><td>${x.email||'-'}</td><td>${x.role}</td><td>Supabase</td><td><button class="btn small outline" onclick="deleteCloudAccount('${x.user_id}','${String(x.email||'').replace(/'/g, '&#39;')}')">Hapus</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada profil pengguna.</div>';
+  holder.innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Sumber</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.full_name||'-'}</td><td>${x.email||'-'}</td><td>${x.role}</td><td>Supabase</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada profil pengguna.</div>';
  }catch(err){holder.innerHTML=`<div class="empty">Gagal memuat akun: ${err.message||err}</div>`;console.error('Load accounts error',err)}
 }
+
 function accountTable(){
  let saved=JSON.parse(localStorage.getItem('ts_accounts')||'[]');
  let all=[...demoUsers,...saved];
  if(!all.length)return '<div class="empty">Belum ada akun.</div>';
  return `<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Sumber</th></tr></thead><tbody>${all.map(u=>`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.role}</td><td>${demoUsers.includes(u)?'Demo':'Terdaftar'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function accountTable() {
+  const all = window.tanpasisaAccounts || [];
+
+  if (!all.length) {
+    return '<div class="empty">Belum ada akun terdaftar.</div>';
+  }
+
+  return `
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Sumber</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${all.map(u => `
+            <tr>
+              <td>${u.name || u.full_name || '-'}</td>
+              <td>${u.email}</td>
+              <td>${u.role || '-'}</td>
+              <td>Supabase</td>
+              <td>
+                <button class="btn small outline"
+                  onclick="deleteAdminAccount('${u.user_id}', '${u.email}')">
+                  Hapus Akun
+                </button>
+                <button class="btn small" onclick="saveAdminProduct(${p.id})">Simpan Perubahan</button>
+                <button class="btn small outline"
+                  onclick="deleteAdminProduct(${p.id})">
+                  Hapus Produk
+                </button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
 }
 function orderTable(list,canVerify=false){
  if(!list.length)return '<div class="empty">Belum ada pesanan.</div>';
@@ -596,6 +626,143 @@ async function refreshOrdersCloud(){
  if(orders.length)latestOrder=orders[0];
  if(document.getElementById('page-dashboard')?.classList.contains('active'))renderDashboard();
 }
+
+async function refreshOrdersCloud(){
+  // Fungsi yang sudah ada di index.html kamu
+}
+// ===== ADMIN ACCOUNT MANAGEMENT =====
+
+async function callAdminFunction(action, payload = {}) {
+  if (!cloudReady()) throw new Error('Supabase belum aktif');
+
+  const { data: sessionData } = await tsSupabaseClient.auth.getSession();
+  const token = sessionData?.session?.access_token;
+
+  if (!token) throw new Error('Admin belum login melalui Supabase');
+
+  const { data, error } = await tsSupabaseClient.functions.invoke(
+    'tanpasisa-admin',
+    {
+      body: { action, ...payload }
+    }
+  );
+
+  if (error) throw error;
+  if (data?.error) throw new Error(data.error);
+
+  return data;
+}
+
+async function adminCreateAccount(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('adminNewName').value.trim();
+  const email = document.getElementById('adminNewEmail').value.trim().toLowerCase();
+  const password = document.getElementById('adminNewPassword').value;
+  const role = document.getElementById('adminNewRole').value;
+
+  try {
+    await callAdminFunction('create-account', {
+      name, email, password, role
+    });
+
+    toast('Akun berhasil dibuat dan disimpan ke Supabase');
+
+    document.getElementById('adminNewName').value = '';
+    document.getElementById('adminNewEmail').value = '';
+    document.getElementById('adminNewPassword').value = '';
+
+    await loadAdminAccounts();
+  } catch (err) {
+    toast('Gagal membuat akun: ' + err.message);
+  }
+}
+
+async function deleteAdminAccount(userId, email) {
+  if (!confirm('Hapus akun ' + email + ' secara permanen?')) return;
+
+  try {
+    await callAdminFunction('delete-account', { userId });
+
+    toast('Akun berhasil dihapus');
+
+    await loadAdminAccounts();
+  } catch (err) {
+    toast('Gagal menghapus akun: ' + err.message);
+  }
+}
+
+async function loadAdminAccounts() {
+  try {
+    const data = await callAdminFunction('list-accounts');
+
+    window.tanpasisaAccounts = data.accounts || [];
+
+    if (document.getElementById('page-dashboard')?.classList.contains('active')) {
+      renderDashboard(${accountTable()});
+    }
+    if (cloudReady()) {
+      loadAdminAccounts();
+    }
+  } catch (err) {
+    console.error('Gagal memuat akun:', err.message);
+  }
+}
+// ===== ADMIN PRODUCT MANAGEMENT =====
+
+async function saveAdminProduct(id) {
+  if (!cloudReady()) {
+    toast('Supabase belum aktif');
+    return;
+  }
+
+  const p = products.find(x => Number(x.id) === Number(id));
+  if (!p) return;
+
+  const updated = {
+    name: document.getElementById('edit-name-' + id).value.trim(),
+    category: document.getElementById('edit-cat-' + id).value,
+    price: Number(document.getElementById('edit-price-' + id).value),
+    original_price: Number(document.getElementById('edit-old-' + id).value),
+    stock: Number(document.getElementById('edit-stock-' + id).value),
+    outlet: document.getElementById('edit-outlet-' + id).value.trim()
+  };
+
+  const { error } = await tsSupabaseClient
+    .from('products')
+    .update(updated)
+    .eq('id', id);
+
+  if (error) {
+    toast('Gagal menyimpan produk: ' + error.message);
+    return;
+  }
+
+  await syncProductsFromCloud();
+  renderDashboard();
+
+  toast('Perubahan produk tersimpan ke Supabase');
+}
+
+async function deleteAdminProduct(id) {
+  if (!cloudReady()) { toast('Supabase belum aktif'); return; }
+  if (!confirm('Hapus produk ini secara permanen dari Supabase?')) return;
+  try {
+    const { error } = await tsSupabaseClient
+      .from('products')
+      .delete()
+      .eq('id', id);
+    if (error) throw error;
+    products = products.filter(p => Number(p.id) !== Number(id));
+    await syncProductsFromCloud();
+    renderDashboard();
+    toast('Produk berhasil dihapus dari Supabase');
+  } catch (err) {
+    console.error('Delete product error:', err);
+    toast('Gagal menghapus produk: ' + (err.message || err));
+  }
+}
+
 async function verifyOrder(code){
  const input=document.getElementById('verify-'+code);
  if(!input||input.value.trim().toUpperCase()!==code){toast('Kode tidak cocok.');return}
@@ -617,59 +784,31 @@ function openCustomerOrderCode(code){
  if(!o||!['Menunggu verifikasi','Menunggu verifikasi seller'].includes((o.status||'').trim())){toast('Kode tidak dapat dibuka setelah diverifikasi.');return}
  latestOrder=o;go('barcode');
 }
-async function addSellerProduct(e){
- e.preventDefault();
- if(!cloudReady()){toast('Supabase belum terhubung. Produk tidak dapat disimpan online.');return}
- const userRes=await tsSupabaseClient.auth.getUser();const user=userRes.data?.user;
- if(!user){toast('Silakan login kembali.');return}
- const p={name:document.getElementById('newProductName').value.trim(),category:document.getElementById('newProductCat').value,price:Number(document.getElementById('newProductPrice').value),original_price:Number(document.getElementById('newProductOld').value),stock:Number(document.getElementById('newProductStock').value),outlet:document.getElementById('newProductOutlet').value.trim(),expiry:'Periksa label produk',description:'Produk surplus dari seller.',emoji:'🍱',brand:null};
- if(!p.name||!p.outlet||p.price<=0||p.original_price<=0||p.stock<0){toast('Periksa kembali data produk.');return}
- const {data:last,error:lastErr}=await tsSupabaseClient.from('products').select('id').order('id',{ascending:false}).limit(1);
- if(lastErr){toast('Gagal memeriksa ID produk: '+lastErr.message);return}
- p.id=(Number(last?.[0]?.id)||0)+1;
- const {data,error}=await tsSupabaseClient.from('products').insert(p).select().single();
- if(error){toast('Produk gagal disimpan ke Supabase: '+error.message);return}
- e.target.reset();await syncProductsFromCloud();renderDashboard();toast('Produk berhasil ditambahkan dan tersinkron ke Supabase.');
+function addSellerProduct(e){
+  e.preventDefault();
+  let p={id:Math.max(...products.map(x=>x.id))+1,
+  name:document.getElementById('newProductName').value,
+  cat:document.getElementById('newProductCat').value,
+  price:+document.getElementById('newProductPrice').value,
+  old:+document.getElementById('newProductOld').value,
+  stock:+document.getElementById('newProductStock').value,
+  expiry:'Periksa label produk',
+  outlet:document.getElementById('newProductOutlet').value,
+  desc:'Produk surplus dari seller.',
+  emoji:'🍱',img:''};
+  products.push(p);
+  renderDashboard();
+  toast('Produk ditambahkan pada sesi demo')
 }
-async function callTanpasisaAdmin(action,payload={}){
- if(!cloudReady())throw new Error('Supabase belum aktif');
- const {data,error}=await tsSupabaseClient.functions.invoke('tanpasisa-admin',{body:{action,...payload}});
- if(error)throw error;if(data?.error)throw new Error(data.error);return data;
-}
-async function deleteCloudAccount(userId,email){
- if(!confirm('Hapus akun '+email+' secara permanen?'))return;
- try{await callTanpasisaAdmin('delete-account',{userId});toast('Akun berhasil dihapus dari Supabase.');await loadAccountsCloud();}
- catch(err){toast('Gagal menghapus akun: '+(err.message||err));}
-}
-async function saveAdminProduct(id){
- if(!cloudReady()){toast('Supabase belum aktif');return}
- const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;
- const updated={name:document.getElementById('edit-name-'+id).value.trim(),category:document.getElementById('edit-cat-'+id).value,price:Number(document.getElementById('edit-price-'+id).value),original_price:Number(document.getElementById('edit-old-'+id).value),stock:Number(document.getElementById('edit-stock-'+id).value),outlet:document.getElementById('edit-outlet-'+id).value.trim()};
- if(!updated.name||!updated.outlet||updated.price<=0||updated.original_price<=0||updated.stock<0){toast('Periksa data produk sebelum menyimpan.');return}
- const {error}=await tsSupabaseClient.from('products').update(updated).eq('id',id);
- if(error){toast('Gagal menyimpan produk: '+error.message);return}
- await syncProductsFromCloud();renderDashboard();toast('Perubahan produk tersimpan ke Supabase dan tersinkron.');
-}
-async function deleteAdminProduct(id){
- if(!cloudReady()){toast('Supabase belum aktif');return}
- if(!confirm('Hapus produk ini dari katalog Supabase secara permanen?'))return;
- const {data:row,error:readErr}=await tsSupabaseClient.from('products').select('image_path').eq('id',id).maybeSingle();
- if(readErr){toast('Gagal membaca produk: '+readErr.message);return}
- if(row?.image_path){const rm=await tsSupabaseClient.storage.from('product-images').remove([row.image_path]);if(rm.error){toast('Gagal menghapus foto produk: '+rm.error.message);return}}
- const {error}=await tsSupabaseClient.from('products').delete().eq('id',id);
- if(error){toast('Gagal menghapus produk: '+error.message);return}
- products=products.filter(x=>Number(x.id)!==Number(id));await syncProductsFromCloud();renderDashboard();toast('Produk dihapus dari Supabase.');
-}
-function filterAdminProductRows(query){let q=(query||'').toLowerCase();document.querySelectorAll('#dashContent tr[data-product-search]').forEach(row=>{row.style.display=row.dataset.productSearch.includes(q)?'':'none'})}
 function productTable(){
- return `<p class="muted">${cloudStatusText()} Upload hanya tersedia untuk Admin yang login melalui Supabase.</p><label class="field" style="max-width:420px">Cari produk untuk dikelola<input type="search" placeholder="Cari merek atau nama produk..." oninput="filterAdminProductRows(this.value)"></label><div class="tablewrap"><table><thead><tr><th>Foto</th><th>Produk</th><th>Kategori</th><th>Harga surplus</th><th>Stok</th><th>Outlet</th><th>Kelola Produk</th><th>Upload / Kelola Foto</th></tr></thead><tbody>${products.map(p=>`<tr data-product-search="${(p.brand+' '+p.name+' '+p.cat).toLowerCase()}"><td><img src="${p.img||productArt(p)}" alt="${p.name}" style="width:54px;height:54px;object-fit:contain;background:#fff;border-radius:7px"></td><td>${p.name}</td><td>${p.cat}</td><td>${rupiah(p.price)}</td><td>${p.stock}</td><td>${p.outlet}</td><td><div style="display:grid;gap:5px;min-width:220px">
+ return `<p class="muted">${cloudStatusText()} Upload hanya tersedia untuk Admin yang login melalui Supabase.</p><label class="field" style="max-width:420px">Cari produk untuk dikelola<input type="search" placeholder="Cari merek atau nama produk..." oninput="filterAdminProductRows(this.value)"></label><div class="tablewrap"><table><thead><tr><th>Foto</th><th>Produk</th><th>Kategori</th><th>Harga surplus</th><th>Stok</th><th>Outlet</th><th>Upload / Kelola Foto</th></tr></thead><tbody>${products.map(p=>`<tr data-product-search="${(p.brand+' '+p.name+' '+p.cat).toLowerCase()}"><td><img src="${p.img||productArt(p)}" alt="${p.name}" style="width:54px;height:54px;object-fit:contain;background:#fff;border-radius:7px"></td><td>${p.name}</td><td>${p.cat}</td><td>${rupiah(p.price)}</td><td>${p.stock}</td><td>${p.outlet}</td><td><div style="display:grid;gap:5px;min-width:220px">
  <input id="edit-name-${p.id}" value="${String(p.name).replace(/"/g,'&quot;')}" aria-label="Nama produk">
  <select id="edit-cat-${p.id}">${categories.map(c=>`<option ${c.id===p.cat?'selected':''}>${c.id}</option>`).join('')}</select>
  <input id="edit-price-${p.id}" type="number" value="${p.price}" aria-label="Harga">
  <input id="edit-old-${p.id}" type="number" value="${p.old||0}" aria-label="Harga normal">
  <input id="edit-stock-${p.id}" type="number" value="${p.stock}" aria-label="Stok">
  <input id="edit-outlet-${p.id}" value="${String(p.outlet||'').replace(/"/g,'&quot;')}" aria-label="Mitra atau outlet">
- <button class="btn small" onclick="saveAdminProduct(${p.id})">Simpan Perubahan</button><button class="btn small outline" onclick="deleteAdminProduct(${p.id})">Hapus Produk</button></div></td><td><div style="display:flex;flex-direction:column;gap:6px;min-width:190px"><input type="file" accept="image/jpeg,image/png,image/webp" id="photo-file-${p.id}" onchange="previewProductPhoto(${p.id},this)" style="max-width:210px"><div id="photo-preview-${p.id}"></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn small" onclick="uploadProductPhoto(${p.id})">Simpan Foto</button><button class="btn small outline" onclick="deleteProductPhoto(${p.id})">Hapus Foto</button></div></div></td></tr>`).join('')}</tbody></table></div>`;
+ <button class="btn small" onclick="saveAdminProduct(${p.id})">Simpan Perubahan</button></div></td><td><div style="display:flex;flex-direction:column;gap:6px;min-width:190px"><input type="file" accept="image/jpeg,image/png,image/webp" id="photo-file-${p.id}" onchange="previewProductPhoto(${p.id},this)" style="max-width:210px"><div id="photo-preview-${p.id}"></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn small" onclick="uploadProductPhoto(${p.id})">Simpan Foto</button><button class="btn small outline" onclick="deleteProductPhoto(${p.id})">Hapus Foto</button></div></div></td></tr>`).join('')}</tbody></table></div>`;
 }
 async function loadCloudOrders(){
  if(!cloudReady())return;
