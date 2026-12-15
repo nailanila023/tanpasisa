@@ -892,8 +892,9 @@ async function refreshOrdersCloud(){
 async function verifyOrder(code){
  const input=document.getElementById('verify-'+code);
  if(!input||input.value.trim().toUpperCase()!==code){toast('Kode tidak cocok.');return}
- pendingOrderAction={code,status:'Terverifikasi',reason:''};
- renderDashboard();
+ // Simpan status Terverifikasi terlebih dahulu agar masuk hitungan
+ // Terverifikasi sampai seller menekan tombol Tandai Pesanan Selesai.
+ await changeOrderStatus(code,'Terverifikasi','');
 }
 let activeRejectOrderCode = null;
 function openRejectModal(code){
