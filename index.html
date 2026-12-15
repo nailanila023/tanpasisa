@@ -229,7 +229,7 @@ async function syncProductsFromCloud(){
  data.forEach(row=>{
    let p=products.find(x=>Number(x.id)===Number(row.id));
    if(!p){p={id:Number(row.id)};products.push(p)}
-   Object.assign(p,{brand:row.brand,name:row.name,cat:row.category,desc:row.description,price:row.price,old:row.original_price,stock:row.stock,expiry:row.expiry,outlet:row.outlet,size:row.size,flavor:row.flavor,emoji:row.emoji,img:row.image_url||p.img||''});
+   Object.assign(p,{brand:row.brand,name:row.name,cat:row.category,desc:row.description,price:row.price,old:row.original_price,stock:row.stock,expiry:row.expiry,outlet:row.outlet,size:row.size,flavor:row.flavor,emoji:row.emoji,img:row.image_url||p.img||'',is_active:row.is_active!==false});
  });
  renderCategories();renderFeatured();renderShop();if(currentUser?.role==='admin'&&document.getElementById('page-dashboard')?.classList.contains('active'))renderDashboard();
 }
@@ -466,23 +466,39 @@ function productArt(p){
 
 function productCard(p){
  let discount=Math.round((1-p.price/p.old)*100);
- return `<article class="product"><div class="product-img"><img src="${p.img||productArt(p)}" alt="${p.name} kemasan produk" loading="lazy"><span class="tag">Hemat ${discount}%</span></div><div class="product-body"><div class="product-type">${p.brand} · ${p.cat}</div><h3>${p.name}</h3><div class="product-desc">${p.desc}</div><div class="oldprice">${rupiah(p.old)}</div><div class="price">${rupiah(p.price)}</div><div class="product-meta">▣ Stok: ${p.stock}<br>◷ Batas konsumsi: ${p.expiry}<br>⌖ ${p.outlet}</div><button class="btn small" onclick="addCart(${p.id})">＋ Tambah ke Keranjang</button></div></article>`;
+ return `<article class="product"><div class="product-img"><img src="${p.img||productArt(p)}" alt="${p.name} kemasan produk" loading="lazy"><span class="tag">Hemat ${discount}%</span></div><div class="product-body"><div class="product-type">${p.brand} · ${p.cat}</div><h3>${p.name}</h3><div class="product-desc">${p.desc}</div><div class="oldprice">${rupiah(p.old)}</div><div class="price">${rupiah(p.price)}</div><div class="product-meta">▣ Stok: ${p.stock}<br>◷ Batas konsumsi: ${p.expiry}<br>⌖ ${p.outlet}</div><button class="btn small" ${Number(p.stock)<=0?'disabled style="opacity:.5;cursor:not-allowed"':''} onclick="addCart(${p.id})">${Number(p.stock)<=0?'Stok Habis':'＋ Tambah ke Keranjang'}</button></div></article>`;
 }
-function renderFeatured(){document.getElementById('featuredProducts').innerHTML=products.slice(0,4).map(productCard).join('')}
+function renderFeatured(){document.getElementById('featuredProducts').innerHTML=products.filter(p=>Number(p.stock)>0&&p.is_active!==false).slice(0,4).map(productCard).join('')}
 function setFilter(f){currentFilter=f;renderShop()}
 function filterCategory(f){currentFilter=f;go('shop')}
-function renderShop(){let search=document.querySelector('#shopFilters').dataset.search||'';let list=products.filter(p=>(currentFilter==='Semua'||p.cat===currentFilter)&&(`${p.brand||''} ${p.name} ${p.cat} ${p.outlet}`).toLowerCase().includes(search.toLowerCase()));let sort=document.getElementById('sortProducts')?.value||'featured';if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);if(sort==='discount')list.sort((a,b)=>(1-b.price/b.old)-(1-a.price/a.old));document.querySelectorAll('#shopFilters .chip').forEach(x=>x.classList.toggle('active',x.textContent===currentFilter));document.getElementById('shopTitle').textContent=currentFilter==='Semua'?'Semua Produk':currentFilter;document.getElementById('resultCount').textContent=`Menampilkan ${list.length} produk`;document.getElementById('shopProducts').innerHTML=list.length?list.map(productCard).join(''):'<div class="empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>'}
-function addCart(id){let p=products.find(x=>x.id===id),row=cart.find(x=>x.id===id);if(row)row.qty=Math.min(row.qty+1,p.stock);else cart.push({id,qty:1});save();toast(p.name+' ditambahkan ke keranjang')}
+function renderShop(){let search=document.querySelector('#shopFilters').dataset.search||'';let list=products.filter(p=>Number(p.stock)>0&&p.is_active!==false&&(currentFilter==='Semua'||p.cat===currentFilter)&&(`${p.brand||''} ${p.name} ${p.cat} ${p.outlet}`).toLowerCase().includes(search.toLowerCase()));let sort=document.getElementById('sortProducts')?.value||'featured';if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);if(sort==='discount')list.sort((a,b)=>(1-b.price/b.old)-(1-a.price/a.old));document.querySelectorAll('#shopFilters .chip').forEach(x=>x.classList.toggle('active',x.textContent===currentFilter));document.getElementById('shopTitle').textContent=currentFilter==='Semua'?'Semua Produk':currentFilter;document.getElementById('resultCount').textContent=`Menampilkan ${list.length} produk`;document.getElementById('shopProducts').innerHTML=list.length?list.map(productCard).join(''):'<div class="empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>'}
+function addCart(id){
+ let p=products.find(x=>Number(x.id)===Number(id));
+ if(!p||Number(p.stock)<=0||p.is_active===false){toast('Maaf, produk sudah habis dan tidak bisa ditambahkan.');renderShop();return}
+ let row=cart.find(x=>Number(x.id)===Number(id));
+ if(row&&row.qty>=Number(p.stock)){toast('Jumlah di keranjang sudah mencapai stok tersedia.');return}
+ if(row)row.qty+=1;else cart.push({id,qty:1});
+ save();toast(p.name+' ditambahkan ke keranjang');
+}
 function updateCartCount(){document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0)}
-function renderCart(){let box=document.getElementById('cartItems');if(!cart.length){box.innerHTML='<div class="empty">Keranjang masih kosong. Yuk, cari makanan surplus favoritmu.</div>';document.getElementById('cartSummary').textContent='Belum ada produk di keranjang.';document.getElementById('cartTotal').textContent='Rp0';return}box.innerHTML=cart.map(row=>{let p=products.find(x=>x.id===row.id);return `<div class="cart-row"><img src="${p.img}" onerror="this.style.display='none'" alt=""><div><b>${p.name}</b><div class="muted">${rupiah(p.price)} · ${p.outlet}</div><div class="qty"><button onclick="qtyChange(${p.id},-1)">−</button>${row.qty}<button onclick="qtyChange(${p.id},1)">+</button><button class="chip" onclick="removeCart(${p.id})">Hapus</button></div></div><b>${rupiah(p.price*row.qty)}</b></div>`}).join('');let total=cartTotal();document.getElementById('cartSummary').textContent=cart.reduce((a,b)=>a+b.qty,0)+' item';document.getElementById('cartTotal').textContent=rupiah(total)}
-function cartTotal(){return cart.reduce((sum,r)=>sum+products.find(p=>p.id===r.id).price*r.qty,0)}
-function qtyChange(id,n){let r=cart.find(x=>x.id===id);r.qty+=n;if(r.qty<=0)cart=cart.filter(x=>x.id!==id);save();renderCart()}
-function removeCart(id){cart=cart.filter(x=>x.id!==id);save();renderCart()}
-function renderCheckout(){if(!cart.length){toast('Keranjang masih kosong');go('shop');return}document.getElementById('checkoutSummary').innerHTML=cart.map(r=>{let p=products.find(x=>x.id===r.id);return `<p>${r.qty} × ${p.name}<b style="float:right">${rupiah(p.price*r.qty)}</b></p>`}).join('')+`<hr><h3 style="color:var(--green)">${rupiah(cartTotal())}</h3>`;if(currentUser)document.getElementById('buyerName').value=currentUser.name||''}
+function cleanCartAgainstStock(showNotice=false){
+ let removed=[];
+ cart=cart.filter(row=>{const p=products.find(x=>Number(x.id)===Number(row.id));if(!p||Number(p.stock)<=0||p.is_active===false){removed.push(p?.name||'Produk');return false}if(Number(row.qty)>Number(p.stock)){row.qty=Number(p.stock);removed.push((p.name||'Produk')+' (jumlah disesuaikan)')}return true});
+ save();if(showNotice&&removed.length)toast('Keranjang diperbarui: '+removed.join(', ')+' sudah habis atau stoknya berubah.');
+ return removed.length>0;
+}
+function renderCart(){cleanCartAgainstStock(false);let box=document.getElementById('cartItems');if(!cart.length){box.innerHTML='<div class="empty">Keranjang masih kosong. Yuk, cari makanan surplus favoritmu.</div>';document.getElementById('cartSummary').textContent='Belum ada produk di keranjang.';document.getElementById('cartTotal').textContent='Rp0';return}box.innerHTML=cart.map(row=>{let p=products.find(x=>Number(x.id)===Number(row.id));return `<div class="cart-row"><img src="${p.img||productArt(p)}" onerror="this.style.display='none'" alt=""><div><b>${p.name}</b><div class="muted">${rupiah(p.price)} · ${p.outlet} · Stok tersedia: ${p.stock}</div><div class="qty"><button onclick="qtyChange(${p.id},-1)">−</button>${row.qty}<button onclick="qtyChange(${p.id},1)" ${row.qty>=Number(p.stock)?'disabled title="Mencapai stok tersedia"':''}>+</button><button class="chip" onclick="removeCart(${p.id})">Hapus</button></div></div><b>${rupiah(p.price*row.qty)}</b></div>`}).join('');let total=cartTotal();document.getElementById('cartSummary').textContent=cart.reduce((a,b)=>a+b.qty,0)+' item';document.getElementById('cartTotal').textContent=rupiah(total)}
+function cartTotal(){return cart.reduce((sum,r)=>{let p=products.find(x=>Number(x.id)===Number(r.id));return sum+(p?Number(p.price)*r.qty:0)},0)}
+function qtyChange(id,n){let r=cart.find(x=>Number(x.id)===Number(id)),p=products.find(x=>Number(x.id)===Number(id));if(!r||!p)return;if(n>0&&(Number(p.stock)<=0||r.qty>=Number(p.stock))){toast('Stok produk tidak mencukupi.');return}r.qty+=n;if(r.qty<=0)cart=cart.filter(x=>Number(x.id)!==Number(id));save();renderCart()}
+function removeCart(id){cart=cart.filter(x=>Number(x.id)!==Number(id));save();renderCart()}
+function renderCheckout(){cleanCartAgainstStock(true);if(!cart.length){toast('Produk di keranjang sudah habis atau tidak tersedia.');go('shop');return}document.getElementById('checkoutSummary').innerHTML=cart.map(r=>{let p=products.find(x=>Number(x.id)===Number(r.id));return `<p>${r.qty} × ${p.name}<b style="float:right">${rupiah(p.price*r.qty)}</b></p>`}).join('')+`<hr><h3 style="color:var(--green)">${rupiah(cartTotal())}</h3>`;if(currentUser)document.getElementById('buyerName').value=currentUser.name||''}
 function makeCode(){return 'TS'+Math.random().toString(36).slice(2,8).toUpperCase()}
 let latestOrder=null, pickupPosition=null;
 async function placeOrder(e){
- e.preventDefault();if(!cart.length){toast('Keranjang kosong');return}
+ e.preventDefault();if(cloudReady())await syncProductsFromCloud();
+ cleanCartAgainstStock(true);if(!cart.length){toast('Keranjang kosong atau produk sudah habis.');return}
+ const invalid=cart.find(r=>{const p=products.find(x=>Number(x.id)===Number(r.id));return !p||Number(p.stock)<=0||Number(r.qty)>Number(p.stock)||p.is_active===false});
+ if(invalid){toast('Stok produk berubah. Periksa kembali keranjang sebelum checkout.');go('cart');return}
  let order={code:makeCode(),date:new Date().toLocaleString('id-ID'),name:document.getElementById('buyerName').value,phone:document.getElementById('buyerPhone').value,outlet:document.getElementById('pickupOutlet').value,time:document.getElementById('pickupTime').value,items:cart.map(r=>({...r})),total:cartTotal(),status:'Menunggu verifikasi seller',payment:'Bayar langsung di outlet'};
  orders.unshift(order);latestOrder=order;cart=[];save();
  document.getElementById('orderTicket').innerHTML=orderDetailsHTML(order);
@@ -734,7 +750,19 @@ function subscribeCloudOrders(){
  .subscribe();
 }
 
-initTanpasisaCloud();if(cloudReady()){initPasswordRecovery();loadCloudOrders();subscribeCloudOrders()}renderCategories();renderFeatured();renderShop();updateCartCount();updateAccountMenu();resetTimer();if(cloudReady())syncProductsFromCloud();
+
+function subscribeCloudProducts(){
+ if(!cloudReady())return;
+ tsSupabaseClient.channel('tanpasisa-products-stock')
+  .on('postgres_changes',{event:'*',schema:'public',table:'products'},async()=>{
+    await syncProductsFromCloud();
+    const changed=cleanCartAgainstStock(false);
+    if(document.getElementById('page-cart')?.classList.contains('active'))renderCart();
+    if(document.getElementById('page-checkout')?.classList.contains('active'))renderCheckout();
+    if(changed)toast('Stok berubah. Produk yang habis dihapus dari keranjang.');
+  }).subscribe();
+}
+initTanpasisaCloud();if(cloudReady()){initPasswordRecovery();loadCloudOrders();subscribeCloudOrders();subscribeCloudProducts()}renderCategories();renderFeatured();renderShop();updateCartCount();updateAccountMenu();resetTimer();if(cloudReady())syncProductsFromCloud();
 if(currentUser&&location.hash==='#dashboard')go('dashboard');else if(location.hash&&document.getElementById('page-'+location.hash.slice(1)))go(location.hash.slice(1));
 </script>
 </body></html>
