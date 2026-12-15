@@ -850,8 +850,9 @@ function orderTable(list,canVerify=false){
  const pending=isPendingSellerVerification(o.status);
  let actions='—';
  if(canVerify&&staged){
+  const confirmLabel=pendingOrderAction.status==='Ditolak'?'Konfirmasi Tolak Pesanan':'Tandai Pesanan Selesai';
   actions=`<div style="display:flex;align-items:center;gap:7px;min-width:360px;white-space:nowrap">
-   <button class="btn small" onclick="finalizeOrderAction()">Tandai Pesanan Sudah Selesai</button>
+   <button class="btn small" onclick="finalizeOrderAction()">${confirmLabel}</button>
    <button class="btn small outline" onclick="cancelOrderAction()">Batal</button>
   </div>`;
  }else if(canVerify&&pending){
@@ -892,8 +893,8 @@ async function refreshOrdersCloud(){
 async function verifyOrder(code){
  const input=document.getElementById('verify-'+code);
  if(!input||input.value.trim().toUpperCase()!==code){toast('Kode tidak cocok.');return}
- // Simpan status Terverifikasi terlebih dahulu agar masuk hitungan
- // Terverifikasi sampai seller menekan tombol Tandai Pesanan Selesai.
+ // Simpan status Terverifikasi dan tampilkan pilihan selesai atau batal.
+ pendingOrderAction={code,status:'Terverifikasi',reason:''};
  await changeOrderStatus(code,'Terverifikasi','');
 }
 let activeRejectOrderCode = null;
@@ -922,16 +923,24 @@ function submitRejectModal(){
  pendingOrderAction={code,status:'Ditolak',reason:reason.trim()};
  renderDashboard();
 }
-function cancelOrderAction(){
+async function cancelOrderAction(){
+ if(!pendingOrderAction)return;
+ const action={...pendingOrderAction};
  pendingOrderAction=null;
+ // Jika verifikasi dibatalkan, kembalikan status ke antrean awal.
+ if(action.status==='Terverifikasi'){
+  await changeOrderStatus(action.code,'Menunggu Verifikasi','');
+  toast('Verifikasi dibatalkan. Pesanan kembali ke tombol Verifikasi dan Tolak.');
+  return;
+ }
  renderDashboard();
- toast('Aksi dibatalkan. Pesanan kembali ke daftar belum diverifikasi.');
+ toast('Penolakan dibatalkan. Pesanan kembali ke tombol Verifikasi dan Tolak.');
 }
 async function finalizeOrderAction(){
  if(!pendingOrderAction)return;
  const action={...pendingOrderAction};
  pendingOrderAction=null;
- // Penolakan dicatat sebagai Ditolak; verifikasi diselesaikan sebagai Selesai.
+ // Simpan status akhir setelah pengguna menekan tombol konfirmasi.
  const finalStatus=action.status==='Ditolak'?'Ditolak':'Selesai';
  await changeOrderStatus(action.code,finalStatus,action.reason);
 }
