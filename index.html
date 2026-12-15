@@ -862,7 +862,10 @@ function orderTable(list,canVerify=false){
    <button class="btn small outline" style="white-space:nowrap" onclick="openRejectModal('${o.code}')">Tolak</button>
   </div>`;
  }else if(canVerify&&o.status==='Terverifikasi'){
-  actions=`<button class="btn small" onclick="completeOrder('${o.code}')">Tandai Pesanan Selesai</button>`;
+  actions=`<div style="display:flex;align-items:center;gap:7px;min-width:360px;white-space:nowrap">
+   <button class="btn small" onclick="completeOrder('${o.code}')">Tandai Pesanan Selesai</button>
+   <button class="btn small outline" onclick="cancelVerifiedOrder('${o.code}')">Batal</button>
+  </div>`;
  }else if(!canVerify&&pending){
   actions=`<button class="btn small" onclick="openCustomerOrderCode('${o.code}')">Lihat kode</button>`;
  }
@@ -953,6 +956,10 @@ async function changeOrderStatus(code,status,reason){
 async function completeOrder(code){
  if(!confirm('Tandai pesanan '+code+' sebagai selesai?'))return;
  await changeOrderStatus(code,'Selesai','');
+}
+async function cancelVerifiedOrder(code){
+ if(!confirm('Batalkan verifikasi pesanan '+code+' dan kembalikan ke antrean awal?'))return;
+ await changeOrderStatus(code,'Menunggu Verifikasi','');
 }
 function openCustomerOrderCode(code){
  const o=orders.find(x=>x.code===code);
