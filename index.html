@@ -29,7 +29,7 @@
 .orders-table .order-detail-cell{min-width:205px;white-space:normal;line-height:1.35}
 .orders-table .order-detail-cell>strong{display:block;font-size:12px;color:#183c2b;margin-bottom:5px}
 .order-subtime{display:grid;gap:2px;font-size:11px;color:#637267}
-.order-subtime strong{font-size:11px;color:#174b32}
+.order-subtime strong{font-size:11px;color:#174b32;font-weight:400}
 .order-subtime span{font-size:11px;color:#637267}
 .orders-table .order-main-cell{white-space:nowrap;vertical-align:middle}
 .orders-table .order-action-cell{min-width:360px;vertical-align:middle}
@@ -562,7 +562,7 @@ function formatPickupDateTime(value){
  if(!datePart||!timePart)return raw;
  const d=new Date(`${datePart}T${timePart}:00`);if(Number.isNaN(d.getTime()))return raw;
  const date=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(d);
- return `<div style="font-weight:800;color:#174b32">Pukul ${timePart}</div><div style="font-size:11px;color:#637267;margin-top:3px">${date}</div>`;
+ return `<div style="font-size:12px;font-weight:400;color:#637267;line-height:1.5">${date} pukul ${timePart}</div>`;
 }
 function makeCode(){return 'TS'+Math.random().toString(36).slice(2,8).toUpperCase()}
 let latestOrder=null, pickupPosition=null;
@@ -720,7 +720,7 @@ function formatOrderDateTime(value){
  if(!d||Number.isNaN(d.getTime()))return 'Belum tersedia';
  const time=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
  const date=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(d);
- return `<div style="font-weight:800;color:#174b32">Pukul ${time}</div><div style="font-size:11px;color:#637267;margin-top:3px">${date}</div>`;
+ return `<div style="font-size:12px;font-weight:400;color:#637267;line-height:1.5">${date} pukul ${time}</div>`;
 }
 function getPickupDeadline(pickupTime,createdAt){
  return formatPickupDateTime(pickupTime);
