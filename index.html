@@ -24,6 +24,17 @@
 @media(max-width:700px){.account-trigger span{display:none}.account-dropdown{right:-50px}.navtools{gap:8px}.searchbox input{width:90px}}
 
 
+/* Compact order table: customer and outlet details carry their date/time on a second line */
+.orders-table th,.orders-table td{vertical-align:middle}
+.orders-table .order-detail-cell{min-width:205px;white-space:normal;line-height:1.35}
+.orders-table .order-detail-cell>strong{display:block;font-size:12px;color:#183c2b;margin-bottom:5px}
+.order-subtime{display:grid;gap:2px;font-size:11px;color:#637267}
+.order-subtime strong{font-size:11px;color:#174b32}
+.order-subtime span{font-size:11px;color:#637267}
+.orders-table .order-main-cell{white-space:nowrap;vertical-align:middle}
+.orders-table .order-action-cell{min-width:360px;vertical-align:middle}
+.orders-table .order-action-cell>div{display:flex;align-items:center;justify-content:flex-start;gap:7px;white-space:nowrap}
+.orders-table .order-action-cell input{flex:0 0 165px}
 /* Invoice / print layout: one clean A4 sheet */
 .invoice-print{background:#fff;border:1px solid #dfe7df;border-radius:14px;padding:25px;color:#183c2b;max-width:900px;margin:0 auto;box-shadow:0 8px 24px rgba(20,55,35,.07)}
 .invoice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:16px;border-bottom:2px solid #075b36}
@@ -720,7 +731,7 @@ function orderTable(list,canVerify=false){
   <label for="orderCodeSearch">Cari kode pemesanan</label>
   <input id="orderCodeSearch" type="search" placeholder="Ketik kode pemesanan..." oninput="filterOrderRows(this.value)">
  </div>
- <div class="tablewrap"><table style="min-width:1450px"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Waktu Pemesanan</th><th>Waktu Pengambilan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ordersTableBody">${list.map(o=>{
+ <div class="tablewrap"><table class="orders-table" style="min-width:1120px"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ordersTableBody">${list.map(o=>{
  const staged=pendingOrderAction&&pendingOrderAction.code===o.code;
  const pending=isPendingSellerVerification(o.status);
  let actions='—';
@@ -740,7 +751,7 @@ function orderTable(list,canVerify=false){
  }else if(!canVerify&&pending){
   actions=`<button class="btn small" onclick="openCustomerOrderCode('${o.code}')">Lihat kode</button>`;
  }
- return `<tr data-code="${o.code}"><td><b>${o.code}</b></td><td>${o.name||'-'}</td><td style="min-width:165px;white-space:normal">${formatOrderDateTime(o.created_at||o.createdAt)}</td><td style="min-width:165px;white-space:normal">${getPickupDeadline(o.time||o.pickup_time,o.created_at||o.createdAt)}</td><td>${o.outlet||'-'}</td><td>${rupiah(o.total||0)}</td><td><span class="status ${pending?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${actions}</td></tr>`;
+ return `<tr data-code="${o.code}" class="order-row"><td class="order-main-cell"><b>${o.code}</b></td><td class="order-detail-cell"><strong>${o.name||'-'}</strong>${formatOrderDateTime(o.created_at||o.createdAt)}</td><td class="order-detail-cell"><strong>${o.outlet||'-'}</strong>${getPickupDeadline(o.time||o.pickup_time,o.created_at||o.createdAt)}</td><td class="order-main-cell">${rupiah(o.total||0)}</td><td class="order-main-cell"><span class="status ${pending?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td class="order-action-cell">${actions}</td></tr>`;
  }).join('')}</tbody></table></div>
  <div id="rejectOrderModal" style="display:none;position:fixed;inset:0;background:rgba(15,35,25,.48);z-index:9999;align-items:center;justify-content:center;padding:18px" onclick="if(event.target===this)closeRejectModal()">
   <div style="background:#fff;border-radius:16px;padding:22px;width:min(440px,100%);box-shadow:0 18px 55px rgba(0,0,0,.22)">
