@@ -542,9 +542,52 @@ function adminCreateAccount(e){
  saved.push({name,email,password,role});localStorage.setItem('ts_accounts',JSON.stringify(saved));renderDashboard();toast('Akun tambahan berhasil dibuat');
 }
 function isPendingSellerVerification(status){return ['menunggu verifikasi seller','menunggu verifikasi'].includes(String(status||'').trim().toLowerCase())}
+let pendingOrderAction = null;
+function filterOrderRows(value){
+ const q=String(value||'').trim().toUpperCase();
+ document.querySelectorAll('#ordersTableBody tr').forEach(row=>{
+  row.style.display=(!q||String(row.dataset.code||'').toUpperCase().includes(q))?'':'none';
+ });
+}
 function orderTable(list,canVerify=false){
  if(!list.length)return '<div class="empty">Belum ada pesanan.</div>';
- return `<div class="tablewrap"><table><thead><tr><th>Kode</th><th>Pelanggan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi / Kode</th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${o.code}</b></td><td>${o.name||'-'}</td><td>${o.outlet||'-'}</td><td>${rupiah(o.total||0)}</td><td><span class="status ${isPendingSellerVerification(o.status)?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${canVerify&&isPendingSellerVerification(o.status)?`<div style="min-width:180px;display:grid;gap:6px"><input style="width:100%;padding:7px;border:1px solid #ddd;border-radius:6px" placeholder="Masukkan kode pemesanan" id="verify-${o.code}"><button class="btn small" onclick="verifyOrder('${o.code}')">Verifikasi Kode</button><textarea id="reject-reason-${o.code}" placeholder="Alasan penolakan" style="width:100%;padding:7px;border:1px solid #ddd;border-radius:6px;min-height:55px"></textarea><button class="btn small outline" onclick="rejectOrder('${o.code}')">Tolak</button></div>`:(canVerify&&o.status==='Terverifikasi'?`<button class="btn small" onclick="completeOrder('${o.code}')">Tandai Pesanan Selesai</button>`:(!canVerify&&isPendingSellerVerification(o.status)?`<button class="btn small" onclick="openCustomerOrderCode('${o.code}')">Lihat kode</button>`:'—'))}</td></tr>`).join('')}</tbody></table></div>`;
+ return `<div class="field" style="max-width:360px;margin:12px 0">
+  <label for="orderCodeSearch">Cari kode pemesanan</label>
+  <input id="orderCodeSearch" type="search" placeholder="Ketik kode pemesanan..." oninput="filterOrderRows(this.value)">
+ </div>
+ <div class="tablewrap"><table style="min-width:1050px"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ordersTableBody">${list.map(o=>{
+ const staged=pendingOrderAction&&pendingOrderAction.code===o.code;
+ const pending=isPendingSellerVerification(o.status);
+ let actions='—';
+ if(canVerify&&staged){
+  actions=`<div style="display:flex;align-items:center;gap:7px;min-width:360px;white-space:nowrap">
+   <button class="btn small" onclick="finalizeOrderAction()">Tandai Pesanan Sudah Selesai</button>
+   <button class="btn small outline" onclick="cancelOrderAction()">Batal</button>
+  </div>`;
+ }else if(canVerify&&pending){
+  actions=`<div style="display:flex;align-items:center;gap:7px;min-width:420px;white-space:nowrap">
+   <input style="width:165px;min-width:145px;padding:9px 10px;border:1px solid #ddd;border-radius:8px" placeholder="Masukkan kode pemesanan" id="verify-${o.code}">
+   <button class="btn small" style="white-space:nowrap" onclick="verifyOrder('${o.code}')">Verifikasi Kode</button>
+   <button class="btn small outline" style="white-space:nowrap" onclick="openRejectModal('${o.code}')">Tolak</button>
+  </div>`;
+ }else if(canVerify&&o.status==='Terverifikasi'){
+  actions=`<button class="btn small" onclick="completeOrder('${o.code}')">Tandai Pesanan Selesai</button>`;
+ }else if(!canVerify&&pending){
+  actions=`<button class="btn small" onclick="openCustomerOrderCode('${o.code}')">Lihat kode</button>`;
+ }
+ return `<tr data-code="${o.code}"><td><b>${o.code}</b></td><td>${o.name||'-'}</td><td>${o.outlet||'-'}</td><td>${rupiah(o.total||0)}</td><td><span class="status ${pending?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${actions}</td></tr>`;
+ }).join('')}</tbody></table></div>
+ <div id="rejectOrderModal" style="display:none;position:fixed;inset:0;background:rgba(15,35,25,.48);z-index:9999;align-items:center;justify-content:center;padding:18px" onclick="if(event.target===this)closeRejectModal()">
+  <div style="background:#fff;border-radius:16px;padding:22px;width:min(440px,100%);box-shadow:0 18px 55px rgba(0,0,0,.22)">
+   <h3 style="margin:0 0 8px;color:var(--green)">Tolak Pesanan</h3>
+   <p class="muted" style="margin:0 0 14px">Masukkan alasan penolakan untuk pesanan <b id="rejectModalOrderCode"></b>.</p>
+   <textarea id="rejectModalReason" placeholder="Tuliskan alasan penolakan..." style="width:100%;min-height:105px;padding:11px;border:1px solid #d8dfd8;border-radius:9px;resize:vertical"></textarea>
+   <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+    <button type="button" class="btn outline" onclick="closeRejectModal()">Batal</button>
+    <button type="button" class="btn" onclick="submitRejectModal()">Lanjutkan</button>
+   </div>
+  </div>
+ </div>`;
 }
 async function refreshOrdersCloud(){
  if(!cloudReady())return;
@@ -559,12 +602,47 @@ async function refreshOrdersCloud(){
 async function verifyOrder(code){
  const input=document.getElementById('verify-'+code);
  if(!input||input.value.trim().toUpperCase()!==code){toast('Kode tidak cocok.');return}
- await changeOrderStatus(code,'Terverifikasi','');
+ pendingOrderAction={code,status:'Terverifikasi',reason:''};
+ renderDashboard();
 }
-async function rejectOrder(code){
- const field=document.getElementById('reject-reason-'+code);const reason=field?.value||'';
- if(!reason.trim()){toast('Alasan penolakan wajib diisi.');field?.focus();return}
- await changeOrderStatus(code,'Ditolak',reason.trim());
+let activeRejectOrderCode = null;
+function openRejectModal(code){
+ activeRejectOrderCode=code;
+ const modal=document.getElementById('rejectOrderModal');
+ const codeLabel=document.getElementById('rejectModalOrderCode');
+ const reason=document.getElementById('rejectModalReason');
+ if(!modal||!codeLabel||!reason)return;
+ codeLabel.textContent=code;
+ reason.value='';
+ modal.style.display='flex';
+ setTimeout(()=>reason.focus(),30);
+}
+function closeRejectModal(){
+ const modal=document.getElementById('rejectOrderModal');
+ if(modal)modal.style.display='none';
+ activeRejectOrderCode=null;
+}
+function submitRejectModal(){
+ const reason=document.getElementById('rejectModalReason')?.value||'';
+ if(!reason.trim()){toast('Alasan penolakan wajib diisi.');document.getElementById('rejectModalReason')?.focus();return}
+ const code=activeRejectOrderCode;
+ if(!code)return;
+ closeRejectModal();
+ pendingOrderAction={code,status:'Ditolak',reason:reason.trim()};
+ renderDashboard();
+}
+function cancelOrderAction(){
+ pendingOrderAction=null;
+ renderDashboard();
+ toast('Aksi dibatalkan. Pesanan kembali ke daftar belum diverifikasi.');
+}
+async function finalizeOrderAction(){
+ if(!pendingOrderAction)return;
+ const action={...pendingOrderAction};
+ pendingOrderAction=null;
+ // Penolakan dicatat sebagai Ditolak; verifikasi diselesaikan sebagai Selesai.
+ const finalStatus=action.status==='Ditolak'?'Ditolak':'Selesai';
+ await changeOrderStatus(action.code,finalStatus,action.reason);
 }
 async function changeOrderStatus(code,status,reason){
  if(!cloudReady()){toast('Supabase belum aktif.');return}
@@ -588,6 +666,7 @@ function renderSellerDashboard(content){
  content.innerHTML=`
  <div class="dash-grid" style="margin:0 0 24px">
   <div class="stat"><strong>${orders.length}</strong><span>Total pesanan masuk</span></div>
+  <div class="stat"><strong>${orders.filter(o=>isPendingSellerVerification(o.status)).length}</strong><span>Pesanan belum diverifikasi</span></div>
   <div class="stat"><strong>${orders.filter(o=>o.status==='Terverifikasi').length}</strong><span>Pesanan terverifikasi</span></div>
   <div class="stat"><strong>${orders.filter(o=>o.status==='Ditolak').length}</strong><span>Pesanan ditolak</span></div>
   <div class="stat"><strong>${orders.filter(o=>o.status==='Selesai').length}</strong><span>Pesanan selesai</span></div>
