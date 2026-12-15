@@ -17,7 +17,7 @@
 
 @media(max-width:1100px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.topbar{gap:12px}.nav{gap:15px}.searchbox input{width:85px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.hero{height:420px}.products{gap:12px}}
-@media(max-width:650px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-img{height:155px}.wrap{width:min(100% - 28px,1200px)}.topbar{height:66px}.brand{font-size:18px}.hamb{display:block}.nav{display:none;position:absolute;top:65px;left:0;right:0;background:var(--cream);padding:18px 24px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.nav.open{display:flex}.navtools{gap:7px}.searchbox{display:none}.hero{height:480px;margin-top:12px}.hero-copy{left:7%;right:7%;top:48%}.hero h1{font-size:37px}.hero p{font-size:17px}.hero-arrow{width:34px;height:34px}.benefitbar{display:grid;grid-template-columns:1fr 1fr;margin:18px auto}.section h2{font-size:23px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-img{height:135px}.product-body{padding:10px}.product h3{font-size:13px}.price{font-size:16px}.banner{padding:20px;align-items:flex-start}.banner .bigemoji{font-size:35px}.about-grid,.contact-grid,.checkout-grid{grid-template-columns:1fr}.about-grid img{height:240px}.page-intro h1{font-size:31px}.dash-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr}.role-grid{gap:6px}.role{font-size:10px;padding:10px 4px}.cart-row{grid-template-columns:55px 1fr}.cart-row img{width:55px;height:55px}.cart-row>div:last-child{grid-column:2}.section-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){.pickup-schedule{grid-template-columns:1fr!important}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-img{height:155px}.wrap{width:min(100% - 28px,1200px)}.topbar{height:66px}.brand{font-size:18px}.hamb{display:block}.nav{display:none;position:absolute;top:65px;left:0;right:0;background:var(--cream);padding:18px 24px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.nav.open{display:flex}.navtools{gap:7px}.searchbox{display:none}.hero{height:480px;margin-top:12px}.hero-copy{left:7%;right:7%;top:48%}.hero h1{font-size:37px}.hero p{font-size:17px}.hero-arrow{width:34px;height:34px}.benefitbar{display:grid;grid-template-columns:1fr 1fr;margin:18px auto}.section h2{font-size:23px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-img{height:135px}.product-body{padding:10px}.product h3{font-size:13px}.price{font-size:16px}.banner{padding:20px;align-items:flex-start}.banner .bigemoji{font-size:35px}.about-grid,.contact-grid,.checkout-grid{grid-template-columns:1fr}.about-grid img{height:240px}.page-intro h1{font-size:31px}.dash-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr}.role-grid{gap:6px}.role{font-size:10px;padding:10px 4px}.cart-row{grid-template-columns:55px 1fr}.cart-row img{width:55px;height:55px}.cart-row>div:last-child{grid-column:2}.section-head{align-items:flex-start;flex-direction:column}}
 
 .account-menu{position:relative}.account-trigger{display:flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--green);font-weight:700;padding:8px 5px}.account-dropdown{display:none;position:absolute;right:0;top:calc(100% + 12px);width:225px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;box-shadow:var(--shadow);z-index:50}.account-dropdown.open{display:block}.account-greeting{font-size:12px;color:var(--muted);padding:9px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:5px}.account-dropdown button{width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:8px;color:var(--ink);font-size:13px}.account-dropdown button:hover{background:var(--mint);color:var(--green)}
 .auth-switches{display:flex;gap:8px;margin:16px 0}.auth-mode{flex:1;border:1px solid var(--line);background:#f6f7f1;color:var(--muted);border-radius:9px;padding:11px;font-weight:700}.auth-mode.active{background:var(--green);color:white;border-color:var(--green)}.remember-row{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin:5px 0 17px;cursor:pointer}.remember-row input{width:17px;height:17px;accent-color:var(--green)}.auth-shell{max-width:520px}.auth-shell .field{margin-bottom:12px}
@@ -203,7 +203,10 @@
    <label class="field">Nama pemesan<input id="buyerName" required placeholder="Nama lengkap"></label>
    <label class="field">Nomor WhatsApp<input id="buyerPhone" required placeholder="08xxxxxxxxxx"></label>
    <label class="field">Pilih outlet<select id="pickupOutlet"><option>Indomaret Ketintang, Surabaya</option><option>Alfamart Ketintang, Surabaya</option><option>Mitra Bakery Surabaya</option><option>Outlet Mitra TANPASISA</option></select></label>
-   <label class="field">Waktu pengambilan<select id="pickupTime"><option>Hari ini, 10.00–13.00</option><option>Hari ini, 13.00–16.00</option><option>Hari ini, 16.00–19.00</option><option>Besok, 10.00–13.00</option></select></label>
+   <div class="pickup-schedule" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <label class="field">Tanggal pengambilan<input id="pickupDate" type="date" required onclick="this.showPicker&&this.showPicker()" onfocus="this.showPicker&&this.showPicker()"><small class="muted">Pilih tanggal 3–7 hari setelah pemesanan.</small></label>
+    <label class="field">Jam pengambilan<input id="pickupClock" type="time" required value="10:00" onclick="this.showPicker&&this.showPicker()" onfocus="this.showPicker&&this.showPicker()"><small class="muted">Pilih jam pengambilan.</small></label>
+   </div>
    <div class="notice">Pembayaran dilakukan secara offline/langsung di outlet. Tunjukkan kode pesanan atau QR kepada seller saat mengambil pesanan. Pesanan hanya dapat diambil setelah seller melakukan verifikasi.</div>
    <button class="btn full" style="margin-top:17px">Buat Pesanan & Kode Pengambilan</button>
   </form></div><div class="contact-card"><h3>Ringkasan Checkout</h3><div id="checkoutSummary"></div></div></div>
@@ -523,7 +526,33 @@ function renderCart(){cleanCartAgainstStock(false);let box=document.getElementBy
 function cartTotal(){return cart.reduce((sum,r)=>{let p=products.find(x=>Number(x.id)===Number(r.id));return sum+(p?Number(p.price)*r.qty:0)},0)}
 function qtyChange(id,n){let r=cart.find(x=>Number(x.id)===Number(id)),p=products.find(x=>Number(x.id)===Number(id));if(!r||!p)return;if(n>0&&(Number(p.stock)<=0||r.qty>=Number(p.stock))){toast('Stok produk tidak mencukupi.');return}r.qty+=n;if(r.qty<=0)cart=cart.filter(x=>Number(x.id)!==Number(id));save();renderCart()}
 function removeCart(id){cart=cart.filter(x=>Number(x.id)!==Number(id));save();renderCart()}
-function renderCheckout(){cleanCartAgainstStock(true);if(!cart.length){toast('Produk di keranjang sudah habis atau tidak tersedia.');go('shop');return}document.getElementById('checkoutSummary').innerHTML=cart.map(r=>{let p=products.find(x=>Number(x.id)===Number(r.id));return `<p>${r.qty} × ${p.name}<b style="float:right">${rupiah(p.price*r.qty)}</b></p>`}).join('')+`<hr><h3 style="color:var(--green)">${rupiah(cartTotal())}</h3>`;if(currentUser)document.getElementById('buyerName').value=currentUser.name||''}
+function renderCheckout(){
+ cleanCartAgainstStock(true);
+ if(!cart.length){toast('Produk di keranjang sudah habis atau tidak tersedia.');go('shop');return}
+ document.getElementById('checkoutSummary').innerHTML=cart.map(r=>{let p=products.find(x=>Number(x.id)===Number(r.id));return `<p>${r.qty} × ${p.name}<b style="float:right">${rupiah(p.price*r.qty)}</b></p>`}).join('')+`<hr><h3 style="color:var(--green)">${rupiah(cartTotal())}</h3>`;
+ if(currentUser)document.getElementById('buyerName').value=currentUser.name||'';
+ configurePickupDateRange();
+}
+function dateToLocalISO(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function configurePickupDateRange(){
+ const input=document.getElementById('pickupDate');if(!input)return;
+ const today=new Date();today.setHours(0,0,0,0);
+ const min=new Date(today);min.setDate(min.getDate()+3);
+ const max=new Date(today);max.setDate(max.getDate()+7);
+ input.min=dateToLocalISO(min);input.max=dateToLocalISO(max);
+ if(!input.value||input.value<input.min||input.value>input.max)input.value=input.min;
+ const clock=document.getElementById('pickupClock');if(clock&&!clock.value)clock.value='10:00';
+}
+function formatPickupDateTime(value){
+ if(!value)return 'Belum tersedia';
+ const raw=String(value);let datePart='',timePart='';
+ if(raw.includes('|'))[datePart,timePart]=raw.split('|');
+ else {const match=raw.match(/(\d{4}-\d{2}-\d{2})[^0-9]*(\d{1,2}:\d{2})/);if(match){datePart=match[1];timePart=match[2]}}
+ if(!datePart||!timePart)return raw;
+ const d=new Date(`${datePart}T${timePart}:00`);if(Number.isNaN(d.getTime()))return raw;
+ const date=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(d);
+ return `<div style="font-weight:800;color:#174b32">Pukul ${timePart}</div><div style="font-size:11px;color:#637267;margin-top:3px">${date}</div>`;
+}
 function makeCode(){return 'TS'+Math.random().toString(36).slice(2,8).toUpperCase()}
 let latestOrder=null, pickupPosition=null;
 async function placeOrder(e){
@@ -550,7 +579,12 @@ async function placeOrder(e){
   const customerName=document.getElementById('buyerName').value.trim();
   const phone=document.getElementById('buyerPhone').value.trim();
   const outlet=document.getElementById('pickupOutlet').value;
-  const pickupTime=document.getElementById('pickupTime').value;
+  const pickupDate=document.getElementById('pickupDate').value;
+  const pickupClock=document.getElementById('pickupClock').value;
+  const minDate=document.getElementById('pickupDate').min;
+  const maxDate=document.getElementById('pickupDate').max;
+  if(!pickupDate||!pickupClock||pickupDate<minDate||pickupDate>maxDate){toast('Pilih tanggal pengambilan antara 3 sampai 7 hari dari hari pemesanan.');return}
+  const pickupTime=`${pickupDate}|${pickupClock}`;
   const payment='Bayar langsung di outlet';
   const cartItems=cart.map(r=>({id:Number(r.id),qty:Number(r.qty)}));
 
@@ -673,28 +707,12 @@ function filterOrderRows(value){
 function formatOrderDateTime(value){
  const d=value?new Date(value):null;
  if(!d||Number.isNaN(d.getTime()))return 'Belum tersedia';
- return new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d).replace(',', ' •');
+ const time=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+ const date=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(d);
+ return `<div style="font-weight:800;color:#174b32">Pukul ${time}</div><div style="font-size:11px;color:#637267;margin-top:3px">${date}</div>`;
 }
 function getPickupDeadline(pickupTime,createdAt){
- if(!pickupTime)return 'Belum tersedia';
- const base=createdAt?new Date(createdAt):new Date();
- if(Number.isNaN(base.getTime()))return pickupTime;
- const label=String(pickupTime);
- const timeMatches=[...label.matchAll(/(\d{1,2})[.:](\d{2})/g)];
- if(!timeMatches.length)return label;
- const first=label.toLowerCase();
- const day=new Date(base);
- if(first.includes('besok'))day.setDate(day.getDate()+1);
- else if(first.includes('lusa'))day.setDate(day.getDate()+2);
- else if(first.includes('hari ini')){/* same calendar day as order */}
- else if(first.includes('senin')||first.includes('selasa')||first.includes('rabu')||first.includes('kamis')||first.includes('jumat')||first.includes('sabtu')||first.includes('minggu')){
-  const names=['minggu','senin','selasa','rabu','kamis','jumat','sabtu'];
-  const target=names.findIndex(n=>first.includes(n));
-  if(target>=0){let delta=(target-day.getDay()+7)%7;if(delta===0)delta=7;day.setDate(day.getDate()+delta)}
- }
- const end=timeMatches[timeMatches.length-1];
- day.setHours(Number(end[1]),Number(end[2]),0,0);
- return new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(day).replace(',', ' •');
+ return formatPickupDateTime(pickupTime);
 }
 function orderTable(list,canVerify=false){
  if(!list.length)return '<div class="empty">Belum ada pesanan.</div>';
@@ -702,7 +720,7 @@ function orderTable(list,canVerify=false){
   <label for="orderCodeSearch">Cari kode pemesanan</label>
   <input id="orderCodeSearch" type="search" placeholder="Ketik kode pemesanan..." oninput="filterOrderRows(this.value)">
  </div>
- <div class="tablewrap"><table style="min-width:1450px"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Waktu Pemesanan</th><th>Batas Pengambilan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ordersTableBody">${list.map(o=>{
+ <div class="tablewrap"><table style="min-width:1450px"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Waktu Pemesanan</th><th>Waktu Pengambilan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ordersTableBody">${list.map(o=>{
  const staged=pendingOrderAction&&pendingOrderAction.code===o.code;
  const pending=isPendingSellerVerification(o.status);
  let actions='—';
@@ -722,7 +740,7 @@ function orderTable(list,canVerify=false){
  }else if(!canVerify&&pending){
   actions=`<button class="btn small" onclick="openCustomerOrderCode('${o.code}')">Lihat kode</button>`;
  }
- return `<tr data-code="${o.code}"><td><b>${o.code}</b></td><td>${o.name||'-'}</td><td style="min-width:205px;white-space:normal">${formatOrderDateTime(o.created_at||o.createdAt)}</td><td style="min-width:205px;white-space:normal">${getPickupDeadline(o.time||o.pickup_time,o.created_at||o.createdAt)}</td><td>${o.outlet||'-'}</td><td>${rupiah(o.total||0)}</td><td><span class="status ${pending?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${actions}</td></tr>`;
+ return `<tr data-code="${o.code}"><td><b>${o.code}</b></td><td>${o.name||'-'}</td><td style="min-width:165px;white-space:normal">${formatOrderDateTime(o.created_at||o.createdAt)}</td><td style="min-width:165px;white-space:normal">${getPickupDeadline(o.time||o.pickup_time,o.created_at||o.createdAt)}</td><td>${o.outlet||'-'}</td><td>${rupiah(o.total||0)}</td><td><span class="status ${pending?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${actions}</td></tr>`;
  }).join('')}</tbody></table></div>
  <div id="rejectOrderModal" style="display:none;position:fixed;inset:0;background:rgba(15,35,25,.48);z-index:9999;align-items:center;justify-content:center;padding:18px" onclick="if(event.target===this)closeRejectModal()">
   <div style="background:#fff;border-radius:16px;padding:22px;width:min(440px,100%);box-shadow:0 18px 55px rgba(0,0,0,.22)">
