@@ -135,6 +135,17 @@
    <div class="role-grid" style="grid-template-columns:repeat(2,1fr)"><button class="role active" data-role="seller" onclick="selectRole('seller')">🏪 Seller</button><button class="role" data-role="admin" onclick="selectRole('admin')">⚙ Admin</button></div>
    <form id="authForm" onsubmit="handleAuth(event)">
     <label class="field" id="nameField" style="display:none">Nama lengkap<input id="authName" placeholder="Nama kamu" autocomplete="name"></label>
+    <div id="sellerInfoFields" style="display:none;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fbfcf8">
+     <h3 style="margin:0 0 10px;color:var(--green);font-size:16px">Informasi Toko / Outlet</h3>
+     <label class="field">Nama toko / outlet<input id="sellerStoreName" placeholder="Nama toko" autocomplete="organization"></label>
+     <label class="field">Kategori usaha<select id="sellerCategory"><option value="">Pilih kategori</option><option>Bakery & Roti</option><option>Minimarket</option><option>Supermarket</option><option>Restoran / Rumah Makan</option><option>Kafe / Kedai</option><option>UMKM Kuliner</option><option>Lainnya</option></select></label>
+     <label class="field">Nomor WhatsApp<input id="sellerWhatsapp" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"></label>
+     <label class="field">Alamat lengkap<input id="sellerAddress" placeholder="Alamat lengkap outlet" autocomplete="street-address" oninput="updateSellerMap()"></label>
+     <label class="field">Patokan lokasi<input id="sellerLandmark" placeholder="Contoh: dekat gerbang utama" oninput="updateSellerMap()"></label>
+     <label class="field">Tentukan titik lokasi outlet pada peta <span class="muted">(sesuaikan berdasarkan alamat outlet)</span></label>
+     <iframe id="sellerMapFrame" title="Peta lokasi outlet seller" src="https://maps.google.com/maps?q=Surabaya%2C%20Indonesia&output=embed" loading="lazy" style="width:100%;height:190px;border:0;border-radius:8px"></iframe>
+     <button type="button" class="btn outline full" style="margin-top:8px" onclick="openSellerMap()">Buka peta untuk menentukan lokasi</button>
+    </div>
     <label class="field">Email<input id="authEmail" type="email" required placeholder="email@contoh.com" autocomplete="email"></label>
     <label class="field">Password<input id="authPassword" type="password" required placeholder="Password akun" autocomplete="current-password"></label>
     <label class="remember-row" id="rememberRow"><input type="checkbox" id="rememberMe" checked> <span>Ingat saya di perangkat ini</span></label>
@@ -331,6 +342,8 @@ function setAuthMode(mode){
  document.getElementById('authTitle').textContent=registering?'Daftar Akun Seller':'Masuk ke TANPASISA';
  document.getElementById('nameField').style.display=registering?'block':'none';
  document.getElementById('authName').required=registering;
+ const sellerFields=document.getElementById('sellerInfoFields');if(sellerFields)sellerFields.style.display=registering?'block':'none';
+ ['sellerStoreName','sellerCategory','sellerWhatsapp','sellerAddress','sellerLandmark'].forEach(id=>{const el=document.getElementById(id);if(el)el.required=registering&&id!=='sellerLandmark'});
  document.getElementById('rememberRow').style.display=registering?'none':'flex';
  document.getElementById('authSubmit').textContent=registering?'Daftar Sekarang':'Masuk';
  document.getElementById('switchText').textContent=registering?'Sudah punya akun Seller?':'Belum punya akun Seller?';
@@ -339,6 +352,9 @@ function setAuthMode(mode){
  document.getElementById('registerModeBtn').classList.toggle('active',registering);
 }
 function toggleAuthMode(){setAuthMode(authMode==='login'?'register':'login')}
+function sellerLocationQuery(){return [document.getElementById('sellerAddress')?.value,document.getElementById('sellerLandmark')?.value].filter(Boolean).join(', ')||'Surabaya, Indonesia'}
+function updateSellerMap(){const frame=document.getElementById('sellerMapFrame');if(frame&&document.getElementById('sellerAddress')?.value.trim())frame.src='https://maps.google.com/maps?q='+encodeURIComponent(sellerLocationQuery())+'&output=embed'}
+function openSellerMap(){window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(sellerLocationQuery()),'_blank','noopener')}
 function selectRole(role){
  if(authMode==='register'&&role!=='seller')role='seller';
  currentRole=role;
@@ -349,15 +365,17 @@ async function handleAuth(e){
  const email=document.getElementById('authEmail').value.trim().toLowerCase();
  const password=document.getElementById('authPassword').value;
  const name=document.getElementById('authName').value.trim();
+ const sellerDetails={store_name:document.getElementById('sellerStoreName')?.value.trim()||'',business_category:document.getElementById('sellerCategory')?.value||'',whatsapp:document.getElementById('sellerWhatsapp')?.value.trim()||'',store_address:document.getElementById('sellerAddress')?.value.trim()||'',location_landmark:document.getElementById('sellerLandmark')?.value.trim()||''};
  if(!cloudReady()){toast('Supabase belum terhubung. Login dan pendaftaran online belum tersedia.');return}
  try{
   if(authMode==='register'){
    if(currentRole!=='seller')throw new Error('Pendaftaran hanya tersedia untuk akun Seller.');
    if(!name)throw new Error('Nama lengkap wajib diisi.');
+   if(!sellerDetails.store_name||!sellerDetails.business_category||!sellerDetails.whatsapp||!sellerDetails.store_address)throw new Error('Lengkapi informasi toko, kategori usaha, WhatsApp, dan alamat outlet.');
    if(password.length<8)throw new Error('Password minimal 8 karakter.');
    const {data,error}=await tsSupabaseClient.auth.signUp({
     email,password,
-    options:{data:{full_name:name,role:currentRole},emailRedirectTo:window.location.origin+'/#auth'}
+    options:{data:{full_name:name,role:currentRole,...sellerDetails},emailRedirectTo:window.location.origin+'/#auth'}
    });
    if(error)throw error;
    if(!data.user)throw new Error('Pendaftaran belum berhasil. Silakan coba kembali.');
