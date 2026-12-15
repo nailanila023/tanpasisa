@@ -140,8 +140,8 @@
 <section id="page-auth" class="page">
  <div class="wrap">
   <div class="auth-shell">
-   <h1 id="authTitle">Masuk ke TANPASISA</h1><p class="muted">Pilih jenis akun. Kamu dapat membuat banyak akun tambahan untuk setiap jenis pengguna melalui menu Daftar.</p>
-   <div class="role-grid"><button class="role active" data-role="customer" onclick="selectRole('customer')">🛍 Pelanggan</button><button class="role" data-role="seller" onclick="selectRole('seller')">🏪 Seller</button><button class="role" data-role="admin" onclick="selectRole('admin')">⚙ Admin</button></div>
+   <h1 id="authTitle">Masuk ke TANPASISA</h1><p class="muted" id="authDescription">Pilih jenis akun untuk masuk. Pendaftaran akun baru hanya tersedia untuk Seller.</p>
+   <div class="role-grid" id="authRoleGrid"><button type="button" class="role active" data-role="customer" onclick="selectRole('customer')">🛍 Pelanggan</button><button type="button" class="role" data-role="seller" onclick="selectRole('seller')">🏪 Seller</button><button type="button" class="role" data-role="admin" onclick="selectRole('admin')">⚙ Admin</button></div>
    <form id="authForm" onsubmit="handleAuth(event)">
     <label class="field" id="nameField" style="display:none">Nama lengkap<input id="authName" placeholder="Nama kamu" autocomplete="name"></label>
     <div id="sellerSignupFields" class="seller-extra">
@@ -342,17 +342,26 @@ function openAuth(mode='login'){closeAccountMenu();setAuthMode(mode);go('auth')}
 function setAuthMode(mode){
  authMode=mode==='register'?'register':'login';
  const registering=authMode==='register';
+ // Pendaftaran publik hanya diperbolehkan untuk Seller.
+ if(registering)currentRole='seller';
  const forgotBtn=document.getElementById('forgotPasswordBtn');if(forgotBtn)forgotBtn.style.display=registering?'none':'block';
- document.getElementById('authTitle').textContent=registering?'Buat Akun TANPASISA':'Masuk ke TANPASISA';
+ document.getElementById('authTitle').textContent=registering?'Daftar Akun Seller TANPASISA':'Masuk ke TANPASISA';
+ const desc=document.getElementById('authDescription');if(desc)desc.textContent=registering?'Pendaftaran akun baru khusus untuk Seller.':'Pilih jenis akun untuk masuk ke TANPASISA.';
  document.getElementById('nameField').style.display=registering?'block':'none';
  refreshSellerSignupFields();
  document.getElementById('authName').required=registering;
  document.getElementById('rememberRow').style.display=registering?'none':'flex';
- document.getElementById('authSubmit').textContent=registering?'Daftar Sekarang':'Masuk';
- document.getElementById('switchText').textContent=registering?'Sudah punya akun?':'Belum punya akun?';
- document.getElementById('switchBtn').textContent=registering?'Masuk sekarang':'Daftar sekarang';
+ document.getElementById('authSubmit').textContent=registering?'Daftar sebagai Seller':'Masuk';
+ document.getElementById('switchText').textContent=registering?'Sudah punya akun?':'Ingin membuka toko?';
+ document.getElementById('switchBtn').textContent=registering?'Masuk sekarang':'Daftar sebagai Seller';
  document.getElementById('loginModeBtn').classList.toggle('active',!registering);
  document.getElementById('registerModeBtn').classList.toggle('active',registering);
+ document.getElementById('registerModeBtn').textContent='Daftar Seller';
+ document.querySelectorAll('#authRoleGrid .role').forEach(btn=>{
+   const role=btn.dataset.role;
+   btn.style.display=registering?(role==='seller'?'block':'none'):'block';
+   btn.classList.toggle('active',role===currentRole);
+ });
 }
 function toggleAuthMode(){setAuthMode(authMode==='login'?'register':'login')}
 function selectRole(role){
@@ -373,7 +382,7 @@ async function handleAuth(e){
  if(!cloudReady()){toast('Supabase belum terhubung. Login dan pendaftaran online belum tersedia.');return}
  try{
   if(authMode==='register'){
-   if(currentRole==='admin')throw new Error('Pendaftaran Admin tidak tersedia untuk publik. Admin harus dibuat oleh pemilik project.');
+   if(currentRole!=='seller')throw new Error('Pendaftaran hanya tersedia untuk Seller. Pelanggan dan Admin tidak dapat mendaftar melalui halaman ini.');
    if(!name)throw new Error('Nama lengkap wajib diisi.');
    if(password.length<8)throw new Error('Password minimal 8 karakter.');
    const sellerMeta=currentRole==='seller'?{store_name:document.getElementById('sellerStoreName').value.trim(),business_category:document.getElementById('sellerCategory').value,whatsapp:document.getElementById('sellerWhatsapp').value.trim(),address:document.getElementById('sellerAddress').value.trim(),landmark:document.getElementById('sellerLandmark').value.trim(),latitude:sellerSignupPoint?.lat??null,longitude:sellerSignupPoint?.lng??null}:{};
@@ -576,7 +585,10 @@ function adminCreateAccount(e){
 }
 function orderTable(list,canVerify=false){
  if(!list.length)return '<div class="empty">Belum ada pesanan.</div>';
- return `<div class="tablewrap"><table><thead><tr><th>Kode</th><th>Pelanggan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi / Kode</th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${o.code}</b></td><td>${o.name}</td><td>${o.outlet}</td><td>${rupiah(o.total)}</td><td><span class="status ${o.status==='Menunggu verifikasi'?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${canVerify&&o.status==='Menunggu verifikasi'?`<input style="width:105px;padding:6px;border:1px solid #ddd;border-radius:6px" placeholder="Kode scan" id="verify-${o.code}"><button class="btn small" onclick="verifyOrder('${o.code}')">Verifikasi</button><button class="btn small outline" onclick="rejectOrder('${o.code}')">Tolak</button>`:(!canVerify&&o.status==='Menunggu verifikasi'?`<button class="btn small" onclick="openCustomerOrderCode('${o.code}')">Lihat kode</button>`:'—')}</td></tr>`).join('')}</tbody></table></div>`;
+ return `<div class="tablewrap"><table><thead><tr><th>Kode</th><th>Pelanggan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi / Kode</th></tr></thead><tbody>${list.map(o=>{
+  const pending=String(o.status||'').toLowerCase().includes('menunggu verifikasi');
+  return `<tr><td><b>${o.code}</b></td><td>${o.name}</td><td>${o.outlet}</td><td>${rupiah(o.total)}</td><td><span class="status ${pending?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${canVerify&&pending?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:230px"><input style="width:120px;padding:7px;border:1px solid #ddd;border-radius:6px" placeholder="Masukkan kode" id="verify-${o.code}" aria-label="Kode pemesanan ${o.code}"><button class="btn small" onclick="verifyOrder('${o.code}')">Verifikasi Kode</button><button class="btn small outline" onclick="rejectOrder('${o.code}')">Tolak</button></div>`:(!canVerify&&pending?`<button class="btn small" onclick="openCustomerOrderCode('${o.code}')">Lihat kode</button>`:'—')}</td></tr>`;
+ }).join('')}</tbody></table></div>`;
 }
 async function refreshOrdersCloud(){
  if(!cloudReady())return;
@@ -609,36 +621,13 @@ function openCustomerOrderCode(code){
  if(!o||o.status!=='Menunggu verifikasi'){toast('Kode tidak dapat dibuka setelah diverifikasi.');return}
  latestOrder=o;go('barcode');
 }
-let sellerProfileLoadError='';
-async function loadSellerCloudProfile(){
- sellerProfileLoadError='';
- if(!cloudReady()||!currentUser?.id){sellerProfileLoadError='Supabase atau sesi akun tidak tersedia.';return null}
- try{
-  const {data,error}=await tsSupabaseClient.from('seller_profiles').select('*').eq('user_id',currentUser.id).maybeSingle();
-  if(!error&&data)return data;
-  if(error){console.warn('Gagal membaca seller_profiles:',error);sellerProfileLoadError='Gagal membaca profil toko: '+error.message}
-  // Pemulihan akun Seller lama: metadata yang dikirim saat pendaftaran tetap tersimpan di Auth.
-  const {data:authData,error:authError}=await tsSupabaseClient.auth.getUser();
-  if(authError||!authData?.user){sellerProfileLoadError='Sesi login tidak dapat dibaca. Silakan keluar lalu login kembali.';return null}
-  const meta=authData.user.user_metadata||{};
-  const lat=Number(meta.latitude),lng=Number(meta.longitude);
-  const profile={user_id:authData.user.id,store_name:String(meta.store_name||'').trim(),business_category:String(meta.business_category||'').trim(),whatsapp:String(meta.whatsapp||'').trim(),address:String(meta.address||'').trim(),landmark:String(meta.landmark||'').trim(),latitude:lat,longitude:lng,is_active:true,updated_at:new Date().toISOString()};
-  if(!profile.store_name||!profile.business_category||!profile.whatsapp||!profile.address||!Number.isFinite(lat)||!Number.isFinite(lng)){
-   sellerProfileLoadError='Data profil toko tidak ditemukan di tabel seller_profiles maupun metadata akun. Perlu sinkronisasi data Seller di Supabase.';
-   return null;
-  }
-  const {data:saved,error:saveError}=await tsSupabaseClient.from('seller_profiles').upsert(profile,{onConflict:'user_id'}).select('*').single();
-  if(saveError){sellerProfileLoadError='Data toko ditemukan pada akun, tetapi gagal disinkronkan ke seller_profiles: '+saveError.message;console.error(saveError);return null}
-  sellerProfileLoadError='';
-  return saved;
- }catch(err){sellerProfileLoadError='Terjadi kesalahan saat memuat profil toko: '+(err.message||err);console.error(err);return null}
-}
+async function loadSellerCloudProfile(){if(!cloudReady()||!currentUser?.id)return null;const {data,error}=await tsSupabaseClient.from('seller_profiles').select('*').eq('user_id',currentUser.id).maybeSingle();if(error){console.error(error);return null}return data}
 async function renderSellerCloudDashboard(content){
  if(!cloudReady()){content.innerHTML='<div class="notice">Supabase belum terhubung. Periksa supabase-config.js.</div>';return}
  content.innerHTML='<div class="empty">Memuat toko dan etalase...</div>';
  const [profile,prodRes]=await Promise.all([loadSellerCloudProfile(),tsSupabaseClient.from('products').select('*').eq('seller_id',currentUser.id).order('id',{ascending:false})]);
  if(prodRes.error){content.innerHTML='<div class="notice">Gagal memuat produk: '+prodRes.error.message+'</div>';return}
- if(!profile){content.innerHTML='<div class="notice"><b>Profil toko belum dapat dimuat.</b><br>'+((sellerProfileLoadError||'Data profil belum tersedia.').replace(/[<>&"']/g,''))+'<br><small>Data pendaftaran tidak dihapus. Silakan periksa sinkronisasi profil Seller di Supabase.</small></div>';return}
+ if(!profile){content.innerHTML='<div class="notice">Profil toko belum ditemukan. Silakan lengkapi pendaftaran Seller atau jalankan migration Supabase.</div>';return}
  const mine=prodRes.data||[],zero=mine.filter(x=>Number(x.stock)===0).length;
  content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${mine.length}</strong><span>Produk toko saya</span></div><div class="stat"><strong>${mine.filter(x=>Number(x.stock)>0).length}</strong><span>Produk tersedia</span></div><div class="stat"><strong>${orders.length}</strong><span>Pesanan terpantau</span></div></div>
  ${zero?`<div class="stock-alert"><b>⚠ Stok habis:</b> ${zero} produk memiliki stok 0. Produk tersebut tidak ditampilkan kepada pelanggan.</div>`:''}
