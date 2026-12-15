@@ -23,6 +23,37 @@
 .auth-switches{display:flex;gap:8px;margin:16px 0}.auth-mode{flex:1;border:1px solid var(--line);background:#f6f7f1;color:var(--muted);border-radius:9px;padding:11px;font-weight:700}.auth-mode.active{background:var(--green);color:white;border-color:var(--green)}.remember-row{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin:5px 0 17px;cursor:pointer}.remember-row input{width:17px;height:17px;accent-color:var(--green)}.auth-shell{max-width:520px}.auth-shell .field{margin-bottom:12px}
 @media(max-width:700px){.account-trigger span{display:none}.account-dropdown{right:-50px}.navtools{gap:8px}.searchbox input{width:90px}}
 
+
+/* Invoice / print layout: one clean A4 sheet */
+.invoice-print{background:#fff;border:1px solid #dfe7df;border-radius:14px;padding:25px;color:#183c2b;max-width:900px;margin:0 auto;box-shadow:0 8px 24px rgba(20,55,35,.07)}
+.invoice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:16px;border-bottom:2px solid #075b36}
+.invoice-brand{font-size:25px;font-weight:800;color:#075b36;letter-spacing:-.7px}.invoice-caption{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#718074;margin-top:5px}
+.invoice-meta{text-align:right;display:grid;gap:4px;font-size:12px}.invoice-meta span{font-size:19px;font-weight:800;letter-spacing:2px;color:#075b36}.invoice-meta small{color:#718074}
+.invoice-main{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:22px;padding:18px 0}.invoice-left h3{margin:0 0 10px;color:#075b36;font-size:16px}
+.invoice-table{min-width:0;width:100%;font-size:11px}.invoice-table th{padding:8px 7px;background:#edf3e9}.invoice-table td{padding:8px 7px;vertical-align:top}.invoice-center{text-align:center}.invoice-number{text-align:right;white-space:nowrap}
+.invoice-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dfe7df;margin-top:8px;padding:13px 7px;font-size:13px}.invoice-total strong{font-size:21px;color:#075b36}
+.invoice-info{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:10px}.invoice-info div{display:grid;gap:3px;font-size:11px}.invoice-info b{color:#718074;font-size:10px;text-transform:uppercase;letter-spacing:.4px}.invoice-info span{font-weight:600;line-height:1.4}
+.invoice-code{border:1px dashed #7b9b80;border-radius:12px;background:#f4f8f1;padding:14px;text-align:center;align-self:start}.invoice-code-label{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#718074}.invoice-code>strong{display:block;font-size:23px;letter-spacing:3px;color:#075b36;margin:7px 0}.invoice-code .qr-real{min-height:0;padding:5px;background:#fff}.invoice-code .qr-real img{width:165px;height:165px}.invoice-code p{font-size:10px;line-height:1.5;color:#607267;margin:9px 0 0}
+.invoice-foot{border-top:1px solid #dfe7df;padding-top:11px;text-align:center;color:#718074;font-size:10px}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body *{visibility:hidden!important}
+ #page-barcode,#page-barcode *{visibility:visible!important}
+ #page-barcode{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;min-height:0!important;margin:0!important;padding:0!important}
+ #page-barcode .wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ #page-barcode .page-intro,#page-barcode .no-print,#page-barcode .contact-card>button{display:none!important}
+ #page-barcode .contact-card{display:block!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+ #barcodeTicket{display:block!important}
+ .invoice-print{width:100%!important;max-width:none!important;margin:0!important;padding:7mm!important;border:1px solid #dfe7df!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+ .invoice-main{grid-template-columns:minmax(0,1fr) 62mm!important;gap:5mm!important}
+ .invoice-code .qr-real img{width:42mm!important;height:42mm!important}
+ .invoice-table{font-size:9pt!important}.invoice-table th,.invoice-table td{padding:5px 4px!important}
+ .invoice-info{gap:7px 10px!important}.invoice-info div{font-size:9pt!important}
+ .invoice-total strong{font-size:16pt!important}
+ .invoice-foot{font-size:8pt!important}
+}
+
 </style>
 </head>
 <body>
@@ -590,12 +621,30 @@ function getPickupLocation(){
 }
 function renderBarcode(){
  let o=currentOrder();if(!o){toast('Belum ada pesanan');go('shop');return}
- let items=o.items.map(r=>{let p=products.find(x=>x.id===r.id);return `<li>${p?p.name:'Produk'} × ${r.qty}</li>`}).join('');
- document.getElementById('barcodeTicket').innerHTML=`<div class="order-code"><div class="eyebrow" style="color:var(--green)">Kode Pengambilan TANPASISA</div><strong>${o.code}</strong><div class="qr-real" id="realQr"><span class="muted">Memuat QR...</span></div><p class="muted">Tunjukkan QR atau kode alfanumerik ini kepada seller.</p></div><h3>Ringkasan Pesanan</h3><ul>${items}</ul><p><b>Outlet:</b> ${o.outlet}<br><b>Waktu:</b> ${o.time}<br><b>Total:</b> ${rupiah(o.total)}<br><b>Status:</b> ${o.status}</p><div class="notice">Pembayaran dilakukan langsung di outlet. QR ini memuat kode pesanan demo dan harus dicocokkan seller dengan daftar pesanan.</div><button class="btn full" style="margin-top:15px" onclick="window.print()">Cetak Kode Pesanan</button>`;
+ const rows=o.items.map(r=>{
+  const p=products.find(x=>Number(x.id)===Number(r.id));
+  const name=p?.name||r.name||'Produk';
+  const price=Number(p?.price??r.price??0);
+  const qty=Number(r.qty)||0;
+  return `<tr><td>${name}</td><td class="invoice-center">${qty}</td><td class="invoice-number">${rupiah(price)}</td><td class="invoice-number">${rupiah(price*qty)}</td></tr>`;
+ }).join('');
+ const detailTotal=Number(o.total)||o.items.reduce((sum,r)=>{const p=products.find(x=>Number(x.id)===Number(r.id));return sum+(Number(p?.price??r.price??0)*Number(r.qty||0))},0);
+ document.getElementById('barcodeTicket').innerHTML=`
+  <article class="invoice-print">
+   <header class="invoice-head"><div><div class="invoice-brand">✂ tanpasisa.</div><div class="invoice-caption">INVOICE & BUKTI PENGAMBILAN</div></div><div class="invoice-meta"><b>No. Pesanan</b><span>${o.code}</span><small>${o.date||new Date().toLocaleString('id-ID')}</small></div></header>
+   <div class="invoice-main">
+    <section class="invoice-left"><h3>Rincian Pesanan</h3><table class="invoice-table"><thead><tr><th>Produk</th><th>Qty</th><th>Harga</th><th>Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
+     <div class="invoice-total"><span>Total Pembayaran</span><strong>${rupiah(detailTotal)}</strong></div>
+     <div class="invoice-info"><div><b>Nama Pemesan</b><span>${o.name||'-'}</span></div><div><b>Nomor WhatsApp</b><span>${o.phone||'-'}</span></div><div><b>Outlet Pengambilan</b><span>${o.outlet||'-'}</span></div><div><b>Waktu Pengambilan</b><span>${o.time||'-'}</span></div><div><b>Pembayaran</b><span>${o.payment||'Bayar langsung di outlet'}</span></div></div>
+    </section>
+    <aside class="invoice-code"><div class="invoice-code-label">KODE PENGAMBILAN</div><strong>${o.code}</strong><div class="qr-real" id="realQr"><span class="muted">Memuat QR...</span></div><p>Tunjukkan QR atau kode ini kepada seller saat mengambil pesanan.</p></aside>
+   </div>
+   <footer class="invoice-foot">Terima kasih telah berbelanja di TANPASISA. Pesanan hanya dapat diambil setelah diverifikasi oleh seller.</footer>
+  </article>
+  <button class="btn full no-print" style="margin-top:15px" onclick="window.print()">Cetak Invoice & Kode Pengambilan</button>`;
  let holder=document.getElementById('realQr');
- // QR Code standard generated by a public QR image endpoint; barcode text remains visible as fallback.
  let img=document.createElement('img');img.alt='QR code pesanan '+o.code;img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent('TANPASISA|ORDER:'+o.code);
- img.onerror=()=>{holder.innerHTML='<div style="text-align:center;color:#526257">QR tidak dapat dimuat. Gunakan kode pesanan:<br><b>'+o.code+'</b></div>'};
+ img.onerror=()=>{holder.innerHTML='<div style="text-align:center;color:#526257">QR tidak dapat dimuat.<br><b>'+o.code+'</b></div>'};
  holder.innerHTML='';holder.appendChild(img);
 }
 function renderDashboard(){if(!currentUser){go('auth');return}let role=currentUser.role;if(!['admin','seller'].includes(role)){toast('Dashboard hanya tersedia untuk Admin dan Seller.');go('home');return}document.getElementById('dashTitle').textContent=role==='admin'?'Admin Dashboard':role==='seller'?'Seller Dashboard':'Dashboard Pelanggan';document.getElementById('dashWelcome').textContent='Selamat datang, '+currentUser.name+'.';let content=document.getElementById('dashContent');if(role==='customer'){content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${orders.filter(o=>o.email===currentUser.email||!o.email).length}</strong><span>Total pesanan tersimpan di demo ini</span></div><div class="stat"><strong>${cart.length}</strong><span>Jenis produk di keranjang</span></div></div><h2>Riwayat Pesanan</h2>${orderTable(orders)}`}else if(role==='seller'){renderSellerDashboard(content)}else{content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${demoUsers.length+JSON.parse(localStorage.getItem('ts_accounts')||'[]').length}</strong><span>Total akun (demo + terdaftar)</span></div><div class="stat"><strong>${products.length}</strong><span>Produk katalog</span></div><div class="stat"><strong>${orders.length}</strong><span>Total pesanan</span></div></div><div class="panel"><h2>Tambah Akun Baru</h2><p class="muted">Admin dapat membuat akun tambahan untuk pelanggan, seller, maupun admin lain. Setiap email harus unik.</p><form onsubmit="adminCreateAccount(event)" class="checkout-grid"><label class="field">Nama lengkap<input id="adminNewName" required></label><label class="field">Email<input id="adminNewEmail" type="email" required></label><label class="field">Password sementara<input id="adminNewPassword" required minlength="4"></label><label class="field">Jenis akun<select id="adminNewRole"><option value="customer">Pelanggan</option><option value="seller">Seller</option><option value="admin">Admin</option></select></label><button class="btn">Buat Akun</button></form></div><div class="panel" style="margin-top:18px"><h2>Daftar Akun Terdaftar</h2>${accountTable()}</div><div class="panel" style="margin-top:18px"><h2>Kelola Pesanan</h2>${orderTable(orders,true)}</div><div class="panel" style="margin-top:18px"><h2>Ubah Etalase</h2>${productTable()}</div>`}}
