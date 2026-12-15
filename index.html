@@ -921,11 +921,12 @@ async function saveSellerProduct(id){
  try{
   if(cloudReady()){
    if(!currentUser?.id)throw new Error('Silakan login kembali sebelum menyimpan produk.');
-   if(currentUser.role==='seller'&&p.seller_id&&p.seller_id!==currentUser.id)throw new Error('Produk ini bukan milik akun Seller yang sedang login.');
+   // Semua produk TANPASISA dikelola bersama oleh Admin dan Seller.
+   // Jangan filter seller_id: produk lama memang memiliki seller_id = NULL.
    if(f){const path=`${currentUser.id}/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const up=await tsSupabaseClient.storage.from('product-images').upload(path,f,{upsert:true,contentType:f.type});if(up.error)throw up.error;const pub=tsSupabaseClient.storage.from('product-images').getPublicUrl(path);patch.image_url=pub.data.publicUrl;patch.image_path=path;}
-   let q=tsSupabaseClient.from('products').update(patch).eq('id',id);
-   if(currentUser.role==='seller')q=q.eq('seller_id',currentUser.id);
-   const {data,error}=await q.select().maybeSingle();if(error)throw error;if(!data)throw new Error('Produk tidak tersimpan. Periksa seller_id dan izin RLS pada Supabase.');
+   const {data,error}=await tsSupabaseClient.from('products').update(patch).eq('id',id).select('id').maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error('Produk tidak ditemukan atau akun tidak memiliki izin mengubah produk. Periksa role Admin/Seller dan kebijakan RLS.');
    await syncProductsFromCloud();
   }else{
    p.name=name;p.price=price;p.old=old;p.stock=stock;p.cat=cat;
@@ -940,8 +941,11 @@ async function removeSellerProduct(id){
  try{
   if(cloudReady()){
    if(!currentUser?.id)throw new Error('Silakan login kembali.');
-   let q=tsSupabaseClient.from('products').delete().eq('id',id);if(currentUser.role==='seller')q=q.eq('seller_id',currentUser.id);
-   const {data,error}=await q.select();if(error)throw error;if(!data?.length)throw new Error('Produk tidak terhapus. Periksa kepemilikan seller_id dan izin RLS.');
+   // Admin dan Seller boleh menghapus produk apa pun sesuai kebijakan RLS bersama.
+   // Tidak memakai filter seller_id agar produk lama (seller_id NULL) juga bisa dihapus.
+   const {data,error}=await tsSupabaseClient.from('products').delete().eq('id',id).select('id');
+   if(error)throw error;
+   if(!data?.length)throw new Error('Produk tidak ditemukan atau akun tidak memiliki izin menghapus produk. Periksa role Admin/Seller dan kebijakan RLS.');
    await syncProductsFromCloud();
   }else{products=products.filter(p=>Number(p.id)!==Number(id));persistSellerProducts();}
   renderDashboard();toast('Produk berhasil dihapus'+(cloudReady()?' dari Supabase.': ' dari perangkat ini.'));
