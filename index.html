@@ -609,13 +609,36 @@ function openCustomerOrderCode(code){
  if(!o||o.status!=='Menunggu verifikasi'){toast('Kode tidak dapat dibuka setelah diverifikasi.');return}
  latestOrder=o;go('barcode');
 }
-async function loadSellerCloudProfile(){if(!cloudReady()||!currentUser?.id)return null;const {data,error}=await tsSupabaseClient.from('seller_profiles').select('*').eq('user_id',currentUser.id).maybeSingle();if(error){console.error(error);return null}return data}
+let sellerProfileLoadError='';
+async function loadSellerCloudProfile(){
+ sellerProfileLoadError='';
+ if(!cloudReady()||!currentUser?.id){sellerProfileLoadError='Supabase atau sesi akun tidak tersedia.';return null}
+ try{
+  const {data,error}=await tsSupabaseClient.from('seller_profiles').select('*').eq('user_id',currentUser.id).maybeSingle();
+  if(!error&&data)return data;
+  if(error){console.warn('Gagal membaca seller_profiles:',error);sellerProfileLoadError='Gagal membaca profil toko: '+error.message}
+  // Pemulihan akun Seller lama: metadata yang dikirim saat pendaftaran tetap tersimpan di Auth.
+  const {data:authData,error:authError}=await tsSupabaseClient.auth.getUser();
+  if(authError||!authData?.user){sellerProfileLoadError='Sesi login tidak dapat dibaca. Silakan keluar lalu login kembali.';return null}
+  const meta=authData.user.user_metadata||{};
+  const lat=Number(meta.latitude),lng=Number(meta.longitude);
+  const profile={user_id:authData.user.id,store_name:String(meta.store_name||'').trim(),business_category:String(meta.business_category||'').trim(),whatsapp:String(meta.whatsapp||'').trim(),address:String(meta.address||'').trim(),landmark:String(meta.landmark||'').trim(),latitude:lat,longitude:lng,is_active:true,updated_at:new Date().toISOString()};
+  if(!profile.store_name||!profile.business_category||!profile.whatsapp||!profile.address||!Number.isFinite(lat)||!Number.isFinite(lng)){
+   sellerProfileLoadError='Data profil toko tidak ditemukan di tabel seller_profiles maupun metadata akun. Perlu sinkronisasi data Seller di Supabase.';
+   return null;
+  }
+  const {data:saved,error:saveError}=await tsSupabaseClient.from('seller_profiles').upsert(profile,{onConflict:'user_id'}).select('*').single();
+  if(saveError){sellerProfileLoadError='Data toko ditemukan pada akun, tetapi gagal disinkronkan ke seller_profiles: '+saveError.message;console.error(saveError);return null}
+  sellerProfileLoadError='';
+  return saved;
+ }catch(err){sellerProfileLoadError='Terjadi kesalahan saat memuat profil toko: '+(err.message||err);console.error(err);return null}
+}
 async function renderSellerCloudDashboard(content){
  if(!cloudReady()){content.innerHTML='<div class="notice">Supabase belum terhubung. Periksa supabase-config.js.</div>';return}
  content.innerHTML='<div class="empty">Memuat toko dan etalase...</div>';
  const [profile,prodRes]=await Promise.all([loadSellerCloudProfile(),tsSupabaseClient.from('products').select('*').eq('seller_id',currentUser.id).order('id',{ascending:false})]);
  if(prodRes.error){content.innerHTML='<div class="notice">Gagal memuat produk: '+prodRes.error.message+'</div>';return}
- if(!profile){content.innerHTML='<div class="notice">Profil toko belum ditemukan. Silakan lengkapi pendaftaran Seller atau jalankan migration Supabase.</div>';return}
+ if(!profile){content.innerHTML='<div class="notice"><b>Profil toko belum dapat dimuat.</b><br>'+((sellerProfileLoadError||'Data profil belum tersedia.').replace(/[<>&"']/g,''))+'<br><small>Data pendaftaran tidak dihapus. Silakan periksa sinkronisasi profil Seller di Supabase.</small></div>';return}
  const mine=prodRes.data||[],zero=mine.filter(x=>Number(x.stock)===0).length;
  content.innerHTML=`<div class="dash-grid"><div class="stat"><strong>${mine.length}</strong><span>Produk toko saya</span></div><div class="stat"><strong>${mine.filter(x=>Number(x.stock)>0).length}</strong><span>Produk tersedia</span></div><div class="stat"><strong>${orders.length}</strong><span>Pesanan terpantau</span></div></div>
  ${zero?`<div class="stock-alert"><b>⚠ Stok habis:</b> ${zero} produk memiliki stok 0. Produk tersebut tidak ditampilkan kepada pelanggan.</div>`:''}
