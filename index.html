@@ -926,18 +926,10 @@ function submitRejectModal(){
  pendingOrderAction={code,status:'Ditolak',reason:reason.trim()};
  renderDashboard();
 }
-async function cancelOrderAction(){
- if(!pendingOrderAction)return;
- const action={...pendingOrderAction};
+function cancelOrderAction(){
  pendingOrderAction=null;
- // Jika verifikasi dibatalkan, kembalikan status ke antrean awal.
- if(action.status==='Terverifikasi'){
-  await changeOrderStatus(action.code,'Menunggu Verifikasi','');
-  toast('Verifikasi dibatalkan. Pesanan kembali ke tombol Verifikasi dan Tolak.');
-  return;
- }
  renderDashboard();
- toast('Penolakan dibatalkan. Pesanan kembali ke tombol Verifikasi dan Tolak.');
+ toast('Penolakan dibatalkan. Pesanan kembali ke tombol Verifikasi Kode dan Tolak.');
 }
 async function finalizeOrderAction(){
  if(!pendingOrderAction)return;
@@ -958,8 +950,14 @@ async function completeOrder(code){
  await changeOrderStatus(code,'Selesai','');
 }
 async function cancelVerifiedOrder(code){
- if(!confirm('Batalkan verifikasi pesanan '+code+' dan kembalikan ke antrean awal?'))return;
- await changeOrderStatus(code,'Menunggu Verifikasi','');
+ // Batalkan verifikasi dan kembalikan pesanan ke status antrean awal.
+ pendingOrderAction=null;
+ if(!cloudReady()){toast('Supabase belum aktif.');return}
+ const {error}=await tsSupabaseClient.from('orders').update({status:'Menunggu verifikasi seller',rejection_reason:'',updated_at:new Date().toISOString()}).eq('code',code);
+ if(error){toast('Batal verifikasi gagal: '+error.message);return}
+ await refreshOrdersCloud();
+ renderDashboard();
+ toast('Verifikasi dibatalkan. Tombol Verifikasi Kode dan Tolak sudah tersedia kembali.');
 }
 function openCustomerOrderCode(code){
  const o=orders.find(x=>x.code===code);
