@@ -27,7 +27,7 @@
 /* Invoice / print layout: one clean A4 sheet */
 .invoice-print{background:#fff;border:1px solid #dfe7df;border-radius:14px;padding:25px;color:#183c2b;max-width:900px;margin:0 auto;box-shadow:0 8px 24px rgba(20,55,35,.07)}
 .invoice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:16px;border-bottom:2px solid #075b36}
-.invoice-brand{font-size:25px;font-weight:800;color:#075b36;letter-spacing:-.7px}.invoice-caption{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#718074;margin-top:5px}
+.invoice-brand{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:800;color:#075b36;letter-spacing:-.7px}.invoice-brand img{width:30px;height:30px;object-fit:contain;display:block}.invoice-caption{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#718074;margin-top:5px}
 .invoice-meta{text-align:right;display:grid;gap:4px;font-size:12px}.invoice-meta span{font-size:19px;font-weight:800;letter-spacing:2px;color:#075b36}.invoice-meta small{color:#718074}
 .invoice-main{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:22px;padding:18px 0}.invoice-left h3{margin:0 0 10px;color:#075b36;font-size:16px}
 .invoice-table{min-width:0;width:100%;font-size:11px}.invoice-table th{padding:8px 7px;background:#edf3e9}.invoice-table td{padding:8px 7px;vertical-align:top}.invoice-center{text-align:center}.invoice-number{text-align:right;white-space:nowrap}
@@ -35,7 +35,7 @@
 .invoice-info{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:10px}.invoice-info div{display:grid;gap:3px;font-size:11px}.invoice-info b{color:#718074;font-size:10px;text-transform:uppercase;letter-spacing:.4px}.invoice-info span{font-weight:600;line-height:1.4}
 .invoice-code{border:1px dashed #7b9b80;border-radius:12px;background:#f4f8f1;padding:14px;text-align:center;align-self:start}.invoice-code-label{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#718074}.invoice-code>strong{display:block;font-size:23px;letter-spacing:3px;color:#075b36;margin:7px 0}.invoice-code .qr-real{min-height:0;padding:5px;background:#fff}.invoice-code .qr-real img{width:165px;height:165px}.invoice-code p{font-size:10px;line-height:1.5;color:#607267;margin:9px 0 0}
 .invoice-foot{border-top:1px solid #dfe7df;padding-top:11px;text-align:center;color:#718074;font-size:10px}
-@page{size:A4 portrait;margin:12mm}
+@page{size:auto;margin:8mm}
 @media print{
  html,body{background:#fff!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body *{visibility:hidden!important}
@@ -45,7 +45,8 @@
  #page-barcode .page-intro,#page-barcode .no-print,#page-barcode .contact-card>button{display:none!important}
  #page-barcode .contact-card{display:block!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
  #barcodeTicket{display:block!important}
- .invoice-print{width:100%!important;max-width:none!important;margin:0!important;padding:7mm!important;border:1px solid #dfe7df!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+ .invoice-print{width:100%!important;max-width:none!important;margin:0!important;padding:5mm!important;border:1px solid #dfe7df!important;border-radius:0!important;box-shadow:none!important;break-inside:auto;page-break-inside:auto}
+ .invoice-head,.invoice-code,.invoice-total,.invoice-info,.invoice-foot{break-inside:avoid;page-break-inside:avoid}
  .invoice-main{grid-template-columns:minmax(0,1fr) 62mm!important;gap:5mm!important}
  .invoice-code .qr-real img{width:42mm!important;height:42mm!important}
  .invoice-table{font-size:9pt!important}.invoice-table th,.invoice-table td{padding:5px 4px!important}
@@ -573,7 +574,7 @@ async function placeOrder(e){
   if(!data?.success){toast(data?.message||'Checkout belum berhasil.');return}
 
   const order={
-   id:data.order_id,code:data.code,date:new Date().toLocaleString('id-ID'),
+   id:data.order_id,code:data.code,created_at:new Date().toISOString(),date:new Date().toLocaleString('id-ID'),
    name:customerName,phone,outlet,time:pickupTime,
    items:cart.map(r=>({...r})),total:Number(data.total),
    status:'Menunggu verifikasi',payment
@@ -631,7 +632,7 @@ function renderBarcode(){
  const detailTotal=Number(o.total)||o.items.reduce((sum,r)=>{const p=products.find(x=>Number(x.id)===Number(r.id));return sum+(Number(p?.price??r.price??0)*Number(r.qty||0))},0);
  document.getElementById('barcodeTicket').innerHTML=`
   <article class="invoice-print">
-   <header class="invoice-head"><div><div class="invoice-brand">✂ tanpasisa.</div><div class="invoice-caption">INVOICE & BUKTI PENGAMBILAN</div></div><div class="invoice-meta"><b>No. Pesanan</b><span>${o.code}</span><small>${o.date||new Date().toLocaleString('id-ID')}</small></div></header>
+   <header class="invoice-head"><div><div class="invoice-brand"><img src="assets/tanpasisa-logo.png" alt="Logo TANPASISA"><span>tanpasisa.</span></div><div class="invoice-caption">INVOICE & BUKTI PENGAMBILAN</div></div><div class="invoice-meta"><b>No. Pesanan</b><span>${o.code}</span><small>${o.date||new Date().toLocaleString('id-ID')}</small></div></header>
    <div class="invoice-main">
     <section class="invoice-left"><h3>Rincian Pesanan</h3><table class="invoice-table"><thead><tr><th>Produk</th><th>Qty</th><th>Harga</th><th>Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
      <div class="invoice-total"><span>Total Pembayaran</span><strong>${rupiah(detailTotal)}</strong></div>
@@ -669,13 +670,39 @@ function filterOrderRows(value){
   row.style.display=(!q||String(row.dataset.code||'').toUpperCase().includes(q))?'':'none';
  });
 }
+function formatOrderDateTime(value){
+ const d=value?new Date(value):null;
+ if(!d||Number.isNaN(d.getTime()))return 'Belum tersedia';
+ return new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d).replace(',', ' •');
+}
+function getPickupDeadline(pickupTime,createdAt){
+ if(!pickupTime)return 'Belum tersedia';
+ const base=createdAt?new Date(createdAt):new Date();
+ if(Number.isNaN(base.getTime()))return pickupTime;
+ const label=String(pickupTime);
+ const timeMatches=[...label.matchAll(/(\d{1,2})[.:](\d{2})/g)];
+ if(!timeMatches.length)return label;
+ const first=label.toLowerCase();
+ const day=new Date(base);
+ if(first.includes('besok'))day.setDate(day.getDate()+1);
+ else if(first.includes('lusa'))day.setDate(day.getDate()+2);
+ else if(first.includes('hari ini')){/* same calendar day as order */}
+ else if(first.includes('senin')||first.includes('selasa')||first.includes('rabu')||first.includes('kamis')||first.includes('jumat')||first.includes('sabtu')||first.includes('minggu')){
+  const names=['minggu','senin','selasa','rabu','kamis','jumat','sabtu'];
+  const target=names.findIndex(n=>first.includes(n));
+  if(target>=0){let delta=(target-day.getDay()+7)%7;if(delta===0)delta=7;day.setDate(day.getDate()+delta)}
+ }
+ const end=timeMatches[timeMatches.length-1];
+ day.setHours(Number(end[1]),Number(end[2]),0,0);
+ return new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(day).replace(',', ' •');
+}
 function orderTable(list,canVerify=false){
  if(!list.length)return '<div class="empty">Belum ada pesanan.</div>';
  return `<div class="field" style="max-width:360px;margin:12px 0">
   <label for="orderCodeSearch">Cari kode pemesanan</label>
   <input id="orderCodeSearch" type="search" placeholder="Ketik kode pemesanan..." oninput="filterOrderRows(this.value)">
  </div>
- <div class="tablewrap"><table style="min-width:1050px"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ordersTableBody">${list.map(o=>{
+ <div class="tablewrap"><table style="min-width:1450px"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Waktu Pemesanan</th><th>Batas Pengambilan</th><th>Outlet</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ordersTableBody">${list.map(o=>{
  const staged=pendingOrderAction&&pendingOrderAction.code===o.code;
  const pending=isPendingSellerVerification(o.status);
  let actions='—';
@@ -695,7 +722,7 @@ function orderTable(list,canVerify=false){
  }else if(!canVerify&&pending){
   actions=`<button class="btn small" onclick="openCustomerOrderCode('${o.code}')">Lihat kode</button>`;
  }
- return `<tr data-code="${o.code}"><td><b>${o.code}</b></td><td>${o.name||'-'}</td><td>${o.outlet||'-'}</td><td>${rupiah(o.total||0)}</td><td><span class="status ${pending?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${actions}</td></tr>`;
+ return `<tr data-code="${o.code}"><td><b>${o.code}</b></td><td>${o.name||'-'}</td><td style="min-width:205px;white-space:normal">${formatOrderDateTime(o.created_at||o.createdAt)}</td><td style="min-width:205px;white-space:normal">${getPickupDeadline(o.time||o.pickup_time,o.created_at||o.createdAt)}</td><td>${o.outlet||'-'}</td><td>${rupiah(o.total||0)}</td><td><span class="status ${pending?'pending':''}">${o.status}</span>${o.rejection_reason?`<br><small>Alasan: ${o.rejection_reason}</small>`:''}</td><td>${actions}</td></tr>`;
  }).join('')}</tbody></table></div>
  <div id="rejectOrderModal" style="display:none;position:fixed;inset:0;background:rgba(15,35,25,.48);z-index:9999;align-items:center;justify-content:center;padding:18px" onclick="if(event.target===this)closeRejectModal()">
   <div style="background:#fff;border-radius:16px;padding:22px;width:min(440px,100%);box-shadow:0 18px 55px rgba(0,0,0,.22)">
@@ -715,7 +742,7 @@ async function refreshOrdersCloud(){
  let q=tsSupabaseClient.from('orders').select('*').order('created_at',{ascending:false});
  if(currentUser?.role==='customer')q=q.eq('user_id',user.id);
  const {data,error}=await q;if(error){console.error(error.message);return}
- orders=(data||[]).map(r=>({code:r.code,date:new Date(r.created_at).toLocaleString('id-ID'),name:r.customer_name,phone:r.phone,email:r.customer_email,user_id:r.user_id,outlet:r.outlet,time:r.pickup_time,items:r.items||[],total:r.total,status:r.status,payment:r.payment,rejection_reason:r.rejection_reason}));
+ orders=(data||[]).map(r=>({code:r.code,created_at:r.created_at,date:new Date(r.created_at).toLocaleString('id-ID'),name:r.customer_name,phone:r.phone,email:r.customer_email,user_id:r.user_id,outlet:r.outlet,time:r.pickup_time,items:r.items||[],total:r.total,status:r.status,payment:r.payment,rejection_reason:r.rejection_reason}));
  if(orders.length)latestOrder=orders[0];
  if(document.getElementById('page-dashboard')?.classList.contains('active'))renderDashboard();
 }
@@ -901,7 +928,7 @@ async function loadCloudOrders(){
  let q=tsSupabaseClient.from('orders').select('*').order('created_at',{ascending:false});
  if(currentUser?.role==='customer')q=q.eq('user_id',user.id);
  const {data,error}=await q;if(error){console.error('Gagal memuat pesanan:',error.message);return}
- orders=(data||[]).map(r=>({code:r.code,date:new Date(r.created_at).toLocaleString('id-ID'),name:r.customer_name,phone:r.phone,email:r.customer_email,user_id:r.user_id,outlet:r.outlet,time:r.pickup_time,items:r.items||[],total:r.total,status:r.status,payment:r.payment,rejection_reason:r.rejection_reason}));
+ orders=(data||[]).map(r=>({code:r.code,created_at:r.created_at,date:new Date(r.created_at).toLocaleString('id-ID'),name:r.customer_name,phone:r.phone,email:r.customer_email,user_id:r.user_id,outlet:r.outlet,time:r.pickup_time,items:r.items||[],total:r.total,status:r.status,payment:r.payment,rejection_reason:r.rejection_reason}));
  if(orders.length)latestOrder=orders[0];
  if(document.getElementById('page-dashboard')?.classList.contains('active'))renderDashboard();
 }
