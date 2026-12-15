@@ -272,12 +272,20 @@ async function syncProductsFromCloud(){
  if(!cloudReady())return;
  const {data,error}=await tsSupabaseClient.from('products').select('*').order('id');
  if(error){console.error('Gagal mengambil katalog cloud:',error.message);return}
- data.forEach(row=>{
-   let p=products.find(x=>Number(x.id)===Number(row.id));
-   if(!p){p={id:Number(row.id)};products.push(p)}
-   Object.assign(p,{brand:row.brand,name:row.name,cat:row.category,desc:row.description,price:row.price,old:row.original_price,stock:row.stock,expiry:row.expiry,outlet:row.outlet,size:row.size,flavor:row.flavor,emoji:row.emoji,img:row.image_url||p.img||'',is_active:row.is_active!==false,seller_id:row.seller_id||null});
+ // Saat cloud aktif, database menjadi sumber data utama. Mengganti array,
+ // bukan hanya menambahkan/memperbarui, agar produk yang dihapus benar-benar hilang dari UI.
+ const previous=products;
+ products=(data||[]).map(row=>{
+   const old=previous.find(x=>Number(x.id)===Number(row.id))||{};
+   return { ...old, id:Number(row.id), brand:row.brand, name:row.name,
+     cat:row.category, desc:row.description, price:Number(row.price||0),
+     old:Number(row.original_price||0), stock:Number(row.stock||0),
+     expiry:row.expiry, outlet:row.outlet, size:row.size, flavor:row.flavor,
+     emoji:row.emoji, img:row.image_url||old.img||'',
+     is_active:row.is_active!==false, seller_id:row.seller_id||null };
  });
- renderCategories();renderFeatured();renderShop();if(currentUser?.role==='admin'&&document.getElementById('page-dashboard')?.classList.contains('active'))renderDashboard();
+ renderCategories();renderFeatured();renderShop();
+ if(document.getElementById('page-dashboard')?.classList.contains('active'))renderDashboard();
 }
 async function cloudAdminLogin(email,password){
  const {data,error}=await tsSupabaseClient.auth.signInWithPassword({email,password});
@@ -907,48 +915,61 @@ function sellerProductTable(list){
  return `<label class="field" style="max-width:380px;margin:12px 0">Cari produk etalase<input id="sellerEtalaseSearch" type="search" placeholder="Cari nama produk, kategori, atau outlet..." oninput="filterSellerEtalase(this.value)"></label>
  <div class="tablewrap"><table id="sellerEtalaseTable"><thead><tr><th>Foto</th><th>Produk</th><th>Harga surplus</th><th>Harga normal</th><th>Stok</th><th>Kategori</th><th>Perubahan</th></tr></thead><tbody>${list.map(p=>`<tr data-search="${String((p.name||'')+' '+(p.cat||'')+' '+(p.outlet||'')).toLowerCase().replace(/"/g,'&quot;')}"><td><img src="${p.img||productArt(p)}" style="width:58px;height:58px;object-fit:contain;border-radius:8px;background:#f4f4ef"></td><td><input id="seller-name-${p.id}" value="${String(p.name).replace(/"/g,'&quot;')}" style="width:190px;padding:7px;border:1px solid #ddd;border-radius:6px"><br><small>${p.cat}</small><br><input type="file" accept="image/*" id="seller-img-${p.id}" style="max-width:180px"></td><td><input id="seller-price-${p.id}" type="number" min="1" value="${p.price}" style="width:105px;padding:7px"></td><td><input id="seller-old-${p.id}" type="number" min="1" value="${p.old||0}" style="width:105px;padding:7px"></td><td><input id="seller-stock-${p.id}" type="number" min="0" value="${p.stock}" style="width:75px;padding:7px"><br><small>${Number(p.stock)<=0?'HABIS':Number(p.stock)<=3?'MENIPIS':'Tersedia'}</small></td><td><select id="seller-cat-${p.id}" style="width:130px;padding:7px;border:1px solid #ddd;border-radius:6px">${categories.map(c=>`<option value="${c.id}" ${c.id===p.cat?'selected':''}>${c.id}</option>`).join('')}</select></td><td><button class="btn small" onclick="saveSellerProduct(${p.id})">Simpan</button><button class="btn small outline" style="margin-top:5px" onclick="removeSellerProduct(${p.id})">Hapus</button></td></tr>`).join('')}</tbody></table></div>`;
 }
+async function getProductManagerUser(){
+ if(!cloudReady())return null;
+ const {data,error}=await tsSupabaseClient.auth.getUser();
+ if(error)throw new Error('Gagal memeriksa sesi login Supabase: '+error.message);
+ const user=data?.user;
+ if(!user)throw new Error('Sesi Supabase tidak ditemukan. Keluar lalu login kembali.');
+ const {data:roleRow,error:roleError}=await tsSupabaseClient.from('user_roles').select('role').eq('user_id',user.id).maybeSingle();
+ if(roleError)throw new Error('Gagal membaca role akun: '+roleError.message);
+ if(!['admin','seller'].includes(roleRow?.role))throw new Error('Akun ini belum memiliki role Admin atau Seller di Supabase.');
+ return user;
+}
 async function saveSellerProduct(id){
  const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;
- const name=document.getElementById('seller-name-'+id).value.trim();
- const price=Number(document.getElementById('seller-price-'+id).value);
- const old=Number(document.getElementById('seller-old-'+id).value);
- const stock=Number(document.getElementById('seller-stock-'+id).value);
- const cat=document.getElementById('seller-cat-'+id).value;
- const f=document.getElementById('seller-img-'+id).files?.[0];
- if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(stock)||stock<0){toast('Periksa nama, harga, dan stok produk.');return}
+ const name=document.getElementById('seller-name-'+id)?.value.trim();
+ const price=Number(document.getElementById('seller-price-'+id)?.value);
+ const old=Number(document.getElementById('seller-old-'+id)?.value);
+ const stock=Number(document.getElementById('seller-stock-'+id)?.value);
+ const cat=document.getElementById('seller-cat-'+id)?.value;
+ const f=document.getElementById('seller-img-'+id)?.files?.[0];
+ if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(old)||old<0||!Number.isFinite(stock)||stock<0){toast('Periksa nama, harga, dan stok produk.');return}
  if(f&&(f.size>5*1024*1024||!f.type.startsWith('image/'))){toast('Foto harus berupa gambar maksimal 5 MB.');return}
  const patch={name,price,original_price:old,stock,category:cat,updated_at:new Date().toISOString()};
  try{
   if(cloudReady()){
-   if(!currentUser?.id)throw new Error('Silakan login kembali sebelum menyimpan produk.');
-   // Semua produk TANPASISA dikelola bersama oleh Admin dan Seller.
-   // Jangan filter seller_id: produk lama memang memiliki seller_id = NULL.
-   if(f){const path=`${currentUser.id}/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const up=await tsSupabaseClient.storage.from('product-images').upload(path,f,{upsert:true,contentType:f.type});if(up.error)throw up.error;const pub=tsSupabaseClient.storage.from('product-images').getPublicUrl(path);patch.image_url=pub.data.publicUrl;patch.image_path=path;}
+   const user=await getProductManagerUser();
+   if(f){
+    const path=`${user.id}/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+    const up=await tsSupabaseClient.storage.from('product-images').upload(path,f,{upsert:true,contentType:f.type});
+    if(up.error)throw new Error('Upload foto gagal: '+up.error.message);
+    patch.image_url=tsSupabaseClient.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+    patch.image_path=path;
+   }
    const {data,error}=await tsSupabaseClient.from('products').update(patch).eq('id',id).select('id').maybeSingle();
-   if(error)throw error;
-   if(!data)throw new Error('Produk tidak ditemukan atau akun tidak memiliki izin mengubah produk. Periksa role Admin/Seller dan kebijakan RLS.');
+   if(error)throw new Error('Supabase menolak perubahan: '+error.message+' (kode '+(error.code||'-')+').');
+   if(!data)throw new Error('Tidak ada baris yang berubah. Periksa izin UPDATE/SELECT tabel products dan policy RLS untuk role '+(currentUser?.role||'akun')+'.');
    await syncProductsFromCloud();
   }else{
    p.name=name;p.price=price;p.old=old;p.stock=stock;p.cat=cat;
    if(f){const rd=new FileReader();await new Promise((resolve,reject)=>{rd.onload=()=>{p.img=rd.result;resolve()};rd.onerror=reject;rd.readAsDataURL(f)})}
    persistSellerProducts();
   }
-  renderDashboard();toast('Perubahan produk berhasil disimpan'+(cloudReady()?' ke Supabase.': ' di perangkat ini (mode demo).'));
+  renderDashboard();toast('Perubahan produk berhasil disimpan'+(cloudReady()?' ke Supabase.':' di perangkat ini (mode demo).'));
  }catch(err){console.error('Gagal menyimpan produk:',err);toast('Gagal menyimpan produk: '+(err.message||'Periksa koneksi Supabase.'));}
 }
 async function removeSellerProduct(id){
  if(!confirm('Hapus produk ini dari etalase?'))return;
  try{
   if(cloudReady()){
-   if(!currentUser?.id)throw new Error('Silakan login kembali.');
-   // Admin dan Seller boleh menghapus produk apa pun sesuai kebijakan RLS bersama.
-   // Tidak memakai filter seller_id agar produk lama (seller_id NULL) juga bisa dihapus.
+   await getProductManagerUser();
    const {data,error}=await tsSupabaseClient.from('products').delete().eq('id',id).select('id');
-   if(error)throw error;
-   if(!data?.length)throw new Error('Produk tidak ditemukan atau akun tidak memiliki izin menghapus produk. Periksa role Admin/Seller dan kebijakan RLS.');
+   if(error)throw new Error('Supabase menolak penghapusan: '+error.message+' (kode '+(error.code||'-')+').');
+   if(!data?.length)throw new Error('Tidak ada baris yang terhapus. Periksa izin DELETE/SELECT tabel products dan policy RLS.');
    await syncProductsFromCloud();
   }else{products=products.filter(p=>Number(p.id)!==Number(id));persistSellerProducts();}
-  renderDashboard();toast('Produk berhasil dihapus'+(cloudReady()?' dari Supabase.': ' dari perangkat ini.'));
+  renderDashboard();toast('Produk berhasil dihapus'+(cloudReady()?' dari Supabase.':' dari perangkat ini.'));
  }catch(err){console.error('Gagal menghapus produk:',err);toast('Gagal menghapus produk: '+(err.message||'Periksa koneksi Supabase.'));}
 }
 function filterAdminProductRows(query){let q=(query||'').toLowerCase();document.querySelectorAll('#dashContent tr[data-product-search]').forEach(row=>{row.style.display=row.dataset.productSearch.includes(q)?'':'none'})}
