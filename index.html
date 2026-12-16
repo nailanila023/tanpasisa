@@ -471,7 +471,7 @@ async function handleAuth(e){
    if(roleRow.role!==currentRole)throw new Error('Jenis akun tidak sesuai dengan role yang tersimpan.');
    currentUser={id:data.user.id,name,email,role:roleRow.role};
    if(currentRole==='seller'){
-    const profile={user_id:data.user.id,full_name:name,store_name:sellerMeta.store_name,business_category:sellerMeta.business_category,whatsapp:sellerMeta.whatsapp,full_address:sellerMeta.full_address,location_landmark:sellerMeta.location_landmark,latitude:Number(sellerMeta.latitude),longitude:Number(sellerMeta.longitude)};
+    const profile = {user_id: data.user.id, full_name: name, store_name: sellerMeta.store_name, business_category: sellerMeta.business_category, whatsapp: sellerMeta.whatsapp, address: sellerMeta.full_address, landmark: sellerMeta.location_landmark, latitude: Number(sellerMeta.latitude), longitude: Number(sellerMeta.longitude)};
     const {error:spError}=await tsSupabaseClient.from('seller_profiles').upsert(profile,{onConflict:'user_id'});
     if(spError)throw new Error('Akun Seller dibuat, tetapi profil toko gagal disimpan: '+spError.message);
    }
